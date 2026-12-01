@@ -9,6 +9,10 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=M+PLUS+Rounded+1c:wght@400;500;700;800&family=Zen+Maru+Gothic:wght@400;500;700;900&display=swap" rel="stylesheet">
+<link rel="preload" as="image" href="images/duck-walk-1.png">
+<link rel="preload" as="image" href="images/duck-walk-2.png">
+<link rel="preload" as="image" href="images/duck-stand.png">
+<link rel="preload" as="image" href="images/duck-jump.png">
 <script>
 (function () {
   var t = Date.now();
@@ -44,8 +48,10 @@
 </header>
 <template id="chick-tpl">
 <span class="chick-svg" aria-hidden="true">
-  <img class="duck-img duck-front" src="images/duck-front.png" width="167" height="280" alt="">
-  <img class="duck-img duck-side" src="images/duck-side.png" width="119" height="160" alt="">
+  <img class="duck-img duck-walk-1" src="images/duck-walk-1.png" width="125" height="176" alt="">
+  <img class="duck-img duck-walk-2" src="images/duck-walk-2.png" width="125" height="176" alt="">
+  <img class="duck-img duck-stand" src="images/duck-stand.png" width="205" height="320" alt="">
+  <img class="duck-img duck-jump" src="images/duck-jump.png" width="205" height="320" alt="">
 </span>
 </template>
 <main id="app" tabindex="-1" aria-live="polite"></main>
