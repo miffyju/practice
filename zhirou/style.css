@@ -154,20 +154,24 @@ button:focus-visible,.tin:focus-visible,.iconbtn:focus-visible{
   width:var(--p,0%);
   border-radius:999px;
   background:repeating-linear-gradient(-45deg,#f07070 0 8px,#f4a0a0 8px 16px);
-  transition:width .6s ease;
+  transition:width .4s ease-out;
   min-width:0;
 }
-/* 小雞站在進度條上緣：外層只負責定位（left＋translateX(-50%)），搖擺彈跳都在內層 */
+/* 小雞站在進度條上緣：外層只負責定位（left＋translateX(-50%)），搖擺彈跳都在內層。
+   --p 是進度條填滿位置，--d 是小鴨位置；先填條，再讓小鴨走過去。 */
 .pchick{
   position:absolute;
-  left:clamp(1.4rem,var(--p,0%),calc(100% - 1.4rem));
+  left:clamp(1.4rem,var(--d,var(--p,0%)),calc(100% - 1.4rem));
   bottom:calc(100% - 2px);   /* 腳踩在進度條上緣 */
   width:2.55rem;height:3.55rem;
   transform:translateX(-50%);
-  transition:left .6s ease;
+  transition:none;
   pointer-events:none;
   z-index:1;
   overflow:visible;
+}
+.progress.walking .pchick{
+  transition:left var(--duck-ms,2.2s) ease-in-out;
 }
 .pchick-i{
   display:block;width:100%;height:100%;margin:0 auto;
@@ -176,7 +180,7 @@ button:focus-visible,.tin:focus-visible,.iconbtn:focus-visible{
 }
 .pchick-i .chick-svg{width:100%;height:100%;display:block;overflow:visible;position:relative}
 /* 走路：兩步一週期，腳著地時身體落下、中步稍抬，同步輕微前後傾 */
-.progress.walking:not(.finished) .pchick-i{animation:duck-bob .48s ease-in-out infinite}
+.progress.walking:not(.finished) .pchick-i{animation:duck-bob .6s ease-in-out infinite}
 @keyframes duck-bob{
   0%,100%{transform:translateY(0) rotate(-1.6deg)}
   25%{transform:translateY(-3px) rotate(-0.3deg)}
@@ -223,11 +227,11 @@ button:focus-visible,.tin:focus-visible,.iconbtn:focus-visible{
 /* 進度條進行中：側面。停下時停在第 1 格 */
 .pchick .chick-svg:not(.is-celeb) .duck-walk-1{visibility:visible;opacity:1}
 .pchick .chick-svg:not(.is-celeb) .duck-stand{visibility:hidden;opacity:0}
-/* 走動：硬切兩格，每格 0.24s，不交叉淡入淡出 */
+/* 走動：硬切兩格，每格 0.30s，不交叉淡入淡出 */
 .progress.walking .chick-svg:not(.is-celeb) .duck-walk-1,
 .progress.walking .chick-svg:not(.is-celeb) .duck-walk-2{visibility:visible}
-.progress.walking .chick-svg:not(.is-celeb) .duck-walk-1{animation:duck-step-a .48s steps(1,end) infinite}
-.progress.walking .chick-svg:not(.is-celeb) .duck-walk-2{animation:duck-step-b .48s steps(1,end) infinite}
+.progress.walking .chick-svg:not(.is-celeb) .duck-walk-1{animation:duck-step-a .6s steps(1,end) infinite}
+.progress.walking .chick-svg:not(.is-celeb) .duck-walk-2{animation:duck-step-b .6s steps(1,end) infinite}
 @keyframes duck-step-a{
   0%,49.999%{opacity:1;visibility:visible}
   50%,100%{opacity:0;visibility:hidden}
@@ -293,7 +297,7 @@ button:focus-visible,.tin:focus-visible,.iconbtn:focus-visible{
   .pchick-i,.progress.walking .pchick-i,.progress.finished .pchick-i,
   .chick-svg *,.chick .ck-hop,.chick .chick-svg,.result-chick .chick-svg,
   .duck-img{animation:none!important}
-  .pchick{transition:none}
+  .pchick,.progress>div,.progress.walking .pchick{transition:none}
   .pchick .chick-svg:not(.is-celeb) .duck-walk-1,
   .pchick .is-celeb .duck-stand,
   .result-chick .duck-stand,
