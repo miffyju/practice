@@ -4,6 +4,7 @@ var D = window.PRACTICE_DATA, app = document.getElementById("app");
 var KEY_H = "p3_history", KEY_W = "p3_wrongbook", KEY_RECENT = "p3_recent", ROUND = 8, RECENT_ROUNDS = 3;
 var GEN = window.PRACTICE_GEN || null;
 var CUSTOM = {}; // 自訂練習（例如 div.js 的直式除法），在 div.js 載入時註冊
+var SHOW_DIV = false; // 設為 true 即可重新顯示「直式除法（逐步練習）」
 function load(k, d){ try{ var v = JSON.parse(localStorage.getItem(k)); return v == null ? d : v; }catch(e){ return d; } }
 function save(k, v){ try{ localStorage.setItem(k, JSON.stringify(v)); }catch(e){} }
 function esc(s){ return String(s).replace(/[&<>"']/g, function(c){ return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]; }); }
@@ -56,6 +57,7 @@ function home(){
 function units(sid){
   var s=subj(sid), h='<h2>'+s.icon+' '+esc(s.name)+(s.sub?'<small class="sub2">（'+esc(s.sub)+'）</small>':'')+'</h2><p class="muted">選一個單元開始，每回合最多 '+ROUND+' 題，每次的題目都不一樣。</p>', last=null;
   s.units.forEach(function(u){
+    if(!SHOW_DIV && (u.id==="mdiv" || u.custom==="longdiv")) return;
     if(u.group&&u.group!==last){ if(last!==null) h+='</div>'; h+='<h3 class="grp">'+esc((D.groups&&D.groups[u.group])||u.group)+'</h3><div class="grid">'; last=u.group; }
     else if(last===null){ h+='<div class="grid">'; last=u.group||""; }
     h+='<button class="big unitc" style="--uc:'+s.color+'" data-u="'+u.id+'">'+esc(u.name)+' <span class="muted">（'+(u.custom?'一步一步算，題目每次不同':genList(u).length?'題目無限變化':poolSize(u)+'題，每次抽題')+'）</span></button>'; });
