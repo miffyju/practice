@@ -9,6 +9,11 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=M+PLUS+Rounded+1c:wght@400;500;700;800&family=Zen+Maru+Gothic:wght@400;500;700;900&display=swap" rel="stylesheet">
+<link rel="preload" as="image" href="../images/duck-walk-1.png">
+<link rel="preload" as="image" href="../images/duck-walk-2.png">
+<link rel="preload" as="image" href="../images/duck-stand.png">
+<link rel="preload" as="image" href="../images/duck-jump.png">
+<link rel="preload" as="image" href="../images/house.png">
 <script>
 (function () {
   var t = Date.now();
@@ -17,6 +22,10 @@
   css.href = "style.css?t=" + t;
   document.head.appendChild(css);
   function start() {
+    ["../images/duck-stand.png","../images/duck-jump.png","../images/duck-walk-1.png","../images/duck-walk-2.png","../images/house.png"].forEach(function(src){
+      var i = new Image();
+      i.src = src;
+    });
     var s = document.createElement("script");
     s.src = "app.js?t=" + t;
     document.body.appendChild(s);
@@ -28,9 +37,13 @@
 </head>
 <body>
 <header class="topbar">
-  <a href="../" class="iconbtn" id="homeLink" aria-label="回練習站">🏠</a>
+  <a href="../" class="iconbtn" id="homeLink" aria-label="回練習站"><img src="../images/house.png" alt="" width="38" height="38"></a>
   <h1><span class="title-hl">紫嫈的練琴節拍器</span></h1>
-  <span class="spacer chick" aria-hidden="true">🐥</span>
+  <span class="spacer chick" aria-hidden="true">
+    <span class="chick-svg">
+      <img class="duck-img duck-stand" src="../images/duck-stand.png" width="205" height="320" alt="">
+    </span>
+  </span>
 </header>
 <main>
   <section class="card" aria-labelledby="bpmTitle">
@@ -54,7 +67,15 @@
       <button type="button" class="chip" data-sig="6/8">6/8</button>
     </div>
     <p id="sigHint" class="muted sig-hint" hidden>6/8：以八分音符為一拍，第 1 拍重音、第 4 拍次重音</p>
-    <div id="beats" class="beats" role="presentation"></div>
+    <div class="beat-stage">
+      <div id="beatDuck" class="beat-duck" aria-hidden="true">
+        <span class="chick-svg">
+          <img class="duck-img duck-stand" src="../images/duck-stand.png" width="205" height="320" alt="">
+          <img class="duck-img duck-jump" src="../images/duck-jump.png" width="205" height="320" alt="">
+        </span>
+      </div>
+      <div id="beats" class="beats" role="presentation"></div>
+    </div>
     <div class="sound-row">
       <p class="sound-label muted" id="soundTitle">音效</p>
       <div class="chips sounds" id="soundBtns" role="group" aria-labelledby="soundTitle">
@@ -81,9 +102,14 @@
       <input id="customMin" class="tin" type="number" inputmode="numeric" min="1" max="120" placeholder="分鐘" aria-label="自訂分鐘">
       <button type="submit" class="big primary custom-ok">確定</button>
     </form>
-    <div class="progress" id="progress" style="--p:0%">
+    <div class="progress" id="progress" style="--p:0%;--d:0%">
       <div></div>
-      <span class="pchick" aria-hidden="true"><span class="pchick-i">🐥</span></span>
+      <span class="pchick" aria-hidden="true"><span class="pchick-i">
+        <span class="chick-svg">
+          <img class="duck-img duck-walk-1" src="../images/duck-walk-1.png" width="125" height="176" alt="">
+          <img class="duck-img duck-walk-2" src="../images/duck-walk-2.png" width="125" height="176" alt="">
+        </span>
+      </span></span>
     </div>
     <p class="remain" id="remainLabel">剩餘 <span id="remain">10:00</span></p>
     <div class="row timer-ops">
@@ -105,6 +131,12 @@
 
 <div id="done" class="done" hidden>
   <div class="card done-card pop">
+    <div class="done-duck" aria-hidden="true">
+      <span class="chick-svg is-celeb">
+        <img class="duck-img duck-stand" src="../images/duck-stand.png" width="205" height="320" alt="">
+        <img class="duck-img duck-jump" src="../images/duck-jump.png" width="205" height="320" alt="">
+      </span>
+    </div>
     <div class="stars" aria-hidden="true">⭐⭐⭐</div>
     <h2>練完囉！紫嫈好棒 🎹</h2>
     <p class="muted">今天也認真練琴了</p>
@@ -114,5 +146,12 @@
 </div>
 <div id="celebrate" class="celebrate" aria-hidden="true"></div>
 <div id="toast" role="status" aria-live="assertive"></div>
+<div class="duck-preload" aria-hidden="true">
+  <img src="../images/duck-stand.png" width="205" height="320" alt="">
+  <img src="../images/duck-jump.png" width="205" height="320" alt="">
+  <img src="../images/duck-walk-1.png" width="125" height="176" alt="">
+  <img src="../images/duck-walk-2.png" width="125" height="176" alt="">
+  <img src="../images/house.png" width="38" height="38" alt="">
+</div>
 </body>
 </html>

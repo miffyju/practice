@@ -18,11 +18,11 @@ function chickSVG(mode){
 }
 function mountTopChick(){
   var slot=document.querySelector(".topbar .chick");
-  if(!slot||slot.querySelector("svg")) return;
+  if(!slot||slot.querySelector(".chick-svg")) return;
   slot.innerHTML=chickSVG();
 }
 function shuffle(a){ a = a.slice(); for(var i=a.length-1;i>0;i--){ var j=Math.floor(Math.random()*(i+1)); var t=a[i]; a[i]=a[j]; a[j]=t; } return a; }
-function el(html){ unbindNumKeys(); SP.close(); delete app.dataset.dv; app.innerHTML = html; app.focus(); window.scrollTo(0,0); }
+function el(html){ clearProgressAnim(); unbindNumKeys(); SP.close(); delete app.dataset.dv; app.innerHTML = html; app.focus(); window.scrollTo(0,0); }
 function subj(id){ return D.subjects.filter(function(s){return s.id===id;})[0]; }
 function unit(s,id){ return s.units.filter(function(u){return u.id===id;})[0]; }
 function today(){ var d=new Date(); return d.getFullYear()+"/"+(d.getMonth()+1)+"/"+d.getDate()+" "+String(d.getHours()).padStart(2,"0")+":"+String(d.getMinutes()).padStart(2,"0"); }
@@ -41,6 +41,50 @@ function tap(el, fn){
   function go(){ var n=Date.now(); if(n-stamp<450) return; stamp=n; fn(); }
   el.addEventListener("pointerup", function(e){ if(e.pointerType==="mouse"||e.button>0) return; go(); });
   el.addEventListener("click", go);
+}
+
+
+/* 進度條：先快速填滿（BAR_FILL_MS），再讓小鴨走去新位置（2.0–2.6s，依距離） */
+var BAR_FILL_MS=400, DUCK_WALK_MIN=2000, DUCK_WALK_MAX=2600;
+var progressAnimTimers=[];
+function clearProgressAnim(){ progressAnimTimers.forEach(function(id){ clearTimeout(id); }); progressAnimTimers=[]; }
+function progressLater(ms,fn){ var id=setTimeout(function(){ progressAnimTimers=progressAnimTimers.filter(function(x){ return x!==id; }); fn(); },ms); progressAnimTimers.push(id); }
+function reducedMotion(){ try{ return window.matchMedia("(prefers-reduced-motion: reduce)").matches; }catch(e){ return false; } }
+function duckWalkMs(delta){ var d=Math.max(0,Math.min(100,Math.abs(delta))); return Math.round(DUCK_WALK_MIN+(DUCK_WALK_MAX-DUCK_WALK_MIN)*(d/100)); }
+function barDuckPct(bar){ var v=parseFloat(getComputedStyle(bar).getPropertyValue("--d")); if(isNaN(v)) v=parseFloat(getComputedStyle(bar).getPropertyValue("--p")); return isNaN(v)?0:v; }
+function advanceDuckBar(bar,toPct,done){
+  if(!bar){ if(done) done(); return; }
+  toPct=Math.max(0,Math.min(100,+toPct));
+  if(reducedMotion()){
+    bar.classList.remove("walking");
+    bar.style.setProperty("--p",toPct+"%");
+    bar.style.setProperty("--d",toPct+"%");
+    if(done) done();
+    return;
+  }
+  bar.style.setProperty("--p",toPct+"%");
+  progressLater(BAR_FILL_MS,function(){
+    if(!bar.isConnected){ if(done) done(); return; }
+    var from=barDuckPct(bar);
+    if(Math.abs(toPct-from)<0.05){ bar.classList.remove("walking"); if(done) done(); return; }
+    var walkMs=duckWalkMs(toPct-from);
+    bar.style.setProperty("--duck-ms",walkMs+"ms");
+    bar.classList.add("walking");
+    requestAnimationFrame(function(){
+      bar.style.setProperty("--d",toPct+"%");
+      var duck=bar.querySelector(".pchick"), finished=false;
+      function finish(){
+        if(finished) return;
+        finished=true;
+        if(duck) duck.removeEventListener("transitionend",onEnd);
+        bar.classList.remove("walking");
+        if(done) done();
+      }
+      function onEnd(e){ if(e.propertyName==="left") finish(); }
+      if(duck) duck.addEventListener("transitionend",onEnd);
+      progressLater(walkMs+80,finish);
+    });
+  });
 }
 
 // ---------- 首頁 ----------
@@ -300,7 +344,7 @@ function showQ(){
   R.cur={tries:[],done:false};
   var uc=g.s.color?' style="--uc:'+g.s.color+'"':'';
   var curPct=Math.max(0,Math.min(100,R.i/n*100)), prevPct=R.i>0?Math.max(0,Math.min(100,(R.i-1)/n*100)):0; // 小雞和進度條從上一題的位置滑到這一題
-  var h='<div class="muted tag"'+uc+'>'+esc(g.s.name)+'・'+esc(g.u.name)+'　第 '+(R.i+1)+' / '+n+' 題</div><div class="progress" role="progressbar" aria-valuemin="0" aria-valuemax="'+n+'" aria-valuenow="'+R.i+'" style="--p:'+prevPct+'%"><div></div><span class="pchick" aria-hidden="true"><span class="pchick-i">'+chickSVG()+'</span></span></div><div class="quiz"'+uc+'><div>';
+  var h='<div class="muted tag"'+uc+'>'+esc(g.s.name)+'・'+esc(g.u.name)+'　第 '+(R.i+1)+' / '+n+' 題</div><div class="progress" role="progressbar" aria-valuemin="0" aria-valuemax="'+n+'" aria-valuenow="'+R.i+'" style="--p:'+prevPct+'%;--d:'+prevPct+'%"><div></div><span class="pchick" aria-hidden="true"><span class="pchick-i">'+chickSVG()+'</span></span></div><div class="quiz"'+uc+'><div>';
   if(g.u.passage) h+='<div class="passage" tabindex="0" aria-label="短文">'+esc(g.u.passage)+'</div>';
   h+='<div class="card"><div class="qtext" id="qt">'+esc(q.q)+'</div>'+(q.say&&canSpeak()?'<button class="big secondary say" id="sayBtn" aria-label="唸給我聽">🔊 唸給我聽</button>':'')+'</div></div><div>';
   if(q.type==="mc"){
@@ -328,7 +372,7 @@ function showQ(){
   if(q.type!=="num") h+='<div id="fb"></div>';
   h+='<div class="row" id="nextRow"></div></div></div>';
   var spWas=SP.isOpen(); el(h);
-  var pg=app.querySelector(".progress"); if(pg){ if(prevPct===curPct) pg.style.setProperty("--p",curPct+"%"); else requestAnimationFrame(function(){ requestAnimationFrame(function(){ pg.style.setProperty("--p",curPct+"%"); pg.classList.add("walking"); setTimeout(function(){ pg.classList.remove("walking"); },600); }); }); }
+  var pg=app.querySelector(".progress"); if(pg){ if(prevPct===curPct){ pg.style.setProperty("--p",curPct+"%"); pg.style.setProperty("--d",curPct+"%"); } else requestAnimationFrame(function(){ requestAnimationFrame(function(){ advanceDuckBar(pg,curPct); }); }); }
   SP.reset(); if(g.u.scratch){ var spb=document.createElement("button"); spb.className="big secondary spbtn"; spb.id="spBtn"; spb.setAttribute("aria-expanded","false"); spb.innerHTML="📝 計算紙"; tap(spb, SP.toggle); document.querySelector(".quiz .card").appendChild(spb); if(spWas) SP.open(); }
   var sb=document.getElementById("sayBtn"); if(sb) sb.onclick=function(){ speak(q.say); };
   if(q.type==="mc"){
@@ -401,12 +445,14 @@ function finishQ(correct){
     var bar=app.querySelector(".progress");
     if(bar){
       bar.setAttribute("aria-valuenow", R.items.length);
+      clearProgressAnim();
       requestAnimationFrame(function(){ requestAnimationFrame(function(){
-        bar.style.setProperty("--p","100%");
-        bar.classList.add("walking","finished");
-        var svg=bar.querySelector(".chick-svg");
-        if(svg) svg.classList.add("is-celeb");
-        setTimeout(function(){ bar.classList.remove("walking"); },700);
+        advanceDuckBar(bar,100,function(){
+          if(!bar.isConnected) return;
+          bar.classList.add("finished");
+          var svg=bar.querySelector(".chick-svg");
+          if(svg) svg.classList.add("is-celeb");
+        });
       }); });
     }
   }
@@ -650,7 +696,7 @@ function pruneWB(){
 migrateWB();
 pruneWB();
 flushOutbox();
-window.P3_APP={app:app, el:el, esc:esc, toast:toast, celebrate:celebrate, chickSVG:chickSVG, pick:pick, units:units, home:home,
+window.P3_APP={app:app, el:el, esc:esc, toast:toast, celebrate:celebrate, chickSVG:chickSVG, pick:pick, units:units, home:home, advanceDuckBar:advanceDuckBar, clearProgressAnim:clearProgressAnim,
   registerCustom:function(id,def){ CUSTOM[id]=def; },
   setRound:function(r){ R=r; }, end:function(){ end(); }};
 window.__p3Test={start:start, answer:answer, applyNumKey:applyNumKey, renderNum:renderNum, isPadable:isPadable, answersEqual:answersEqual, numericCore:numericCore, assignPresentTypes:assignPresentTypes, buildRound:buildRound, subj:subj, unit:unit, results:function(){return R&&R.results;}, mistakeLines:function(){return R?mistakeLines(R.results):"";}, startUnit:function(sid,uid){ var s=subj(sid), u=unit(s,uid); start(s.name,u.name,buildRound(s,u),false,{sid:s.id,uid:u.id}); }};

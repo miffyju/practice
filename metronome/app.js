@@ -128,6 +128,18 @@
   function clearActiveBeat() {
     var dots = beatsEl.querySelectorAll(".beat");
     for (var k = 0; k < dots.length; k++) dots[k].classList.remove("on");
+    hopDuck(null);
+  }
+
+  function hopDuck(kind) {
+    var el = $("beatDuck");
+    if (!el) return;
+    el.classList.remove("is-hop", "is-accent", "is-sub");
+    if (!kind) return;
+    void el.offsetWidth;
+    if (kind === "accent") el.classList.add("is-accent");
+    else if (kind === "sub") el.classList.add("is-sub");
+    else el.classList.add("is-hop");
   }
 
   function syncBpmUi() {
@@ -167,7 +179,9 @@
   function setProgress(p) {
     if (p < 0) p = 0;
     if (p > 1) p = 1;
-    progressEl.style.setProperty("--p", (p * 100) + "%");
+    var pct = (p * 100) + "%";
+    progressEl.style.setProperty("--p", pct);
+    progressEl.style.setProperty("--d", pct);
   }
 
   function syncTimerUi() {
@@ -483,9 +497,12 @@
     visualTimers = [];
   }
 
-  function scheduleVisual(beatIndex, time) {
+  function scheduleVisual(beatIndex, time, kind) {
     var delay = Math.max(0, (time - ctx.currentTime) * 1000);
-    var id = setTimeout(function () { setActiveBeat(beatIndex); }, delay);
+    var id = setTimeout(function () {
+      setActiveBeat(beatIndex);
+      hopDuck(kind || "normal");
+    }, delay);
     visualTimers.push(id);
   }
 
@@ -501,7 +518,7 @@
       if (currentBeat === 0) kind = "accent";
       else if (sig === "6/8" && currentBeat === 3) kind = "sub";
       playClick(nextNoteTime, kind);
-      scheduleVisual(currentBeat, nextNoteTime);
+      scheduleVisual(currentBeat, nextNoteTime, kind);
       nextNote();
     }
     schedTimer = setTimeout(scheduler, LOOKAHEAD_MS);
@@ -580,6 +597,7 @@
     cancelAnimationFrame(rafId);
     rafId = 0;
     remainingMs = durationMs;
+    progressEl.classList.remove("finished");
     hideDone();
     syncTimerUi();
     syncStartUi();
@@ -602,7 +620,7 @@
   function confetti() {
     var box = $("celebrate");
     box.innerHTML = "";
-    var icons = ["🎵", "🎹", "⭐", "🐥", "🌼", "✨"];
+    var icons = ["🎵", "🎹", "⭐", "🦆", "🌼", "✨"];
     var n = 18;
     for (var i = 0; i < n; i++) {
       var sp = document.createElement("span");
@@ -617,6 +635,7 @@
 
   function onComplete() {
     stopMetro();
+    progressEl.classList.add("finished");
     playFanfare();
     doneEl.hidden = false;
     confetti();
@@ -831,8 +850,25 @@
       syncStartUi();
       onComplete();
     },
-    unlockAudio: unlockAudio
+    unlockAudio: unlockAudio,
+    hopDuck: hopDuck,
+    setWalking: function (on) {
+      progressEl.classList.toggle("walking", !!on);
+    },
+    setFinished: function (on) {
+      progressEl.classList.toggle("finished", !!on);
+    }
   };
+
+  var beatDuckEl = $("beatDuck");
+  if (beatDuckEl) {
+    beatDuckEl.addEventListener("animationend", function (e) {
+      if (e.target !== beatDuckEl) return;
+      if (beatDuckEl.classList.contains("is-hop") || beatDuckEl.classList.contains("is-accent") || beatDuckEl.classList.contains("is-sub")) {
+        beatDuckEl.classList.remove("is-hop", "is-accent", "is-sub");
+      }
+    });
+  }
 
   load();
   durationMs = mins * 60 * 1000;

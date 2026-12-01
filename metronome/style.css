@@ -61,7 +61,44 @@ body{
   -webkit-box-decoration-break:clone;
 }
 .spacer{width:56px;flex:0 0 56px;display:flex;align-items:center;justify-content:center}
-.chick{font-size:1.55rem;line-height:1;pointer-events:none;filter:drop-shadow(0 2px 0 rgba(74,58,50,.12))}
+.chick{pointer-events:none}
+.chick .chick-svg{width:auto;height:2.15rem;display:block;overflow:visible;position:relative}
+.duck-preload{position:absolute;width:0;height:0;overflow:hidden;opacity:0;pointer-events:none}
+.chick-svg{overflow:visible;position:relative;display:block;line-height:0}
+.duck-img{
+  position:absolute;
+  left:50%;
+  bottom:0;
+  transform:translateX(-50%);
+  width:auto;
+  max-width:none;
+  height:100%;
+  object-fit:contain;
+  object-position:bottom center;
+  pointer-events:none;
+  user-select:none;
+  -webkit-user-select:none;
+  visibility:hidden;
+  opacity:0;
+  z-index:1;
+}
+/* 正面兩張共用畫布（jump 已在圖裡抬高），放大讓站立的頭到腳填滿容器 */
+.duck-stand,.duck-jump{height:calc(100% * 320 / 265)}
+.chick-svg::after{
+  content:"";
+  position:absolute;
+  left:50%;
+  bottom:1%;
+  width:58%;
+  height:8%;
+  background:rgba(74,58,50,.15);
+  border-radius:50%;
+  transform:translateX(-50%);
+  z-index:0;
+  pointer-events:none;
+}
+.chick .duck-stand{visibility:visible;opacity:1}
+.chick-svg .duck-stand{visibility:visible;opacity:1}
 main{max-width:720px;margin:0 auto;padding:.25rem 1rem 9.2rem;outline:none}
 button,input,a.iconbtn,a.big{font:inherit;color:inherit}
 button,a.iconbtn,a.big{cursor:pointer}
@@ -81,6 +118,11 @@ button:focus-visible,input:focus-visible,.iconbtn:focus-visible,a:focus-visible{
   display:inline-flex;align-items:center;justify-content:center;
 }
 .iconbtn:active{transform:translateY(3px);box-shadow:0 1px 0 var(--brown)}
+.iconbtn{padding:0}
+.iconbtn img{
+  width:38px;height:38px;object-fit:contain;
+  display:block;pointer-events:none;
+}
 a.iconbtn{box-sizing:border-box}
 .big{
   display:flex;align-items:center;justify-content:center;gap:.5rem;
@@ -146,9 +188,47 @@ a.iconbtn{box-sizing:border-box}
 .sig-hint{text-align:center;margin:.55rem 0 0;font-size:.88rem}
 .muted{color:var(--muted);font-size:.95rem;font-weight:500}
 
+.beat-stage{
+  display:flex;flex-direction:row;align-items:flex-end;justify-content:center;
+  gap:.65rem;margin:.2rem 0 .05rem;min-height:3.15rem;
+}
+.beat-duck{
+  width:2.15rem;height:2.9rem;flex:0 0 auto;
+  position:relative;
+  transform-origin:50% 100%;
+  margin:0;overflow:visible;pointer-events:none;
+}
+.beat-duck .chick-svg{width:100%;height:100%}
+.beat-duck.is-hop,.beat-duck.is-sub,.beat-duck.is-accent{animation:duck-beat .28s ease-out}
+.beat-duck.is-sub{animation-name:duck-sub;animation-duration:.3s}
+.beat-duck.is-accent{animation-name:duck-accent;animation-duration:.34s}
+.beat-duck .duck-stand{visibility:visible;opacity:1}
+.beat-duck .duck-jump{visibility:hidden;opacity:0}
+.beat-duck.is-hop .duck-stand,
+.beat-duck.is-sub .duck-stand,
+.beat-duck.is-accent .duck-stand{visibility:hidden;opacity:0}
+.beat-duck.is-hop .duck-jump,
+.beat-duck.is-sub .duck-jump,
+.beat-duck.is-accent .duck-jump{visibility:visible;opacity:1}
+@keyframes duck-beat{
+  0%{transform:translateY(0)}
+  40%{transform:translateY(-8px)}
+  100%{transform:translateY(0)}
+}
+@keyframes duck-sub{
+  0%{transform:translateY(0)}
+  38%{transform:translateY(-11px)}
+  100%{transform:translateY(0)}
+}
+@keyframes duck-accent{
+  0%{transform:translateY(0)}
+  36%{transform:translateY(-14px)}
+  68%{transform:translateY(-3px)}
+  100%{transform:translateY(0)}
+}
 .beats{
-  display:flex;flex-wrap:wrap;justify-content:center;align-items:center;
-  gap:.65rem;margin:.45rem 0 0;min-height:2.2rem;
+  display:flex;flex-wrap:wrap;justify-content:center;align-items:flex-end;
+  gap:.65rem;margin:0 0 .2rem;min-height:1.7rem;
 }
 .beat{
   width:1.55rem;height:1.55rem;
@@ -188,49 +268,98 @@ a.iconbtn{box-sizing:border-box}
   border:var(--stroke) solid var(--brown);
   border-radius:999px;
   overflow:visible;
-  margin:1.85rem 0 .35rem;
+  margin:3.1rem 0 .35rem;
 }
+.progress.finished{margin-top:3.4rem}
 .progress>div{
   height:100%;
   width:var(--p,0%);
   border-radius:999px;
   background:repeating-linear-gradient(-45deg,#f07070 0 8px,#f4a0a0 8px 16px);
-  transition:width .45s ease-out;
+  transition:none; /* 時間條每幀更新，不加寬度過渡以免落後／抖動 */
   min-width:0;
 }
-/* 小雞站在進度條上緣：外層只負責定位，搖擺彈跳都在內層 */
+/* 小鴨跟著時間條走：--p 與 --d 同步更新，不使用 2s 過渡以免抖動 */
 .pchick{
   position:absolute;
-  left:clamp(.9rem,var(--p,0%),calc(100% - .9rem));
-  bottom:calc(100% + 3px);
-  width:1.8rem;height:1.5rem;
+  left:clamp(1.4rem,var(--d,var(--p,0%)),calc(100% - 1.4rem));
+  bottom:calc(100% - 2px);
+  width:2.55rem;height:3.55rem;
   transform:translateX(-50%);
-  transition:left .45s ease-out;
+  transition:none;
   pointer-events:none;
   z-index:1;
+  overflow:visible;
 }
+.progress.walking .pchick{transition:none}
 .pchick-i{
-  display:block;width:1.5rem;height:100%;margin:0 auto;
-  font-size:1.35rem;line-height:1.5rem;text-align:center;
+  display:block;width:100%;height:100%;margin:0 auto;
   transform-origin:50% 100%;
-  filter:drop-shadow(0 2px 0 rgba(74,58,50,.15));
-  animation:chick-idle 1.3s ease-in-out infinite;
+  overflow:visible;
 }
-.progress.walking .pchick-i{animation:chick-walk .32s ease-in-out infinite}
-@keyframes chick-idle{
-  0%,100%{transform:translateY(0) rotate(-5deg)}
-  25%,75%{transform:translateY(-3px) rotate(0)}
-  50%{transform:translateY(0) rotate(5deg)}
+.pchick-i .chick-svg{width:100%;height:100%;display:block;overflow:visible;position:relative;line-height:0}
+.pchick .chick-svg:not(.is-celeb) .duck-walk-1{visibility:visible;opacity:1}
+.pchick .chick-svg:not(.is-celeb) .duck-stand{visibility:hidden;opacity:0}
+.progress.walking:not(.finished) .pchick-i{animation:duck-bob .6s ease-in-out infinite}
+.progress.walking .chick-svg:not(.is-celeb) .duck-walk-1,
+.progress.walking .chick-svg:not(.is-celeb) .duck-walk-2{visibility:visible}
+.progress.walking .chick-svg:not(.is-celeb) .duck-walk-1{animation:duck-step-a .6s steps(1,end) infinite}
+.progress.walking .chick-svg:not(.is-celeb) .duck-walk-2{animation:duck-step-b .6s steps(1,end) infinite}
+@keyframes duck-bob{
+  0%,100%{transform:translateY(0) rotate(-1.6deg)}
+  25%{transform:translateY(-3px) rotate(-0.3deg)}
+  50%{transform:translateY(0) rotate(1.6deg)}
+  75%{transform:translateY(-3px) rotate(0.3deg)}
 }
-@keyframes chick-walk{
-  0%,100%{transform:translateY(0) rotate(-10deg)}
-  25%,75%{transform:translateY(-7px) rotate(0)}
-  50%{transform:translateY(0) rotate(10deg)}
+@keyframes duck-step-a{
+  0%,49.999%{opacity:1;visibility:visible}
+  50%,100%{opacity:0;visibility:hidden}
+}
+@keyframes duck-step-b{
+  0%,49.999%{opacity:0;visibility:hidden}
+  50%,100%{opacity:1;visibility:visible}
+}
+.done-duck{
+  display:flex;justify-content:center;align-items:flex-end;
+  height:7.4rem;margin:.1rem 0 .15rem;
+  overflow:visible;pointer-events:none;
+}
+.done-duck .chick-svg{
+  width:5.2rem;height:7.1rem;display:block;overflow:visible;margin:0 auto;
+  line-height:0;position:relative;
+  transform-origin:50% 100%;
+}
+.done-duck .is-celeb .duck-stand{
+  visibility:visible;
+  animation:duck-hop-stand .9s ease-in-out infinite;
+}
+.done-duck .is-celeb .duck-jump{
+  visibility:visible;
+  animation:duck-hop-jump .9s ease-in-out infinite;
+}
+@keyframes duck-hop-stand{
+  0%,20%{opacity:1}
+  28%,70%{opacity:0}
+  78%,100%{opacity:1}
+}
+@keyframes duck-hop-jump{
+  0%,20%{opacity:0;transform:translateX(-50%) translateY(0)}
+  28%{opacity:1;transform:translateX(-50%) translateY(-6px)}
+  48%{opacity:1;transform:translateX(-50%) translateY(-12px)}
+  66%{opacity:1;transform:translateX(-50%) translateY(-3px)}
+  78%,100%{opacity:0;transform:translateX(-50%) translateY(0)}
 }
 @media (prefers-reduced-motion:reduce){
-  .pchick-i,.progress.walking .pchick-i{animation:none!important}
+  .pchick-i,.progress.walking .pchick-i,.progress.finished .pchick-i,
+  .chick-svg *,.chick .chick-svg,.done-duck .chick-svg,.beat-duck,
+  .duck-img{animation:none!important}
   .pchick{transition:none}
   .progress>div{transition:none}
+  .pchick .chick-svg:not(.is-celeb) .duck-walk-1,
+  .done-duck .is-celeb .duck-stand,
+  .chick .duck-stand,
+  .beat-duck .duck-stand{visibility:visible;opacity:1}
+  .duck-walk-2,.duck-jump{visibility:hidden;opacity:0}
 }
 
 .remain{
@@ -321,6 +450,6 @@ a.iconbtn{box-sizing:border-box}
 @media (orientation:landscape) and (max-height:800px){
   .topbar{padding-top:.4rem;padding-bottom:.4rem}
   .card{padding:.7rem 1rem;margin-bottom:.7rem}
-  .progress{margin:1.8rem 0 .5rem}
+  .progress{margin:2.45rem 0 .45rem}
   .start-btn{min-height:60px;font-size:1.15rem}
 }

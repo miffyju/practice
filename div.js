@@ -241,14 +241,14 @@ function tagLine(){
 }
 function progressHTML(){
   var n=S.n, p=S.idx/n*100;
-  return '<div class="progress dv-progress" role="progressbar" aria-valuemin="0" aria-valuemax="'+n+'" aria-valuenow="'+S.idx+'" style="--p:'+p+'%"><div></div><span class="pchick" aria-hidden="true"><span class="pchick-i">'+A.chickSVG()+'</span></span></div>';
+  return '<div class="progress dv-progress" role="progressbar" aria-valuemin="0" aria-valuemax="'+n+'" aria-valuenow="'+S.idx+'" style="--p:'+p+'%;--d:'+p+'%"><div></div><span class="pchick" aria-hidden="true"><span class="pchick-i">'+A.chickSVG()+'</span></span></div>';
 }
 function renderAll(){
   var h='<div class="dv-top"><button type="button" class="dv-back" data-a="settings" aria-label="回設定">← 設定</button><h2 class="dv-title">直式除法</h2><div class="muted tag dv-tagline">'+esc(tagLine())+'</div></div>'+
     '<div id="dvProg">'+progressHTML()+'</div><div id="dvBody"></div>';
   A.el(h); rootEl=A.app; rootEl.dataset.dv="play";
   renderBody(); bindRoot();
-  var pg=rootEl.querySelector(".progress"); if(pg){ var target=S.idx/S.n*100; pg.style.setProperty("--p",target+"%"); }
+  var pg=rootEl.querySelector(".progress"); if(pg){ var target=S.idx/S.n*100; pg.style.setProperty("--p",target+"%"); pg.style.setProperty("--d",target+"%"); }
   focusCard();
 }
 // 小螢幕：一整題（算式＋提示＋數字鍵）一次看得到，不用每題都自己往下捲
@@ -451,10 +451,17 @@ function finishProblem(){
   if(bar){
     var pct=(S.idx+1)/S.n*100;
     bar.setAttribute("aria-valuenow",S.idx+1);
+    if(A.clearProgressAnim) A.clearProgressAnim();
     requestAnimationFrame(function(){ requestAnimationFrame(function(){
-      bar.style.setProperty("--p",pct+"%"); bar.classList.add("walking");
-      if(last){ bar.classList.add("finished"); var svg=bar.querySelector(".chick-svg"); if(svg) svg.classList.add("is-celeb"); }
-      setTimeout(function(){ bar.classList.remove("walking"); },700);
+      if(A.advanceDuckBar){
+        A.advanceDuckBar(bar,pct,function(){
+          if(!bar.isConnected) return;
+          if(last){ bar.classList.add("finished"); var svg=bar.querySelector(".chick-svg"); if(svg) svg.classList.add("is-celeb"); }
+        });
+      } else {
+        bar.style.setProperty("--p",pct+"%"); bar.style.setProperty("--d",pct+"%");
+        if(last){ bar.classList.add("finished"); var svg=bar.querySelector(".chick-svg"); if(svg) svg.classList.add("is-celeb"); }
+      }
     }); });
   }
   renderBody(); topAgain();

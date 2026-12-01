@@ -65,8 +65,8 @@ body{
 }
 .spacer{width:56px;flex:0 0 56px;display:flex;align-items:center;justify-content:center}
 .chick{pointer-events:none}
-.chick .chick-svg{width:1.85rem;height:1.75rem;display:block;overflow:visible}
-.chick .ck-hop{transform-origin:50% 100%;transform-box:fill-box;animation:chick-idle 1.6s ease-in-out infinite}
+.chick .chick-svg{width:auto;height:2.15rem;display:block;overflow:visible;position:relative}
+.duck-preload{position:absolute;width:0;height:0;overflow:hidden;opacity:0;pointer-events:none}
 main{max-width:900px;margin:0 auto;padding:1rem 1rem 1.4rem;outline:none}
 button{font:inherit;color:inherit;cursor:pointer;border:none;background:none}
 button:focus-visible,.tin:focus-visible,.iconbtn:focus-visible{
@@ -81,6 +81,14 @@ button:focus-visible,.tin:focus-visible,.iconbtn:focus-visible{
   box-shadow:0 var(--shadow) 0 var(--brown);
 }
 .iconbtn:active{transform:translateY(3px);box-shadow:0 1px 0 var(--brown)}
+.iconbtn{
+  display:inline-flex;align-items:center;justify-content:center;
+  padding:0;
+}
+.iconbtn img{
+  width:38px;height:38px;object-fit:contain;
+  display:block;pointer-events:none;
+}
 
 /* 粗框圓角卡片＋褐色實心下陰影 */
 .big{
@@ -137,7 +145,7 @@ button:focus-visible,.tin:focus-visible,.iconbtn:focus-visible{
 .greet{font-size:1.28rem;margin:.15rem 0 1.1rem;font-weight:700;color:var(--ink)}
 .greet::before{content:"✏️ ";}
 
-/* 珊瑚斜紋進度條，上緣走一隻圓滾滾小雞 */
+/* 珊瑚斜紋進度條，上緣走一隻小鴨 */
 .progress{
   position:relative;
   height:22px;
@@ -145,107 +153,149 @@ button:focus-visible,.tin:focus-visible,.iconbtn:focus-visible{
   border:var(--stroke) solid var(--brown);
   border-radius:999px;
   overflow:visible;
-  margin:3rem 0 1.15rem;
+  margin:4.2rem 0 1.15rem;
 }
-.progress.finished{margin-top:3.2rem}
+.progress.finished{margin-top:5rem}
 .progress>div{
   height:100%;
   width:var(--p,0%);
   border-radius:999px;
   background:repeating-linear-gradient(-45deg,#f07070 0 8px,#f4a0a0 8px 16px);
-  transition:width .45s ease-out;
+  transition:width .4s ease-out;
   min-width:0;
 }
-/* 小雞站在進度條上緣：外層只負責定位（left＋translateX(-50%)），搖擺彈跳都在內層 */
+/* 小鴨站在進度條上緣：外層只負責定位（left＋translateX(-50%)），搖擺彈跳都在內層。
+   --p 是進度條填滿位置，--d 是小鴨位置；先填條，再讓小鴨走過去。 */
 .pchick{
   position:absolute;
-  left:clamp(1.15rem,var(--p,0%),calc(100% - 1.15rem));
-  bottom:calc(100% + 2px);   /* 外層底邊＝進度條外框頂邊，腳踩在上緣、不蓋住條內斜紋 */
-  width:2.55rem;height:2.4rem;
+  left:clamp(1.4rem,var(--d,var(--p,0%)),calc(100% - 1.4rem));
+  bottom:calc(100% - 2px);   /* 腳踩在進度條上緣 */
+  width:2.55rem;height:3.55rem;
   transform:translateX(-50%);
-  transition:left .45s ease-out;
+  transition:none;
   pointer-events:none;
   z-index:1;
   overflow:visible;
 }
+.progress.walking .pchick{
+  transition:left var(--duck-ms,2.2s) ease-in-out;
+}
 .pchick-i{
-  display:block;width:2.45rem;height:2.35rem;margin:0 auto;
+  display:block;width:100%;height:100%;margin:0 auto;
   transform-origin:50% 100%;
-  animation:chick-idle 1.3s ease-in-out infinite;
   overflow:visible;
 }
-.pchick-i .chick-svg{width:100%;height:100%;display:block;overflow:visible}
-.progress.walking .pchick-i{animation:chick-walk .32s ease-in-out infinite}
-.progress.finished .pchick-i,
-.progress.finished.walking .pchick-i{animation:chick-celeb .7s ease-in-out infinite}
-@keyframes chick-idle{
-  0%,100%{transform:translateY(0) rotate(-5deg)}
-  25%,75%{transform:translateY(-3px) rotate(0)}
-  50%{transform:translateY(0) rotate(5deg)}
-}
-@keyframes chick-walk{
-  0%,100%{transform:translateY(0) rotate(-10deg)}
-  25%,75%{transform:translateY(-7px) rotate(0)}
-  50%{transform:translateY(0) rotate(10deg)}
-}
-@keyframes chick-celeb{
-  0%,100%{transform:translateY(0) rotate(-4deg)}
-  40%{transform:translateY(-8px) rotate(3deg)}
-  65%{transform:translateY(-1px) rotate(0)}
+.pchick-i .chick-svg{width:100%;height:100%;display:block;overflow:visible;position:relative}
+/* 走路：兩步一週期，腳著地時身體落下、中步稍抬，同步輕微前後傾 */
+.progress.walking:not(.finished) .pchick-i{animation:duck-bob .6s ease-in-out infinite}
+@keyframes duck-bob{
+  0%,100%{transform:translateY(0) rotate(-1.6deg)}
+  25%{transform:translateY(-3px) rotate(-0.3deg)}
+  50%{transform:translateY(0) rotate(1.6deg)}
+  75%{transform:translateY(-3px) rotate(0.3deg)}
 }
 
-/* 內嵌 SVG：翅膀、旗子、腳、星星（外層 hop 已負責整體搖擺，條上不再叠內層 hop） */
-.chick-svg{overflow:visible}
-.ck-flag,.ck-sparks{visibility:hidden;opacity:0}
-.is-celeb .ck-flag,.is-celeb .ck-sparks{visibility:visible;opacity:1}
-.pchick .ck-hop{animation:none}
-.ck-wing-l,.ck-wing-r,.ck-cloth-wave,.ck-foot-l,.ck-foot-r,.ck-spark,.ck-hop,.ck-tuft{
-  transform-box:fill-box;
+/* 小鴨分鏡：條上 walk-1/2 輪替，頂欄站立，慶祝／成績 stand↔jump */
+.chick-svg{overflow:visible;position:relative;display:block;line-height:0}
+.duck-img{
+  position:absolute;
+  left:50%;
+  bottom:0;
+  transform:translateX(-50%);
+  width:auto;
+  max-width:none;
+  height:100%;
+  object-fit:contain;
+  object-position:bottom center;
+  pointer-events:none;
+  user-select:none;
+  -webkit-user-select:none;
+  visibility:hidden;
+  opacity:0;
+  z-index:1;
 }
-.chick-svg:not(.is-celeb) .ck-wing-l{animation:wing-l 1.3s ease-in-out infinite}
-.chick-svg:not(.is-celeb) .ck-wing-r{animation:wing-r 1.3s ease-in-out infinite}
-.progress.walking .chick-svg:not(.is-celeb) .ck-wing-l,
-.progress.walking .chick-svg:not(.is-celeb) .ck-wing-r{animation-duration:.32s}
-@keyframes wing-l{0%,100%{transform:rotate(8deg)}50%{transform:rotate(-10deg)}}
-@keyframes wing-r{0%,100%{transform:rotate(-8deg)}50%{transform:rotate(10deg)}}
-.progress.walking .ck-foot-l{animation:foot-l .32s ease-in-out infinite}
-.progress.walking .ck-foot-r{animation:foot-r .32s ease-in-out infinite}
-@keyframes foot-l{0%,100%{transform:translateY(0)}50%{transform:translateY(-2px)}}
-@keyframes foot-r{0%,100%{transform:translateY(-2px)}50%{transform:translateY(0)}}
-/* 慶祝：木棍與右翅同一組、位置固定；只有旗布從貼杆的那一側飄動 */
-.is-celeb .ck-cloth-wave{
-  animation:cloth-flutter .7s ease-in-out infinite;
-  transform-origin:0% 0%;
-  transform-box:fill-box;
+/* 正面兩張共用畫布（jump 已在圖裡抬高），放大讓站立的頭到腳填滿容器 */
+.duck-stand,.duck-jump{height:calc(100% * 320 / 265)}
+.chick-svg::after{
+  content:"";
+  position:absolute;
+  left:50%;
+  bottom:1%;
+  width:58%;
+  height:8%;
+  background:rgba(74,58,50,.15);
+  border-radius:50%;
+  transform:translateX(-50%);
+  z-index:0;
+  pointer-events:none;
 }
-@keyframes cloth-flutter{
-  0%,100%{transform:rotate(0deg) scaleX(1)}
-  25%{transform:rotate(6deg) scaleX(1.06)}
-  50%{transform:rotate(-4deg) scaleX(.97)}
-  75%{transform:rotate(3deg) scaleX(1.03)}
+/* 頂欄：正面站立，靜止 */
+.chick .duck-stand{visibility:visible;opacity:1}
+/* 進度條進行中：側面。停下時停在第 1 格 */
+.pchick .chick-svg:not(.is-celeb) .duck-walk-1{visibility:visible;opacity:1}
+.pchick .chick-svg:not(.is-celeb) .duck-stand{visibility:hidden;opacity:0}
+/* 走動：硬切兩格，每格 0.30s，不交叉淡入淡出 */
+.progress.walking .chick-svg:not(.is-celeb) .duck-walk-1,
+.progress.walking .chick-svg:not(.is-celeb) .duck-walk-2{visibility:visible}
+.progress.walking .chick-svg:not(.is-celeb) .duck-walk-1{animation:duck-step-a .6s steps(1,end) infinite}
+.progress.walking .chick-svg:not(.is-celeb) .duck-walk-2{animation:duck-step-b .6s steps(1,end) infinite}
+@keyframes duck-step-a{
+  0%,49.999%{opacity:1;visibility:visible}
+  50%,100%{opacity:0;visibility:hidden}
 }
-.is-celeb .ck-hop{animation:celeb-hop .7s ease-in-out infinite;transform-origin:50% 100%}
-@keyframes celeb-hop{0%,100%{transform:translateY(0)}40%{transform:translateY(-9px)}65%{transform:translateY(-1px)}}
-.pchick .is-celeb .ck-hop{animation:none} /* 條上 hop 已由 .pchick-i 負責 */
-.is-celeb .ck-spark{animation:sparkle 1s ease-in-out infinite;transform-origin:50% 50%}
-.is-celeb .ck-spark:nth-child(2){animation-delay:.2s}
-.is-celeb .ck-spark:nth-child(3){animation-delay:.45s}
-.is-celeb .ck-spark:nth-child(4){animation-delay:.15s}
-@keyframes sparkle{0%,100%{opacity:.25;transform:scale(.7) rotate(0)}50%{opacity:1;transform:scale(1.15) rotate(18deg)}}
+@keyframes duck-step-b{
+  0%,49.999%{opacity:0;visibility:hidden}
+  50%,100%{opacity:1;visibility:visible}
+}
+/* 最後一題／成績頁：正面站立與跳躍輪替，跳躍再往上抬一點 */
+.pchick .is-celeb .duck-walk-1,
+.pchick .is-celeb .duck-walk-2{visibility:hidden;opacity:0;animation:none}
+.pchick .is-celeb .duck-stand,
+.result-chick .duck-stand{
+  visibility:visible;
+  animation:duck-hop-stand .9s ease-in-out infinite;
+}
+.pchick .is-celeb .duck-jump,
+.result-chick .duck-jump{
+  visibility:visible;
+  animation:duck-hop-jump .9s ease-in-out infinite;
+}
+@keyframes duck-hop-stand{
+  0%,20%{opacity:1}
+  28%,70%{opacity:0}
+  78%,100%{opacity:1}
+}
+@keyframes duck-hop-jump{
+  0%,20%{opacity:0;transform:translateX(-50%) translateY(0)}
+  28%{opacity:1;transform:translateX(-50%) translateY(-6px)}
+  48%{opacity:1;transform:translateX(-50%) translateY(-12px)}
+  66%{opacity:1;transform:translateX(-50%) translateY(-3px)}
+  78%,100%{opacity:0;transform:translateX(-50%) translateY(0)}
+}
 
-/* 結算頁：小雞拿旗慶祝 */
+/* 結算頁：正面小鴨 hop（圖幀切換，容器本身不擠壓） */
 .result-card{padding-top:1.05rem;overflow:visible}
 .result-chick{
   display:flex;justify-content:center;align-items:flex-end;
-  height:7.1rem;margin:.1rem 0 .15rem;
+  height:9rem;margin:.35rem 0 .2rem;
   overflow:visible;pointer-events:none;
 }
-.result-chick .chick-svg{width:6.6rem;height:6.3rem;display:block;overflow:visible;margin-right:1.2rem}
+.result-chick .chick-svg{
+  width:5.2rem;height:7.1rem;display:block;overflow:visible;margin:0 auto;
+  transform-origin:50% 100%;
+  position:relative;
+}
 
 @media (prefers-reduced-motion:reduce){
   .pchick-i,.progress.walking .pchick-i,.progress.finished .pchick-i,
-  .chick-svg *,.chick .ck-hop{animation:none!important}
-  .pchick{transition:none}
+  .chick-svg *,.chick .chick-svg,.result-chick .chick-svg,
+  .duck-img{animation:none!important}
+  .pchick,.progress>div,.progress.walking .pchick{transition:none}
+  .pchick .chick-svg:not(.is-celeb) .duck-walk-1,
+  .pchick .is-celeb .duck-stand,
+  .result-chick .duck-stand,
+  .chick .duck-stand{visibility:visible;opacity:1}
+  .duck-walk-2,.duck-jump{visibility:hidden;opacity:0}
 }
 .qtext{font-size:1.3rem;font-weight:800;margin:.3rem 0 1rem;white-space:pre-wrap;color:var(--ink)}
 .passage{
