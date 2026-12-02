@@ -42,7 +42,12 @@
     var tpl = document.getElementById("chick-tpl");
     if (slot && tpl && !slot.querySelector(".chick-svg")) slot.appendChild(tpl.content.cloneNode(true));
   }
-  function start() { preloadDucks(); mountChick(); load(0); }
+  function syncHeaderH() {
+    var h = document.querySelector(".topbar");
+    if (!h) return;
+    document.documentElement.style.setProperty("--header-h", h.offsetHeight + "px");
+  }
+  function start() { preloadDucks(); mountChick(); syncHeaderH(); load(0); window.addEventListener("resize", syncHeaderH); if (document.fonts && document.fonts.ready) document.fonts.ready.then(syncHeaderH); }
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", start);
   else start();
 })();
@@ -51,11 +56,13 @@
 <body>
 <div class="sky-decor" aria-hidden="true"></div>
 <header class="topbar">
-  <button id="homeBtn" class="iconbtn" aria-label="回首頁"><img src="images/icons/icon-house.svg" alt="" width="38" height="38"></button>
-  <h1><img class="title-logo" src="images/title-logo.webp" width="1100" height="422" alt="紫嫈的三年級加油站"></h1>
-  <span class="spacer chick" aria-hidden="true"></span>
+  <div class="topbar-row">
+    <button id="homeBtn" class="iconbtn" aria-label="回首頁"><img src="images/icons/icon-house.svg" alt="" width="38" height="38"></button>
+    <h1><img class="title-logo" src="images/title-logo.webp" width="1100" height="422" alt="紫嫈的三年級加油站"></h1>
+    <span class="spacer chick" aria-hidden="true"></span>
+  </div>
+  <div class="header-divider" aria-hidden="true"></div>
 </header>
-<div class="header-divider" aria-hidden="true"></div>
 <template id="chick-tpl">
 <span class="chick-svg" aria-hidden="true">
   <img class="duck-img duck-stand" src="images/duck-stand.webp" width="270" height="280" alt="">

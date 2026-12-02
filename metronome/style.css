@@ -37,11 +37,15 @@ body{
   gap:.5rem;
   padding:.55rem .8rem;
   padding-top:max(.7rem,env(safe-area-inset-top));
-  background:color-mix(in srgb,var(--bg) 92%,#fff);
+  background:var(--bg);
+  box-shadow:0 3px 10px rgba(74,58,50,.12);
   position:sticky;
   top:0;
-  z-index:5;
+  z-index:20;
+  isolation:isolate;
 }
+main{position:relative;z-index:0;}
+
 .topbar h1{
   font-size:1.15rem;
   margin:0;

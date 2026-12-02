@@ -90,13 +90,13 @@ function advanceDuckBar(bar,toPct,done){
 
 function iconImg(id, cls){
   cls = cls || "subj-icon";
-  return '<img class="'+cls+'" src="images/icons/icon-'+id+'.svg" width="64" height="64" alt="">';
+  return '<img class="'+cls+'" src="images/icons/icon-'+id+'.svg" width="80" height="80" alt="">';
 }
 
 // ---------- 首頁 ----------
 function home(){
   var wb = load(KEY_W, []);
-  var h = '<p class="greet">嗨，小練習生！今天想練習什麼呢？😊</p><div class="grid">';
+  var h = '<p class="greet">✦ 讓夢想閃閃發光吧✦ <span class="greet-rest">今天想練習什麼呢？</span></p><div class="grid">';
   D.subjects.forEach(function(s){ h += '<button class="big subject'+(s.featured?' exam':'')+'" style="--uc:'+s.color+'" data-s="'+s.id+'"><span class="subj-ico-wrap" aria-hidden="true">'+iconImg(s.id)+'</span><span class="subj-label">'+esc(s.name)+'</span>'+(s.sub?'<small class="sub">'+esc(s.sub)+'</small>':'')+'</button>'; });
   h += '</div><div class="row"><button class="big secondary" id="wbBtn">'+iconImg("wrongbook","subj-icon subj-icon-btn")+' 我的錯題本（'+wb.length+'）</button><button class="big secondary" id="parentBtn">'+iconImg("parent","subj-icon subj-icon-btn")+' 家長區</button></div>';
   el(h);
