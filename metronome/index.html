@@ -9,11 +9,11 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=M+PLUS+Rounded+1c:wght@400;500;700;800&family=Zen+Maru+Gothic:wght@400;500;700;900&display=swap" rel="stylesheet">
-<link rel="preload" as="image" href="../images/duck-walk-1.png">
-<link rel="preload" as="image" href="../images/duck-walk-2.png">
-<link rel="preload" as="image" href="../images/duck-stand.png">
-<link rel="preload" as="image" href="../images/duck-jump.png">
-<link rel="preload" as="image" href="../images/house.png">
+<link rel="preload" as="image" href="../images/duck-walk-1.webp">
+<link rel="preload" as="image" href="../images/duck-walk-2.webp">
+<link rel="preload" as="image" href="../images/duck-stand.webp">
+<link rel="preload" as="image" href="../images/duck-jump.webp">
+<link rel="preload" as="image" href="../images/icons/icon-house.svg">
 <script>
 (function () {
   var t = Date.now();
@@ -22,7 +22,7 @@
   css.href = "style.css?t=" + t;
   document.head.appendChild(css);
   function start() {
-    ["../images/duck-stand.png","../images/duck-jump.png","../images/duck-walk-1.png","../images/duck-walk-2.png","../images/house.png"].forEach(function(src){
+    ["../images/duck-stand.webp","../images/duck-jump.webp","../images/duck-walk-1.webp","../images/duck-walk-2.webp","../images/icons/icon-house.svg"].forEach(function(src){
       var i = new Image();
       i.src = src;
     });
@@ -37,11 +37,11 @@
 </head>
 <body>
 <header class="topbar">
-  <a href="../" class="iconbtn" id="homeLink" aria-label="回練習站"><img src="../images/house.png" alt="" width="38" height="38"></a>
+  <a href="../" class="iconbtn" id="homeLink" aria-label="回練習站"><img src="../images/icons/icon-house.svg" alt="" width="38" height="38"></a>
   <h1><span class="title-hl">紫嫈的練琴節拍器</span></h1>
   <span class="spacer chick" aria-hidden="true">
     <span class="chick-svg">
-      <img class="duck-img duck-stand" src="../images/duck-stand.png" width="205" height="320" alt="">
+      <img class="duck-img duck-stand" src="../images/duck-stand.webp" width="270" height="280" alt="">
     </span>
   </span>
 </header>
@@ -70,8 +70,8 @@
     <div class="beat-stage">
       <div id="beatDuck" class="beat-duck" aria-hidden="true">
         <span class="chick-svg">
-          <img class="duck-img duck-stand" src="../images/duck-stand.png" width="205" height="320" alt="">
-          <img class="duck-img duck-jump" src="../images/duck-jump.png" width="205" height="320" alt="">
+          <img class="duck-img duck-stand" src="../images/duck-stand.webp" width="270" height="280" alt="">
+          <img class="duck-img duck-jump" src="../images/duck-jump.webp" width="270" height="280" alt="">
         </span>
       </div>
       <div id="beats" class="beats" role="presentation"></div>
@@ -106,8 +106,8 @@
       <div></div>
       <span class="pchick" aria-hidden="true"><span class="pchick-i">
         <span class="chick-svg">
-          <img class="duck-img duck-walk-1" src="../images/duck-walk-1.png" width="125" height="176" alt="">
-          <img class="duck-img duck-walk-2" src="../images/duck-walk-2.png" width="125" height="176" alt="">
+          <img class="duck-img duck-walk-1" src="../images/duck-walk-1.webp" width="170" height="220" alt="">
+          <img class="duck-img duck-walk-2" src="../images/duck-walk-2.webp" width="170" height="220" alt="">
         </span>
       </span></span>
     </div>
@@ -133,8 +133,8 @@
   <div class="card done-card pop">
     <div class="done-duck" aria-hidden="true">
       <span class="chick-svg is-celeb">
-        <img class="duck-img duck-stand" src="../images/duck-stand.png" width="205" height="320" alt="">
-        <img class="duck-img duck-jump" src="../images/duck-jump.png" width="205" height="320" alt="">
+        <img class="duck-img duck-stand" src="../images/duck-stand.webp" width="270" height="280" alt="">
+        <img class="duck-img duck-jump" src="../images/duck-jump.webp" width="270" height="280" alt="">
       </span>
     </div>
     <div class="stars" aria-hidden="true">⭐⭐⭐</div>
@@ -147,11 +147,11 @@
 <div id="celebrate" class="celebrate" aria-hidden="true"></div>
 <div id="toast" role="status" aria-live="assertive"></div>
 <div class="duck-preload" aria-hidden="true">
-  <img src="../images/duck-stand.png" width="205" height="320" alt="">
-  <img src="../images/duck-jump.png" width="205" height="320" alt="">
-  <img src="../images/duck-walk-1.png" width="125" height="176" alt="">
-  <img src="../images/duck-walk-2.png" width="125" height="176" alt="">
-  <img src="../images/house.png" width="38" height="38" alt="">
+  <img src="../images/duck-stand.webp" width="270" height="280" alt="">
+  <img src="../images/duck-jump.webp" width="270" height="280" alt="">
+  <img src="../images/duck-walk-1.webp" width="170" height="220" alt="">
+  <img src="../images/duck-walk-2.webp" width="170" height="220" alt="">
+  <img src="../images/icons/icon-house.svg" width="38" height="38" alt="">
 </div>
 </body>
 </html>

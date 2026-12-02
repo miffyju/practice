@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="200" height="200" viewBox="0 0 200 200">
+  <g fill="none" stroke="none">
+    <path d="M22 28 L24.2 33.6 L30 34.2 L25.6 38 L27 44 L22 40.8 L17 44 L18.4 38 L14 34.2 L19.8 33.6 Z" fill="#ff7ab8" opacity=".35"/>
+    <path d="M168 18 L169.5 21.8 L173.6 22.2 L170.4 24.8 L171.3 28.8 L168 26.6 L164.7 28.8 L165.6 24.8 L162.4 22.2 L166.5 21.8 Z" fill="#7ad8ff" opacity=".4"/>
+    <path d="M110 86 L111.2 89 L114.5 89.3 L111.9 91.3 L112.6 94.5 L110 92.8 L107.4 94.5 L108.1 91.3 L105.5 89.3 L108.8 89 Z" fill="#ffe15a" opacity=".45"/>
+    <path d="M58 150 C58 146 62 143 66 146 C70 143 74 146 74 150 C74 156 66 162 66 162 C66 162 58 156 58 150 Z" fill="#ff8ab8" opacity=".28"/>
+    <path d="M150 128 C150 125 153 123 156 125 C159 123 162 125 162 128 C162 133 156 138 156 138 C156 138 150 133 150 128 Z" fill="#c9a6ff" opacity=".3"/>
+    <text x="92" y="48" font-size="14" fill="#c9a6ff" opacity=".32">✦</text>
+    <text x="30" y="110" font-size="13" fill="#7ad8ff" opacity=".28">✦</text>
+    <text x="170" y="170" font-size="12" fill="#ff7ab8" opacity=".3">✦</text>
+    <text x="80" y="176" font-size="14" fill="#a78bff" opacity=".26">♪</text>
+    <text x="186" y="90" font-size="12" fill="#ffb3d4" opacity=".24">♪</text>
+  </g>
+</svg>
+ls -la /workspace/prprecure/images/

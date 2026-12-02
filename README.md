@@ -30,7 +30,7 @@
 
 ## 檔案
 - `index.html`（載入器，檔名帶 `?t=Date.now()`）、`style.css`、`app.js`、`div.js`（直式除法）、`data.js`（題庫）、`gen.js`、`gen2.js`（數學產生器）、`legacy.js`（舊版題庫，只用來轉換舊錯題本）、`validate.js`（`node validate.js`）、`images/duck-stand.png`、`images/duck-jump.png`、`images/duck-walk-1.png`、`images/duck-walk-2.png`（練習站與節拍器共用的小鴨圖：走兩幀、站立、張翅跳）、`images/house.png`（左上角回首頁小房子）
-- 功能：錯題本、📝 計算紙（✖ 關閉；寫字時不會選取反白文字）、🔊 唸給我聽、英文拼字、📋 複製結果給教練、Google 表單自動回報。
+- 功能：錯題本、📝 計算紙（✖ 關閉；寫字時不會選取反白文字）、🔊 唸給我聽、英文拼字、Google 表單自動回報成績與錯題。
 - 自動回報欄位不變：科目＝科別卡名稱（國語／數學…／期末衝刺），題組＝單元名稱。送失敗暫存 `p3_outbox`（最多 50 筆）。
 - 舊版 localStorage 錯題本會在開啟時自動轉換成自足格式（`migrateWB()`），不會壞。
 

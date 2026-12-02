@@ -87,25 +87,31 @@ function advanceDuckBar(bar,toPct,done){
   });
 }
 
+
+function iconImg(id, cls){
+  cls = cls || "subj-icon";
+  return '<img class="'+cls+'" src="images/icons/icon-'+id+'.svg" width="64" height="64" alt="">';
+}
+
 // ---------- 首頁 ----------
 function home(){
   var wb = load(KEY_W, []);
   var h = '<p class="greet">嗨，小練習生！今天想練習什麼呢？😊</p><div class="grid">';
-  D.subjects.forEach(function(s){ h += '<button class="big subject'+(s.featured?' exam':'')+'" style="--uc:'+s.color+'" data-s="'+s.id+'"><span aria-hidden="true">'+s.icon+'</span> '+esc(s.name)+(s.sub?'<small class="sub">'+esc(s.sub)+'</small>':'')+'</button>'; });
-  h += '</div><div class="row"><button class="big secondary" id="wbBtn">📒 我的錯題本（'+wb.length+'）</button><button class="big secondary" id="parentBtn">👪 家長區</button></div>';
+  D.subjects.forEach(function(s){ h += '<button class="big subject'+(s.featured?' exam':'')+'" style="--uc:'+s.color+'" data-s="'+s.id+'"><span class="subj-ico-wrap" aria-hidden="true">'+iconImg(s.id)+'</span><span class="subj-label">'+esc(s.name)+'</span>'+(s.sub?'<small class="sub">'+esc(s.sub)+'</small>':'')+'</button>'; });
+  h += '</div><div class="row"><button class="big secondary" id="wbBtn">'+iconImg("wrongbook","subj-icon subj-icon-btn")+' 我的錯題本（'+wb.length+'）</button><button class="big secondary" id="parentBtn">'+iconImg("parent","subj-icon subj-icon-btn")+' 家長區</button></div>';
   el(h);
   app.querySelectorAll("[data-s]").forEach(function(b){ b.onclick=function(){ units(b.dataset.s); }; });
   document.getElementById("wbBtn").onclick=wrongbook;
   document.getElementById("parentBtn").onclick=parent;
 }
 function units(sid){
-  var s=subj(sid), h='<h2>'+s.icon+' '+esc(s.name)+(s.sub?'<small class="sub2">（'+esc(s.sub)+'）</small>':'')+'</h2><p class="muted">選一個單元開始，每回合最多 '+ROUND+' 題，每次的題目都不一樣。</p>', last=null;
+  var s=subj(sid), h='<h2>'+iconImg(s.id,"subj-icon subj-icon-h")+' <span>'+esc(s.name)+'</span>'+(s.sub?'<small class="sub2">（'+esc(s.sub)+'）</small>':'')+'</h2><p class="muted">選一個單元開始，每回合最多 '+ROUND+' 題，每次的題目都不一樣。</p>', last=null;
   s.units.forEach(function(u){
     if(!SHOW_DIV && (u.id==="mdiv" || u.custom==="longdiv")) return;
-    if(u.group&&u.group!==last){ if(last!==null) h+='</div>'; h+='<h3 class="grp">'+esc((D.groups&&D.groups[u.group])||u.group)+'</h3><div class="grid">'; last=u.group; }
+    if(u.group&&u.group!==last){ if(last!==null) h+='</div>'; h+='<h3 class="grp">'+(u.group==="final"?iconImg("final","subj-icon subj-icon-grp")+" ":"")+esc((D.groups&&D.groups[u.group])||u.group)+'</h3><div class="grid">'; last=u.group; }
     else if(last===null){ h+='<div class="grid">'; last=u.group||""; }
-    h+='<button class="big unitc" style="--uc:'+s.color+'" data-u="'+u.id+'">'+esc(u.name)+' <span class="muted">（'+(u.custom?'一步一步算，題目每次不同':genList(u).length?'題目無限變化':poolSize(u)+'題，每次抽題')+'）</span></button>'; });
-  el(h+'</div><div class="row"><button class="big secondary" id="back">⬅ 回首頁</button></div>');
+    h+='<button class="big unitc" style="--uc:'+s.color+'" data-s="'+s.id+'" data-u="'+u.id+'">'+esc(u.name)+' <span class="muted">（'+(u.custom?'一步一步算，題目每次不同':genList(u).length?'題目無限變化':poolSize(u)+'題，每次抽題')+'）</span></button>'; });
+  el(h+'</div><div class="row"><button class="big secondary" id="back">'+iconImg("house","subj-icon subj-icon-btn")+' 回首頁</button></div>');
   app.querySelectorAll("[data-u]").forEach(function(b){ b.onclick=function(){
     var u=unit(s,b.dataset.u);
     if(u.custom){ if(CUSTOM[u.custom]) CUSTOM[u.custom].open(s,u); else toast("這個練習還在準備中"); return; }
@@ -360,7 +366,11 @@ function showQ(){
   } else {
     h+='<div class="dispwrap"><div class="display empty" id="disp" role="textbox" aria-readonly="true" aria-label="你的答案" aria-live="polite"></div>';
     h+='<button type="button" class="ok sideok" data-k="✔" aria-label="送出">✔</button></div>';
-    h+='<div id="fb"></div>';
+  }
+  /* 下一題放在說明上方，答完就能按到，不必捲到說明底下跟瀏覽器選單打架 */
+  h+='<div class="row next-row" id="nextRow"></div>';
+  h+='<div id="fb"></div>';
+  if(q.type==="num"){
     var frac=needsFracKeys(q), keys=frac?["1","2","3","4","5","6","7","8","9",".","0","/","⌫","清除"]:["1","2","3","4","5","6","7","8","9","⌫","0","清除"];
     h+='<div class="keypad'+(frac?" frac":"")+'" aria-label="數字鍵盤">';
     keys.forEach(function(k){
@@ -369,8 +379,7 @@ function showQ(){
       h+='<button type="button" data-k="'+k+'" aria-label="'+lab+'"'+cls+'>'+k+'</button>'; });
     h+='</div>';
   }
-  if(q.type!=="num") h+='<div id="fb"></div>';
-  h+='<div class="row" id="nextRow"></div></div></div>';
+  h+='</div></div>';
   var spWas=SP.isOpen(); el(h);
   var pg=app.querySelector(".progress"); if(pg){ if(prevPct===curPct){ pg.style.setProperty("--p",curPct+"%"); pg.style.setProperty("--d",curPct+"%"); } else requestAnimationFrame(function(){ requestAnimationFrame(function(){ advanceDuckBar(pg,curPct); }); }); }
   SP.reset(); if(g.u.scratch){ var spb=document.createElement("button"); spb.className="big secondary spbtn"; spb.id="spBtn"; spb.setAttribute("aria-expanded","false"); spb.innerHTML="📝 計算紙"; tap(spb, SP.toggle); document.querySelector(".quiz .card").appendChild(spb); if(spWas) SP.open(); }
@@ -416,22 +425,21 @@ function answer(a, btn){
   }
 }
 function revealFb(){
+  var next=document.getElementById("next");
   var fb=document.getElementById("fb");
-  if(!fb || !fb.firstChild) return;
+  var target=next || (fb && fb.firstChild ? fb : null);
+  if(!target) return;
   var reduced=false;
   try{ reduced=window.matchMedia("(prefers-reduced-motion: reduce)").matches; }catch(e){}
   requestAnimationFrame(function(){
-    if(!window.matchMedia("(max-width:720px)").matches) return;
-    var bar=document.querySelector(".topbar");
-    var pad=(bar?bar.getBoundingClientRect().height:0)+8;
-    var tall=fb.getBoundingClientRect().height>(window.innerHeight-pad);
-    fb.scrollIntoView({block:tall?"start":"nearest", inline:"nearest", behavior:reduced?"auto":"smooth"});
+    target.scrollIntoView({block:"nearest", inline:"nearest", behavior:reduced?"auto":"smooth"});
   });
 }
 function diffHTML(a,ans){ var s=String(ans).toLowerCase(); return '<span class="diff">'+a.split("").map(function(c,i){ return c.toLowerCase()===s[i]?esc(c):'<span class="bad">'+esc(c)+'</span>'; }).join("")+'</span>'; }
 function explainHTML(q){ return '<ol>'+q.explain.map(function(s){return '<li>'+esc(s)+'</li>';}).join('')+'</ol>'; }
 function finishQ(correct){
   var pad=app.querySelector(".keypad"); if(pad) pad.hidden=true; var side=app.querySelector(".dispwrap button"); if(side) side.hidden=true; var d=document.getElementById("disp"); if(d) d.classList.add("is-done");
+  try{ SP.close(); }catch(e){}
   var it=R.items[R.i], g=getQ(it), firstTry=correct&&R.cur.tries.length===1;
   R.results.push({it:it, q:g.q.q, unit:g.u.name, tries:R.cur.tries.slice(), answer:String(g.q.answer), correct:correct, firstTry:firstTry});
   // 錯題本
@@ -526,6 +534,15 @@ function showSendStatus(ok){
   el.textContent=ok?"📨 已送給媽媽":"📨 稍後自動補送";
 }
 
+
+function rewardStars(n){
+  var h="";
+  for(var i=0;i<3;i++){
+    h+='<img class="reward-star'+(i<n?"":" empty")+'" src="images/magic/reward-star.svg" alt="" width="72" height="72">';
+  }
+  return h;
+}
+
 // ---------- 結算 ----------
 function end(){
   var n=R.results.length, right=R.results.filter(function(r){return r.correct;}).length, first=R.results.filter(function(r){return r.firstTry;}).length;
@@ -534,17 +551,16 @@ function end(){
   var rec={date:today(), subject:R.sname, unit:R.uname, total:n, right:right, first:first, stars:stars,
     wrong:wrong.map(function(r){return {q:r.q,tries:r.tries,answer:r.answer,unit:r.unit,detail:r.detail||""};})};
   var hist=load(KEY_H,[]); hist.unshift(rec); save(KEY_H,hist.slice(0,50));
-  var h='<div class="card result-card" style="text-align:center"><div class="result-chick" aria-hidden="true">'+chickSVG("celeb")+'</div><h2>'+(stars>=2?"🎊 做得好！":"👍 繼續加油！")+'</h2><div class="stars pop" aria-label="'+stars+'顆星">'+"⭐".repeat(stars)+"☆".repeat(3-stars)+'</div>'+
+  var h='<div class="card result-card" style="text-align:center"><div class="result-chick" aria-hidden="true">'+chickSVG("celeb")+'</div><h2>'+(stars>=2?"🎊 做得好！":"👍 繼續加油！")+'</h2><div class="stars pop" aria-label="'+stars+'顆星">'+rewardStars(stars)+'</div>'+
     '<div class="score">'+right+' / '+n+'</div><p class="muted">第一次就答對 '+first+' 題</p><p class="muted" id="sendStat"></p></div>';
   if(wrong.length){
     h+='<div class="card"><h3>要再練習的題目</h3><ol>';
     wrong.forEach(function(r){ h+='<li>'+esc(r.q)+'<br><span class="muted">'+(r.detail?esc(r.detail)+'<br>':'你的答案：'+esc(r.tries.join("、"))+'　')+'正確答案：'+esc(r.answer)+'</span></li>'; });
     h+='</ol></div>';
   }
-  h+='<div class="row"><button class="big primary" id="copy">📋 複製結果給教練</button><button class="big secondary" id="again">🔁 再玩一次</button><button class="big secondary" id="hm">🏠 回首頁</button></div><div id="fallback"></div>';
+  h+='<div class="row result-actions"><button class="big primary" id="again">🔁 再玩一次</button><button class="big secondary" id="hm">'+iconImg("house","subj-icon subj-icon-btn")+' 回首頁</button></div>';
   el(h); if(stars>=2) celebrate();
   enqueueAndSend(roundFields(right, n)).then(showSendStatus, function(){ showSendStatus(false); });
-  document.getElementById("copy").onclick=function(){ copyText(summary(rec)); };
   document.getElementById("hm").onclick=home;
   document.getElementById("again").onclick=function(){
     if(R.isWB) return wrongbook();
@@ -574,11 +590,11 @@ function copyText(t){
 // ---------- 錯題本 ----------
 function wrongbook(){
   var wb=load(KEY_W,[]).filter(function(w){return (w.gen||w.v===2)&&getQ(w);});
-  var h='<h2>📒 我的錯題本</h2>';
-  if(!wb.length){ el(h+'<div class="card">目前沒有錯題，太厲害了！🌟</div><div class="row"><button class="big secondary" id="hm">🏠 回首頁</button></div>'); document.getElementById("hm").onclick=home; return; }
+  var h='<h2>'+iconImg("wrongbook","subj-icon subj-icon-h")+' 我的錯題本</h2>';
+  if(!wb.length){ el(h+'<div class="card">目前沒有錯題，太厲害了！🌟</div><div class="row"><button class="big secondary" id="hm">'+iconImg("house","subj-icon subj-icon-btn")+' 回首頁</button></div>'); document.getElementById("hm").onclick=home; return; }
   h+='<p class="muted">共 '+wb.length+' 題。重做時第一次就答對，題目就會從錯題本畢業喔！</p><div class="row"><button class="big primary" id="redo">✏️ 重做錯題（最多10題）</button></div><div class="card"><ol>';
   wb.forEach(function(w){ var g=getQ(w); h+='<li>'+esc(g.q.q)+' <span class="muted">（'+esc(g.s.name)+'・'+esc(g.u.name)+'）</span></li>'; });
-  el(h+'</ol></div><div class="row"><button class="big secondary" id="hm">🏠 回首頁</button></div>');
+  el(h+'</ol></div><div class="row"><button class="big secondary" id="hm">'+iconImg("house","subj-icon subj-icon-btn")+' 回首頁</button></div>');
   document.getElementById("hm").onclick=home;
   document.getElementById("redo").onclick=function(){ start("錯題本","錯題重做",shuffle(wb).slice(0,10).map(function(w){return w.gen?(w.lg?{sid:w.sid,uid:w.uid,gen:w.gen,seed:w.seed,g:w.g,lg:1,sn:w.sn,un:w.un,scr:w.scr}:{sid:w.sid,uid:w.uid,gen:w.gen,seed:w.seed,g:w.g}):{sid:w.sid,uid:w.uid,idx:w.idx};}),true); };
 }
@@ -586,12 +602,12 @@ function wrongbook(){
 // ---------- 家長區 ----------
 function parent(){
   var hist=load(KEY_H,[]);
-  var h='<h2>👪 家長區</h2><div class="card"><h3>最近練習紀錄</h3>';
+  var h='<h2>'+iconImg("parent","subj-icon subj-icon-h")+' 家長區</h2><div class="card"><h3>最近練習紀錄</h3>';
   if(!hist.length) h+='<p>還沒有紀錄。</p>';
   else { h+='<table><thead><tr><th>日期</th><th>科目・單元</th><th>成績</th></tr></thead><tbody>';
     hist.slice(0,20).forEach(function(r,i){ h+='<tr><td>'+esc(r.date)+'</td><td>'+esc(r.subject)+'・'+esc(r.unit)+'</td><td>'+r.right+'/'+r.total+' '+"⭐".repeat(r.stars)+' <button class="iconbtn" data-c="'+i+'" aria-label="複製這次結果">📋</button></td></tr>'; });
     h+='</tbody></table>'; }
-  h+='<p class="muted">紀錄存在這台裝置的瀏覽器裡。每一回合的成績和錯題會送給媽媽；沒網路時先暫存，下次開啟再送。</p><div id="fallback"></div></div><div class="row"><button class="big secondary" id="clr">🗑 清除所有紀錄與錯題本</button><button class="big secondary" id="hm">🏠 回首頁</button></div>';
+  h+='<p class="muted">紀錄存在這台裝置的瀏覽器裡。每一回合的成績和錯題會送給媽媽；沒網路時先暫存，下次開啟再送。</p><div id="fallback"></div></div><div class="row"><button class="big secondary" id="clr">🗑 清除所有紀錄與錯題本</button><button class="big secondary" id="hm">'+iconImg("house","subj-icon subj-icon-btn")+' 回首頁</button></div>';
   el(h);
   app.querySelectorAll("[data-c]").forEach(function(b){ b.onclick=function(){ copyText(summary(hist[+b.dataset.c])); }; });
   document.getElementById("hm").onclick=home;

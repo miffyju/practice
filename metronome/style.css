@@ -83,7 +83,7 @@ body{
   z-index:1;
 }
 /* 正面兩張共用畫布（jump 已在圖裡抬高），放大讓站立的頭到腳填滿容器 */
-.duck-stand,.duck-jump{height:calc(100% * 320 / 265)}
+.duck-stand,.duck-jump{height:100%}
 .chick-svg::after{
   content:"";
   position:absolute;

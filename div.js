@@ -341,8 +341,8 @@ function renderBody(){
   if(c.done){
     var chk=P.r>0?P.q+" × "+P.d+" ＋ "+P.r+" ＝ "+P.N:P.q+" × "+P.d+" ＝ "+P.N;
     var extra=c.events.length?'<p class="dv-miss">這一題有算錯的地方，我已經記起來，等一下一起看。</p>':"";
-    h+='<div class="dv-dock"><div class="dv-fb good pop"><b class="fb-title">🎉 '+esc(A.pick(["太棒了！","算完囉，好厲害！","完全正確！⭐","你真會算！"]))+'</b><p class="dv-ans">'+P.N+' ÷ '+P.d+' ＝ '+P.q+(P.r>0?' …… 餘 '+P.r:'')+'</p><p class="dv-verify">驗算：'+chk+'</p>'+extra+'</div>';
-    h+='<div class="row dv-next"><button type="button" class="big primary" data-a="next" id="dvNext">'+(last?"看成績 🏁":"下一題 ➡")+'</button></div></div>';
+    h+='<div class="dv-dock"><div class="row dv-next"><button type="button" class="big primary" data-a="next" id="dvNext">'+(last?"看成績 🏁":"下一題 ➡")+'</button></div>';
+    h+='<div class="dv-fb good pop"><b class="fb-title">🎉 '+esc(A.pick(["太棒了！","算完囉，好厲害！","完全正確！⭐","你真會算！"]))+'</b><p class="dv-ans">'+P.N+' ÷ '+P.d+' ＝ '+P.q+(P.r>0?' …… 餘 '+P.r:'')+'</p><p class="dv-verify">驗算：'+chk+'</p>'+extra+'</div></div>';
   } else {
     var st=stepNow();
     h+='<div class="dv-ask"><div class="dv-ask-h">這一步要算什麼？</div><div class="dv-ask-b"><span class="dv-steptag t-'+st.k+'">'+OPNAME[st.k]+'</span><span class="dv-q">'+esc(askText(st,P.n))+'</span></div></div>';
@@ -355,6 +355,14 @@ function renderBody(){
   }
   h+='</div></div>';
   body.innerHTML=h;
+  var nb=document.getElementById("dvNext");
+  if(nb){
+    var reduced=false;
+    try{ reduced=window.matchMedia("(prefers-reduced-motion: reduce)").matches; }catch(e){}
+    requestAnimationFrame(function(){
+      nb.scrollIntoView({block:"nearest", inline:"nearest", behavior:reduced?"auto":"smooth"});
+    });
+  }
 }
 function fbHTML(m){ return '<div class="dv-fb '+m.type+'">'+m.html+'</div>'; }
 function setMsg(type,html){ S.cur.msg={type:type,html:html}; var f=document.getElementById("dvFb"); if(f) f.innerHTML=fbHTML(S.cur.msg); }

@@ -9,11 +9,13 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=M+PLUS+Rounded+1c:wght@400;500;700;800&family=Zen+Maru+Gothic:wght@400;500;700;900&display=swap" rel="stylesheet">
-<link rel="preload" as="image" href="images/duck-walk-1.png">
-<link rel="preload" as="image" href="images/duck-walk-2.png">
-<link rel="preload" as="image" href="images/duck-stand.png">
-<link rel="preload" as="image" href="images/duck-jump.png">
-<link rel="preload" as="image" href="images/house.png">
+<link rel="preload" as="image" href="images/duck-walk-1.webp">
+<link rel="preload" as="image" href="images/duck-walk-2.webp">
+<link rel="preload" as="image" href="images/duck-stand.webp">
+<link rel="preload" as="image" href="images/duck-jump.webp">
+<link rel="preload" as="image" href="images/icons/icon-house.svg">
+<link rel="preload" as="image" href="images/title-logo.webp">
+<link rel="preload" as="image" href="images/magic/background.webp">
 <script>
 (function () {
   var t = Date.now();
@@ -30,7 +32,7 @@
     document.body.appendChild(s);
   }
   function preloadDucks() {
-    ["images/duck-stand.png","images/duck-jump.png","images/duck-walk-1.png","images/duck-walk-2.png","images/house.png"].forEach(function(src){
+    ["images/duck-stand.webp","images/duck-jump.webp","images/duck-walk-1.webp","images/duck-walk-2.webp","images/icons/icon-house.svg"].forEach(function(src){
       var i = new Image();
       i.src = src;
     });
@@ -47,25 +49,27 @@
 </script>
 </head>
 <body>
+<div class="sky-decor" aria-hidden="true"></div>
 <header class="topbar">
-  <button id="homeBtn" class="iconbtn" aria-label="回首頁"><img src="images/house.png" alt="" width="38" height="38"></button>
-  <h1><span class="title-hl">紫嫈的三年級加油站</span></h1>
+  <button id="homeBtn" class="iconbtn" aria-label="回首頁"><img src="images/icons/icon-house.svg" alt="" width="38" height="38"></button>
+  <h1><img class="title-logo" src="images/title-logo.webp" width="1100" height="422" alt="紫嫈的三年級加油站"></h1>
   <span class="spacer chick" aria-hidden="true"></span>
 </header>
+<div class="header-divider" aria-hidden="true"></div>
 <template id="chick-tpl">
 <span class="chick-svg" aria-hidden="true">
-  <img class="duck-img duck-stand" src="images/duck-stand.png" width="205" height="320" alt="">
-  <img class="duck-img duck-jump" src="images/duck-jump.png" width="205" height="320" alt="">
-  <img class="duck-img duck-walk-1" src="images/duck-walk-1.png" width="125" height="176" alt="">
-  <img class="duck-img duck-walk-2" src="images/duck-walk-2.png" width="125" height="176" alt="">
+  <img class="duck-img duck-stand" src="images/duck-stand.webp" width="270" height="280" alt="">
+  <img class="duck-img duck-jump" src="images/duck-jump.webp" width="270" height="280" alt="">
+  <img class="duck-img duck-walk-1" src="images/duck-walk-1.webp" width="170" height="220" alt="">
+  <img class="duck-img duck-walk-2" src="images/duck-walk-2.webp" width="170" height="220" alt="">
 </span>
 </template>
 <div class="duck-preload" aria-hidden="true">
-  <img src="images/duck-stand.png" width="205" height="320" alt="">
-  <img src="images/duck-jump.png" width="205" height="320" alt="">
-  <img src="images/duck-walk-1.png" width="125" height="176" alt="">
-  <img src="images/duck-walk-2.png" width="125" height="176" alt="">
-  <img src="images/house.png" width="38" height="38" alt="">
+  <img src="images/duck-stand.webp" width="270" height="280" alt="">
+  <img src="images/duck-jump.webp" width="270" height="280" alt="">
+  <img src="images/duck-walk-1.webp" width="170" height="220" alt="">
+  <img src="images/duck-walk-2.webp" width="170" height="220" alt="">
+  <img src="images/icons/icon-house.svg" width="38" height="38" alt="">
 </div>
 <main id="app" tabindex="-1" aria-live="polite"></main>
 <div id="toast" role="status" aria-live="assertive"></div>

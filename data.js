@@ -1,6 +1,6 @@
 // 紫嫈的三年級加油站 期末版題庫（由建置程式產生）。group：final＝期末範圍（期中範圍已移除）；mix＝由其他單元抽題；數學題另由 gen.js／gen2.js 產生。
 window.PRACTICE_DATA = {
- groups: {"final":"🏁 期末範圍（第二次段考的新進度）"},
+ groups: {"final":"期末範圍（第二次段考的新進度）"},
  // 期中範圍（國語第1～6課、數學第1～4單元、社會第1～2單元、自然第1～2單元、英語 Starter～Review 1＋拼字1～2）的題組，以及期末衝刺的「數學 整冊總複習（單元1～9，fm3）」已移除；舊錯題本裡指到它們的題目由 app.js pruneWB() 清掉。
  removed: {"chinese":["cu1","cu2"],"math":["m1","m2","m3","m4"],"final":["fm3"],"english":["e12","e3","e4"],"social":["s1","s2"],"science":["n1","n2"]},
  subjects: [
