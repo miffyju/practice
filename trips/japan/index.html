@@ -2,405 +2,449 @@
 <html lang="zh-Hant-TW">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>2027 年 7 月日本親子遊行程（初稿）</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>2027 夏天・日本親子遊（初稿）</title>
 <meta name="description" content="2027/7/3–7/13 東京＋北海道親子遊行程初稿，更新日期 2026/12/11">
+<meta name="theme-color" content="#FFF8EC">
+<link rel="icon" href="assets/i-plane.webp" type="image/webp">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Huninn&display=swap" rel="stylesheet">
 <style>
-:root{--washi:#FFFCF6;--ink:#3E3A39;--coral:#F2A497;--yellow:#F6D27A;--blue:#A8D3E6;--green:#B9DAA5}
+:root{--bg:#FFF8EC;--card:#FFFDF8;--ink:#4A3A30;--coral:#F2A497;--yellow:#F6D27A;--blue:#A8D3E6;--green:#B9DAA5;--lav:#CDBBE8;--pink:#FBE0DA;--sh:4px 4px 0 var(--ink);--navh:58px}
 *{box-sizing:border-box;margin:0;padding:0}
-html{scroll-behavior:smooth}
-body{font-family:"Huninn","Noto Sans TC",sans-serif;background:var(--washi);color:var(--ink);line-height:1.75;font-size:16px;overflow-wrap:anywhere}
+html{scroll-behavior:smooth;scroll-padding-top:calc(var(--navh) + 12px)}
+body{font-family:"Huninn","Noto Sans TC",sans-serif;background:var(--bg);color:var(--ink);font-size:16px;line-height:1.7;overflow-x:hidden;overflow-wrap:anywhere;-webkit-text-size-adjust:100%}
+img{display:block;max-width:100%;height:auto}
 a{color:var(--ink)}
-a:focus-visible,button:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
-.wrap{max-width:960px;margin:0 auto;padding:12px 10px 56px}
-.card{border:3px solid var(--ink);border-radius:28px;background:var(--washi);overflow:hidden}
-.hero{margin-bottom:14px}
-.hero svg,.illust svg{display:block;width:100%;height:auto}
-.hero-art{background:var(--blue);overflow:hidden}
-.hero-text{border-top:3px solid var(--ink);padding:18px 14px 20px;text-align:center}
-.chips{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-bottom:12px}
-.chip{display:inline-block;border:3px solid var(--ink);border-radius:999px;padding:3px 12px;font-size:.9rem;line-height:1.45}
-.c-coral{background:var(--coral)}.c-yellow{background:var(--yellow)}.c-blue{background:var(--blue)}.c-green{background:var(--green)}
-h1{font-size:1.7rem;font-weight:400;letter-spacing:.06em;line-height:1.3}
-.sub{margin-top:8px}
-.draft{margin-top:14px;border:3px solid var(--ink);border-radius:20px;background:var(--yellow);padding:10px 14px;font-size:.92rem;text-align:left}
-.route{margin-top:12px;display:flex;flex-wrap:wrap;gap:6px;justify-content:center;font-size:.88rem}
-.route span{border:3px solid var(--ink);border-radius:14px;padding:2px 10px;background:var(--washi)}
-.secnav{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin:0 0 16px}
-.secnav a{text-decoration:none;border:3px solid var(--ink);border-radius:999px;padding:6px 14px;min-height:44px;display:inline-flex;align-items:center;font-size:.95rem}
-.secnav a:hover{background:var(--washi)}
-h2{font-size:1.35rem;font-weight:400;letter-spacing:.04em;line-height:1.4}
-h3{font-size:1.1rem;font-weight:400;letter-spacing:.03em;margin-bottom:8px}
-.section{border:3px solid var(--ink);border-radius:28px;padding:20px 14px 22px;margin-bottom:16px;background:var(--washi)}
-.section>h2{margin-bottom:12px;padding-bottom:8px;border-bottom:3px solid var(--ink)}
-.cap{font-size:.88rem;margin:-4px 0 12px}
-/* day tabs */
-.tabwrap{position:sticky;top:0;z-index:5;background:var(--washi);margin:0 -10px 14px;padding:8px 10px 6px;border-bottom:3px solid var(--ink)}
-.tabhint{font-size:.8rem;text-align:center;margin-bottom:4px}
-.daytabs{display:flex;gap:8px;overflow-x:auto;overscroll-behavior-x:contain;scroll-snap-type:x proximity;padding:4px 2px 10px;-webkit-overflow-scrolling:touch;scrollbar-width:thin;scrollbar-color:var(--ink) var(--washi)}
-.daytab{flex:0 0 auto;scroll-snap-align:center;min-width:74px;min-height:62px;padding:6px 8px;border:3px solid var(--ink);border-radius:20px;background:var(--washi);color:var(--ink);font-family:inherit;font-size:1rem;line-height:1.25;cursor:pointer;text-align:center}
-.daytab small{display:block;font-size:.74rem;margin-top:2px}
-.daytab .dot{display:inline-block;width:10px;height:10px;border:2px solid var(--ink);border-radius:50%;margin-right:4px;vertical-align:middle}
-.daytab .dot.tokyo{background:var(--coral)}.daytab .dot.hokkaido{background:var(--green)}.daytab .dot.travel{background:var(--blue)}
-.daytab[aria-selected=true].tokyo{background:var(--coral)}
-.daytab[aria-selected=true].hokkaido{background:var(--green)}
-.daytab[aria-selected=true].travel{background:var(--blue)}
-.daytab:hover{background:var(--yellow)}
-.panel[hidden]{display:none!important}
-.panel.is-active{animation:bounce-in .55s ease}
-@keyframes bounce-in{0%{opacity:0;transform:translateY(18px) scale(.96)}55%{opacity:1;transform:translateY(-8px) scale(1.02)}100%{opacity:1;transform:none}}
-@keyframes fade-in{from{opacity:0}to{opacity:1}}
-.day-head{display:flex;gap:12px;align-items:center;margin-bottom:14px}
-.badge{flex:0 0 auto;width:64px;height:64px;border:3px solid var(--ink);border-radius:50%;display:flex;flex-direction:column;align-items:center;justify-content:center;line-height:1.15;font-size:.8rem}
-.badge strong{font-size:1.15rem;font-weight:400}
-.illust{border:3px solid var(--ink);border-radius:24px;overflow:hidden;margin:0 0 16px}
-.row{display:grid;grid-template-columns:1fr;gap:6px;align-items:start;padding:12px 0;border-top:3px solid var(--ink)}
-.row:first-of-type{border-top:0;padding-top:0}
-.lab{display:inline-block;width:fit-content;border:3px solid var(--ink);border-radius:16px;padding:3px 12px;font-size:.88rem;background:var(--yellow);line-height:1.5}
-.row.r2 .lab{background:var(--blue)}.row.r3 .lab{background:var(--green)}.row.r4 .lab{background:var(--coral)}.row.r5 .lab{background:var(--yellow)}
-.note{margin-top:10px;border:3px solid var(--ink);border-radius:20px;padding:10px 14px;background:var(--green);font-size:.94rem}
-.note.warn{background:var(--yellow)}.note strong{font-weight:400;display:block;margin-bottom:2px}
-.pager{display:flex;gap:10px;justify-content:space-between;margin-top:16px}
-.pbtn{min-height:48px;flex:1;border:3px solid var(--ink);border-radius:20px;background:var(--washi);font-family:inherit;font-size:.95rem;color:var(--ink);cursor:pointer;padding:6px 10px}
-.pbtn:hover{background:var(--yellow)}
-.pbtn[disabled]{opacity:.4;cursor:default;background:var(--washi)}
-/* tables */
-.tw{border:3px solid var(--ink);border-radius:20px;overflow-x:auto;margin:10px 0;-webkit-overflow-scrolling:touch}
-table{border-collapse:collapse;width:100%;min-width:560px;font-size:.9rem;line-height:1.6}
-th,td{padding:8px 10px;text-align:left;vertical-align:top;border-bottom:3px solid var(--ink);border-right:3px solid var(--ink)}
-th{background:var(--yellow);font-weight:400}
-tr:last-child td{border-bottom:0}th:last-child,td:last-child{border-right:0}
-table.wide{min-width:860px}
-td.hl{background:var(--green)}
-.grid{display:grid;grid-template-columns:1fr;gap:12px}
-.mini{border:3px solid var(--ink);border-radius:22px;padding:14px;background:var(--washi)}
-.mini.b{background:var(--blue)}.mini.g{background:var(--green)}.mini.y{background:var(--yellow)}.mini.c{background:var(--coral)}
-.mini ul{padding-left:1.2em}
-.mini li{margin:2px 0}
-.kv{display:grid;grid-template-columns:1fr;gap:2px;margin-top:6px;font-size:.92rem;align-items:start}
-.kv b{font-weight:400;border:3px solid var(--ink);border-radius:12px;padding:0 8px;width:fit-content;background:var(--washi);font-size:.82rem}
-.kv span{margin-bottom:6px}
-p+p{margin-top:8px}
-.checks{list-style:none;display:flex;flex-direction:column;gap:10px}
-.checks li{border:3px solid var(--ink);border-radius:18px;padding:10px 12px 10px 46px;position:relative;font-size:.95rem}
-.checks li::before{content:"";position:absolute;left:12px;top:12px;width:22px;height:22px;border:3px solid var(--ink);border-radius:7px;background:var(--washi)}
-.links-g{margin-bottom:16px}
-.links{display:grid;grid-template-columns:1fr;gap:8px}
-.lk{display:block;text-decoration:none;border:3px solid var(--ink);border-radius:18px;padding:8px 14px;background:var(--blue);line-height:1.4;min-height:44px}
-.lk:nth-child(4n+2){background:var(--green)}.lk:nth-child(4n+3){background:var(--yellow)}.lk:nth-child(4n+4){background:var(--coral)}
-.lk:hover{background:var(--washi)}
-.lk b{display:block;font-weight:400}.lk span{font-size:.78rem}
-footer{text-align:center;font-size:.9rem;margin-top:8px}
-/* animation */
-.fly{animation:fly 5s ease-in-out infinite alternate}
-.float{animation:floaty 6s ease-in-out infinite}
-.bob{animation:floaty 3.4s ease-in-out infinite;transform-box:fill-box;transform-origin:center}
-.bob.b2{animation-duration:4.2s;animation-delay:-1.1s}.bob.b3{animation-duration:3.8s;animation-delay:-2s}
-.sway{animation:sway 4.6s ease-in-out infinite;transform-box:fill-box;transform-origin:center bottom}
-.sway.slow{animation-duration:5.8s;animation-delay:-1.4s}
-.twinkle{animation:twinkle 2.6s ease-in-out infinite}
-.rise{animation:rise 3s ease-in infinite}
-.slide{animation:slide 7s ease-in-out infinite alternate}
-.swing{animation:swing 3.6s ease-in-out infinite;transform-box:fill-box;transform-origin:50% 0}
-.car{animation:slide 6s ease-in-out infinite alternate}
-.shimmer{animation:twinkle 3.4s ease-in-out infinite}
-@keyframes fly{from{transform:translate(-10px,2px)}to{transform:translate(12px,-8px)}}
-@keyframes floaty{0%,100%{transform:translateY(0)}50%{transform:translateY(-7px)}}
-@keyframes sway{0%,100%{transform:rotate(-2.2deg)}50%{transform:rotate(2.6deg)}}
-@keyframes twinkle{0%,100%{opacity:1}50%{opacity:.35}}
-@keyframes rise{0%{transform:translateY(0);opacity:0}25%{opacity:1}100%{transform:translateY(-120px);opacity:0}}
-@keyframes slide{from{transform:translateX(-14px)}to{transform:translateX(16px)}}
-@keyframes swing{0%,100%{transform:rotate(-3deg)}50%{transform:rotate(3deg)}}
+:focus-visible{outline:3px solid var(--ink);outline-offset:3px;border-radius:12px}
+h1,h2,h3,h4{font-weight:400;line-height:1.35}
+b,strong{font-weight:400}
+.small{font-size:.82rem;opacity:.85;margin-top:8px}
+/* top nav */
+.topnav{position:sticky;top:0;z-index:20;background:var(--bg);border-bottom:3px solid var(--ink)}
+.tn-in{max-width:980px;margin:0 auto;display:flex;align-items:center;gap:8px;height:var(--navh);padding:0 8px}
+.brand{display:flex;align-items:center;gap:4px;text-decoration:none;flex:0 0 auto;font-size:1rem}
+.brandcat{width:40px;height:auto}
+.brand span{display:none}
+.topnav nav{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;padding:6px 2px;flex:1;scroll-snap-type:x proximity}
+.topnav nav::-webkit-scrollbar{display:none}
+.topnav nav a{flex:0 0 auto;scroll-snap-align:start;text-decoration:none;border:2.5px solid var(--ink);border-radius:999px;padding:0 14px;min-height:40px;display:flex;align-items:center;background:var(--card);font-size:.95rem;white-space:nowrap}
+.topnav nav a.on{background:var(--yellow);box-shadow:2px 2px 0 var(--ink)}
+.wrap{max-width:980px;margin:0 auto;padding:14px 12px 60px}
+.sec{margin-bottom:34px}
+.sechead{display:flex;align-items:center;gap:8px;margin:0 0 14px}
+.sechead h2{font-size:1.45rem;letter-spacing:.04em}
+.sicon{width:42px;height:42px}
+.sicon.sm{width:34px;height:34px;display:inline-block;vertical-align:middle;margin-right:6px}
+.hint{margin-left:auto;font-size:.8rem;opacity:.8}
+.card{background:var(--card);border:3px solid var(--ink);border-radius:26px;box-shadow:var(--sh)}
+/* tags */
+.tags{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}
+.tags.center{justify-content:center}
+.tag{display:inline-flex;align-items:center;border:2px solid var(--ink);border-radius:999px;padding:1px 10px;font-size:.8rem;line-height:1.55;background:var(--card);white-space:normal}
+.t-plane{background:var(--blue)}.t-rail{background:var(--green)}.t-metro{background:var(--lav)}.t-bus{background:var(--yellow)}.t-car{background:var(--coral)}.t-walk{background:var(--pink)}
+.must{background:var(--coral)}.flex{background:var(--card);border-style:dashed}.pending{background:var(--card);border-style:dashed}
+.a-tokyo{background:var(--coral)}.a-hokkaido{background:var(--green)}.a-travel{background:var(--blue)}
+.pill-link{display:inline-flex;align-items:center;min-height:36px;border:2px solid var(--ink);border-radius:999px;padding:2px 12px;text-decoration:none;font-size:.82rem;background:var(--card)}
+.pill-link:hover{background:var(--yellow)}
+.links{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.navbtn{display:inline-flex;align-items:center;margin-top:10px;min-height:40px;padding:2px 16px;border:2.5px solid var(--ink);border-radius:999px;background:var(--yellow);box-shadow:2px 2px 0 var(--ink);text-decoration:none;font-size:.88rem}
+.navbtn:active{transform:translate(2px,2px);box-shadow:none}
+/* hero */
+.hero{overflow:hidden}
+.sky{position:relative;height:210px;background:var(--blue);border-bottom:3px solid var(--ink);overflow:hidden}
+.sky img{position:absolute}
+.h-clouds{width:110px;top:16px;left:12px}
+.h-cloud{width:82px;top:30px;right:20px}
+.h-rainbow{width:96px;top:104px;left:16px}
+.h-trail{width:96px;top:70px;left:38%}
+.h-cat{width:150px;top:44px;right:18px}
+.h-cat2{width:92px;bottom:6px;left:40%;z-index:2}
+.h-stars{width:52px;top:12px;left:44%}
+.hill{position:absolute;left:-10%;right:30%;bottom:-60px;height:110px;background:var(--green);border:3px solid var(--ink);border-radius:50%}
+.hill2{position:absolute;left:45%;right:-15%;bottom:-70px;height:110px;background:var(--yellow);border:3px solid var(--ink);border-radius:50%}
+.hero-body{padding:16px 16px 20px;text-align:center}
+h1{font-size:1.65rem;letter-spacing:.04em;margin-top:4px}
+.lead{margin-top:4px}
+.countdown{margin:14px auto 0;max-width:340px;background:var(--pink);border:3px solid var(--ink);border-radius:22px;box-shadow:var(--sh);padding:10px 14px;display:flex;flex-direction:column;align-items:center}
+.cd-label{font-size:.9rem}
+.cd-num b{font-size:2.6rem;line-height:1.1;letter-spacing:.02em}
+.cd-num i{font-style:normal;margin-left:4px}
+.cd-sub{font-size:.8rem}
+.quick{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:18px 0}
+.qcard{display:flex;flex-direction:column;align-items:flex-start;text-decoration:none;border:3px solid var(--ink);border-radius:22px;box-shadow:var(--sh);padding:10px 12px;min-height:44px}
+.qcard .qi{width:40px;height:40px;margin-bottom:4px}
+.qcard span{font-size:.78rem}
+.q1{background:var(--blue)}.q2{background:var(--yellow)}.q3{background:var(--pink)}.q4{background:var(--green)}
+.qcard:active{transform:translate(2px,2px);box-shadow:2px 2px 0 var(--ink)}
+.note{padding:14px 16px}
+.note h3{font-size:1.08rem;margin-bottom:4px}
+.note.tight{margin-bottom:14px}.note.tight p+p{margin-top:6px}
+.route .rt{display:flex;flex-wrap:wrap;align-items:center;gap:8px;padding:6px 0;border-bottom:2px dashed var(--ink)}
+.route .rt:last-of-type{border-bottom:0}
+/* flights */
+.grid2{display:grid;grid-template-columns:1fr;gap:14px;margin-bottom:14px}
+.flight{padding:12px 14px}
+.flight.dom{background:var(--card);border-style:dashed}
+.fl-top{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.fno{font-size:1.05rem}
+.fl-route{display:grid;grid-template-columns:1fr 1.1fr 1fr;align-items:center;gap:6px;margin-top:8px;text-align:center}
+.fl-route b{display:block;font-size:1.6rem;line-height:1.1}
+.fl-route span{display:block;font-size:.78rem}
+.fl-route em{display:inline-block;font-style:normal;margin-top:4px;border:2px solid var(--ink);border-radius:999px;padding:0 10px;background:var(--yellow);font-size:.9rem}
+.flight.dom em{background:var(--card);border-style:dashed}
+.fl-mid .trail{width:80px;margin:0 auto}
+/* days */
+.daybar{display:flex;gap:10px;overflow-x:auto;padding:4px 4px 12px;scroll-snap-type:x proximity;scrollbar-width:thin;scrollbar-color:var(--ink) var(--bg);overscroll-behavior-x:contain}
+.daybtn{flex:0 0 auto;scroll-snap-align:center;min-width:96px;min-height:58px;border:3px solid var(--ink);border-radius:20px;background:var(--card);color:var(--ink);font-family:inherit;cursor:pointer;padding:6px 10px;display:flex;flex-direction:column;align-items:center;line-height:1.3}
+.daybtn b{font-size:1.05rem}
+.daybtn span{font-size:.8rem}
+.daybtn[aria-selected=true]{background:var(--yellow);box-shadow:3px 3px 0 var(--ink)}
+.legend{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:2px 0 14px}
+.legend-note{font-size:.78rem}
+.dayhead{display:flex;align-items:center;gap:10px;margin-bottom:12px}
+.daycat{width:84px;flex:0 0 auto}
+.daymeta{font-size:.82rem;display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.dayhead h3{font-size:1.3rem}
+.timeline{list-style:none;position:relative;padding-left:30px}
+.timeline::before{content:"";position:absolute;left:10px;top:8px;bottom:8px;border-left:3px dashed var(--ink)}
+.node{position:relative;margin-bottom:14px}
+.dot{position:absolute;left:-29px;top:18px;width:20px;height:20px;border:3px solid var(--ink);border-radius:50%;background:var(--yellow)}
+.dot.c1{background:var(--coral)}.dot.c2{background:var(--yellow)}.dot.c3{background:var(--green)}.dot.c4{background:var(--blue)}.dot.c5{background:var(--lav)}.dot.c6{background:var(--card)}
+.ncard{background:var(--card);border:3px solid var(--ink);border-radius:22px;box-shadow:var(--sh);padding:12px 14px}
+.ncard.hot{background:var(--pink)}
+.ncard.stay{background:var(--card);border-style:dashed;box-shadow:none}
+.nhead{display:flex;gap:10px;align-items:center}
+.nicon{width:44px;height:44px;flex:0 0 auto}
+.ntime{font-size:.85rem}
+.nhead h4{font-size:1.08rem}
+.ndesc{font-size:.9rem;margin-top:4px}
+.warn{margin-top:8px;font-size:.86rem;background:var(--yellow);border:2px solid var(--ink);border-radius:14px;padding:8px 10px}
+.daypanel[hidden]{display:none}
+.daypanel.anim .node{animation:pop .5s cubic-bezier(.3,1.5,.6,1) both;animation-delay:calc(var(--i)*70ms)}
+.daypanel.anim .dayhead{animation:pop .45s cubic-bezier(.3,1.5,.6,1) both}
+@keyframes pop{0%{opacity:0;transform:translateY(22px) scale(.94)}100%{opacity:1;transform:none}}
+@keyframes fade{from{opacity:0}to{opacity:1}}
+.daypager{display:flex;gap:10px;margin-top:6px}
+.pbtn{flex:1;min-height:48px;border:3px solid var(--ink);border-radius:20px;background:var(--card);box-shadow:3px 3px 0 var(--ink);font-family:inherit;font-size:.95rem;color:var(--ink);cursor:pointer}
+.pbtn[disabled]{opacity:.4;box-shadow:none;cursor:default}
+/* lists */
+.list{padding:12px 14px;margin-bottom:14px}
+.lhead{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:6px}
+.licon{width:36px;height:36px}
+.lhead h3{font-size:1.1rem;flex:1;min-width:6em}
+.count{border:2px solid var(--ink);border-radius:999px;padding:0 10px;background:var(--green);font-size:.85rem}
+.reset{min-height:36px;border:2px solid var(--ink);border-radius:999px;background:var(--card);font-family:inherit;font-size:.82rem;padding:0 12px;cursor:pointer;color:var(--ink)}
+.checks{list-style:none}
+.checks li+li{border-top:2px dashed rgba(74,58,48,.35)}
+.chk{display:flex;gap:10px;align-items:flex-start;padding:9px 2px;cursor:pointer;min-height:44px}
+.chk input{position:absolute;opacity:0;width:1px;height:1px}
+.box{flex:0 0 auto;width:24px;height:24px;border:3px solid var(--ink);border-radius:8px;background:var(--card);margin-top:1px;position:relative}
+.chk input:checked+.box{background:var(--green)}
+.chk input:checked+.box::after{content:"";position:absolute;left:6px;top:1px;width:6px;height:12px;border:solid var(--ink);border-width:0 3px 3px 0;transform:rotate(45deg)}
+.chk input:focus-visible+.box{outline:3px solid var(--ink);outline-offset:2px}
+.chk input:checked~.txt{text-decoration:line-through;opacity:.6}
+.txt small{display:block;font-size:.8rem;opacity:.9}
+.subh{font-size:1.2rem;margin:22px 0 12px;display:flex;align-items:center}
+.stay-card{padding:14px 16px}
+.stay-card.hot{background:var(--pink)}
+.stay-card h4{font-size:1.12rem;margin-top:6px}
+.when{font-size:.9rem}
+.kv{list-style:none;margin-top:8px;font-size:.88rem}
+.kv li{padding:4px 0;border-top:2px dashed rgba(74,58,48,.35)}
+.kv b{display:inline-block;border:2px solid var(--ink);border-radius:10px;padding:0 8px;margin-right:6px;font-size:.78rem;background:var(--card)}
+.wx{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:8px}
+.wxc{border:2.5px solid var(--ink);border-radius:18px;padding:8px 10px;background:var(--blue);display:flex;flex-direction:column;font-size:.82rem}
+.wxc+.wxc{background:var(--green)}
+.wxc b{font-size:1.05rem}
+.wxi{width:42px;height:auto}
+.packgrid{display:grid;grid-template-columns:1fr;gap:0}
+.pack-cat{display:flex;align-items:center;gap:10px;justify-content:center;margin-top:6px}
+.sleepcat{width:120px}
+.refs{padding:12px 16px;margin-bottom:20px}
+.refs summary{cursor:pointer;min-height:40px;display:flex;align-items:center}
+footer{text-align:center;font-size:.88rem}
+/* motion */
+.float{animation:float 4.5s ease-in-out infinite}
+.sway{animation:sway 3.8s ease-in-out infinite;transform-origin:50% 100%}
+.drift{animation:drift 9s ease-in-out infinite alternate}
+.drift2{animation:drift 11s ease-in-out infinite alternate-reverse}
+.twinkle{animation:twinkle 2.8s ease-in-out infinite}
+@keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}
+@keyframes sway{0%,100%{transform:rotate(-4deg)}50%{transform:rotate(4deg)}}
+@keyframes drift{from{transform:translateX(-10px)}to{transform:translateX(18px)}}
+@keyframes twinkle{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.55;transform:scale(.92)}}
 @media (prefers-reduced-motion:reduce){
  html{scroll-behavior:auto}
- .fly,.float,.bob,.sway,.twinkle,.rise,.slide,.swing,.car,.shimmer{animation:none!important}
- .panel.is-active{animation:fade-in .15s ease!important}
+ .float,.sway,.drift,.drift2,.twinkle{animation:none!important}
+ .daypanel.anim .node,.daypanel.anim .dayhead{animation:fade .15s ease both!important;animation-delay:0s!important}
 }
-@media (min-width:640px){
+@media (min-width:700px){
  body{font-size:17px}
- .wrap{padding:24px 20px 72px}
- .hero,.section{border-radius:32px}
- h1{font-size:2.4rem}.hero-text{padding:26px 24px 28px}
- .section{padding:26px 22px 28px;margin-bottom:24px}
- .tabwrap{margin:0 0 18px;border:3px solid var(--ink);border-radius:24px}
- .row{grid-template-columns:7.5em 1fr;gap:6px 16px;padding:14px 0}
- .lab{width:100%;text-align:center}
- .grid{grid-template-columns:1fr 1fr}
- .links{grid-template-columns:1fr 1fr}
- .kv{grid-template-columns:8em 1fr;gap:6px 10px}.kv span{margin-bottom:0}
- .badge{width:74px;height:74px}
- table{font-size:.95rem}
+ .brand span{display:inline}
+ .wrap{padding:22px 20px 70px}
+ .sky{height:280px}
+ .h-cat{width:200px;right:60px}.h-cat2{width:120px}.h-clouds{width:150px}.h-rainbow{width:130px;top:150px;left:40px}
+ h1{font-size:2.3rem}
+ .quick{grid-template-columns:repeat(4,1fr)}
+ .grid2{grid-template-columns:1fr 1fr}
+ .packgrid{grid-template-columns:1fr 1fr;gap:0 14px}
+ .timeline{padding-left:40px}.timeline::before{left:14px}.dot{left:-35px}
+ .daycat{width:104px}
 }
-@media (min-width:900px){.links{grid-template-columns:1fr 1fr 1fr}}
 </style>
 </head>
 <body>
-<div class="wrap">
-<header class="card hero">
-<div class="hero-art"><svg viewBox="0 0 1000 460" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="繪本風主視覺：飛機飛過東京鐵塔與北海道薰衣草田，旁邊有寶可夢球圖案"><rect width="1000" height="460" fill="#A8D3E6"/><g stroke="#3E3A39" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"><line x1="896" y1="80" x2="908" y2="80"/><line x1="883" y1="113" x2="891" y2="121"/><line x1="850" y1="126" x2="850" y2="138"/><line x1="817" y1="113" x2="809" y2="121"/><line x1="804" y1="80" x2="792" y2="80"/><line x1="817" y1="47" x2="809" y2="39"/><line x1="850" y1="34" x2="850" y2="22"/><line x1="883" y1="47" x2="891" y2="39"/><circle cx="850" cy="80" r="38" fill="#F6D27A"/></g><g class="float" style="animation-delay:-0s"><g transform="translate(110 80) scale(1.2)" fill="#FFFCF6" stroke="#3E3A39" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"><ellipse cx="0" cy="8" rx="30" ry="16"/><ellipse cx="30" cy="-2" rx="36" ry="22"/><ellipse cx="62" cy="9" rx="26" ry="15"/></g></g><g class="float" style="animation-delay:-2.6s"><g transform="translate(430 60) scale(1)" fill="#FFFCF6" stroke="#3E3A39" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"><ellipse cx="0" cy="8" rx="30" ry="16"/><ellipse cx="30" cy="-2" rx="36" ry="22"/><ellipse cx="62" cy="9" rx="26" ry="15"/></g></g><g class="float" style="animation-delay:-1.4s"><g transform="translate(660 100) scale(0.9)" fill="#FFFCF6" stroke="#3E3A39" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"><ellipse cx="0" cy="8" rx="30" ry="16"/><ellipse cx="30" cy="-2" rx="36" ry="22"/><ellipse cx="62" cy="9" rx="26" ry="15"/></g></g><path d="M-20,330 C120,270 240,300 380,270 C520,240 640,290 760,250 C860,220 940,260 1020,236 L1020,470 L-20,470 Z" fill="#B9DAA5" stroke="#3E3A39" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/><polygon points="520,470 580,470 618,300 600,300" fill="#A8D3E6" stroke="#3E3A39" stroke-width="4" stroke-linejoin="round" stroke-linecap="round" stroke-width="3"/><polygon points="600,470 660,470 648,300 630,300" fill="#A8D3E6" stroke="#3E3A39" stroke-width="4" stroke-linejoin="round" stroke-linecap="round" stroke-width="3"/><polygon points="680,470 740,470 678,300 660,300" fill="#A8D3E6" stroke="#3E3A39" stroke-width="4" stroke-linejoin="round" stroke-linecap="round" stroke-width="3"/><polygon points="760,470 820,470 708,300 690,300" fill="#A8D3E6" stroke="#3E3A39" stroke-width="4" stroke-linejoin="round" stroke-linecap="round" stroke-width="3"/><polygon points="840,470 900,470 738,300 720,300" fill="#A8D3E6" stroke="#3E3A39" stroke-width="4" stroke-linejoin="round" stroke-linecap="round" stroke-width="3"/><path d="M-20,400 C200,360 360,420 560,390 L560,470 L-20,470 Z" fill="#F6D27A" stroke="#3E3A39" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/><g transform="translate(170 86) scale(1.0)" stroke="#3E3A39" stroke-width="4" stroke-linejoin="round" stroke-linecap="round">
-<polygon points="-46,200 -9,70 -6,40 -3,10 3,10 6,40 9,70 46,200 28,200 0,120 -28,200" fill="#F2A497"/>
-<rect x="-18" y="62" width="36" height="12" rx="3" fill="#FFFCF6"/>
-<rect x="-12" y="30" width="24" height="9" rx="3" fill="#FFFCF6"/>
-<line x1="0" y1="10" x2="0" y2="-26"/>
-<line x1="-22" y1="140" x2="22" y2="140"/>
-</g><g transform="translate(470 170) scale(1.7 1.7)"><g class="fly" stroke="#3E3A39" stroke-width="4" stroke-linejoin="round" stroke-linecap="round">
-<polygon points="-70,-6 -92,-40 -74,-40 -46,-8" fill="#F2A497"/>
-<ellipse cx="0" cy="0" rx="76" ry="19" fill="#FFFCF6"/>
-<path d="M-20,6 L-48,38 L-26,38 L18,8 Z" fill="#F2A497"/>
-<path d="M30,-8 L62,-8" fill="none"/>
-<circle cx="-30" cy="-3" r="5" fill="#A8D3E6"/><circle cx="-12" cy="-3" r="5" fill="#A8D3E6"/><circle cx="6" cy="-3" r="5" fill="#A8D3E6"/><circle cx="24" cy="-3" r="5" fill="#A8D3E6"/>
-<path d="M44,-12 Q58,-12 62,-2 L44,-2 Z" fill="#A8D3E6"/>
-</g></g><g class="bob"><g stroke="#3E3A39" stroke-width="4" stroke-linejoin="round" stroke-linecap="round">
-<circle cx="330" cy="380" r="50" fill="#FFFCF6"/>
-<path d="M280,380 A50,50 0 0 1 380,380 Z" fill="#F2A497"/>
-<line x1="280" y1="380" x2="380" y2="380"/>
-<circle cx="330" cy="380" r="14" fill="#FFFCF6"/><circle cx="330" cy="380" r="6" fill="#F6D27A" stroke-width="3"/>
-</g></g><g class="bob b2"><g stroke="#3E3A39" stroke-width="4" stroke-linejoin="round" stroke-linecap="round">
-<circle cx="880" cy="360" r="38" fill="#FFFCF6"/>
-<path d="M842,360 A38,38 0 0 1 918,360 Z" fill="#F2A497"/>
-<line x1="842" y1="360" x2="918" y2="360"/>
-<circle cx="880" cy="360" r="11" fill="#FFFCF6"/><circle cx="880" cy="360" r="5" fill="#F6D27A" stroke-width="3"/>
-</g></g></svg></div>
-<div class="hero-text">
-<div class="chips"><span class="chip c-coral">一家四口</span><span class="chip c-yellow">2027/7/3（六）–7/13（二）</span><span class="chip c-green">東京＋北海道</span></div>
-<h1>日本親子遊行程</h1>
-<p class="sub">2027 年 7 月・東京 → 北海道 → 東京</p>
-<div class="route"><span>東京 7/3–7/5</span><span>北海道 7/6–7/9</span><span>東京 7/10–7/13</span></div>
-<p class="draft"><strong style="font-weight:400">這是初稿，更新日期 2026/12/11。</strong>票價、航班時刻、餐廳營業時間大多還沒查到，標示「估計」的時間是估算值，訂之前請以官網為準。</p>
-</div></header>
-<nav class="secnav" aria-label="章節">
-<a class="c-coral" href="#days">每日行程</a><a class="c-blue" href="#flights">航班</a><a class="c-yellow" href="#stay">住宿</a><a class="c-green" href="#tickets">要搶的票</a><a class="c-coral" href="#transport">交通</a><a class="c-blue" href="#todo">待確認</a><a class="c-yellow" href="#links">連結</a>
-</nav>
-<div id="days"></div>
-<div class="tabwrap"><p class="tabhint">← 左右滑動選日期 →</p><div class="daytabs" role="tablist" aria-label="每日行程日期"><button class="daytab travel" role="tab" id="tab-d1" aria-selected="true" aria-controls="panel-d1" tabindex="0" type="button"><span class="dot travel"></span>7/3（六）<small>抵達日</small></button><button class="daytab tokyo" role="tab" id="tab-d2" aria-selected="false" aria-controls="panel-d2" tabindex="-1" type="button"><span class="dot tokyo"></span>7/4（日）<small>池袋</small></button><button class="daytab tokyo" role="tab" id="tab-d3" aria-selected="false" aria-controls="panel-d3" tabindex="-1" type="button"><span class="dot tokyo"></span>7/5（一）<small>哈利波特</small></button><button class="daytab hokkaido" role="tab" id="tab-d4" aria-selected="false" aria-controls="panel-d4" tabindex="-1" type="button"><span class="dot hokkaido"></span>7/6（二）<small>飛札幌</small></button><button class="daytab hokkaido" role="tab" id="tab-d5" aria-selected="false" aria-controls="panel-d5" tabindex="-1" type="button"><span class="dot hokkaido"></span>7/7（三）<small>小樽</small></button><button class="daytab hokkaido" role="tab" id="tab-d6" aria-selected="false" aria-controls="panel-d6" tabindex="-1" type="button"><span class="dot hokkaido"></span>7/8（四）<small>富良野</small></button><button class="daytab hokkaido" role="tab" id="tab-d7" aria-selected="false" aria-controls="panel-d7" tabindex="-1" type="button"><span class="dot hokkaido"></span>7/9（五）<small>美瑛</small></button><button class="daytab tokyo" role="tab" id="tab-d8" aria-selected="false" aria-controls="panel-d8" tabindex="-1" type="button"><span class="dot tokyo"></span>7/10（六）<small>回東京</small></button><button class="daytab tokyo" role="tab" id="tab-d9" aria-selected="false" aria-controls="panel-d9" tabindex="-1" type="button"><span class="dot tokyo"></span>7/11（日）<small>小田原城</small></button><button class="daytab tokyo" role="tab" id="tab-d10" aria-selected="false" aria-controls="panel-d10" tabindex="-1" type="button"><span class="dot tokyo"></span>7/12（一）<small>寶可夢公園</small></button><button class="daytab travel" role="tab" id="tab-d11" aria-selected="false" aria-controls="panel-d11" tabindex="-1" type="button"><span class="dot travel"></span>7/13（二）<small>回台灣</small></button></div></div>
-<section class="section panel is-active" id="panel-d1" role="tabpanel" aria-labelledby="tab-d1">
-<div class="day-head"><div class="badge c-blue" aria-hidden="true"><span>Day</span><strong>1</strong></div><div><h2>7/3（六）抵達東京</h2></div></div>
-<div class="illust"><svg viewBox="0 0 640 300" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="飛機飛向東京，遠方有東京鐵塔"><rect width="640" height="300" fill="#A8D3E6"/><g stroke="#3E3A39" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"><line x1="94" y1="58" x2="106" y2="58"/><line x1="84" y1="82" x2="93" y2="91"/><line x1="60" y1="92" x2="60" y2="104"/><line x1="36" y1="82" x2="27" y2="91"/><line x1="26" y1="58" x2="14" y2="58"/><line x1="36" y1="34" x2="27" y2="25"/><line x1="60" y1="24" x2="60" y2="12"/><line x1="84" y1="34" x2="93" y2="25"/><circle cx="60" cy="58" r="26" fill="#F6D27A"/></g><g class="float" style="animation-delay:-0s"><g transform="translate(150 70) scale(1)" fill="#FFFCF6" stroke="#3E3A39" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"><ellipse cx="0" cy="8" rx="30" ry="16"/><ellipse cx="30" cy="-2" rx="36" ry="22"/><ellipse cx="62" cy="9" rx="26" ry="15"/></g></g><g class="float" style="animation-delay:-3s"><g transform="translate(400 40) scale(0.8)" fill="#FFFCF6" stroke="#3E3A39" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"><ellipse cx="0" cy="8" rx="30" ry="16"/><ellipse cx="30" cy="-2" rx="36" ry="22"/><ellipse cx="62" cy="9" rx="26" ry="15"/></g></g><path d="M-10,250 C140,226 300,262 440,238 C540,222 600,240 660,232 L660,310 L-10,310 Z" fill="#B9DAA5" stroke="#3E3A39" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/><g transform="translate(560 70) scale(0.62)" stroke="#3E3A39" stroke-width="4" stroke-linejoin="round" stroke-linecap="round">
-<polygon points="-46,200 -9,70 -6,40 -3,10 3,10 6,40 9,70 46,200 28,200 0,120 -28,200" fill="#F2A497"/>
-<rect x="-18" y="62" width="36" height="12" rx="3" fill="#FFFCF6"/>
-<rect x="-12" y="30" width="24" height="9" rx="3" fill="#FFFCF6"/>
-<line x1="0" y1="10" x2="0" y2="-26"/>
-<line x1="-22" y1="140" x2="22" y2="140"/>
-</g><g transform="translate(250 140) scale(1.2 1.2)"><g class="fly" stroke="#3E3A39" stroke-width="4" stroke-linejoin="round" stroke-linecap="round">
-<polygon points="-70,-6 -92,-40 -74,-40 -46,-8" fill="#F2A497"/>
-<ellipse cx="0" cy="0" rx="76" ry="19" fill="#FFFCF6"/>
-<path d="M-20,6 L-48,38 L-26,38 L18,8 Z" fill="#F2A497"/>
-<path d="M30,-8 L62,-8" fill="none"/>
-<circle cx="-30" cy="-3" r="5" fill="#A8D3E6"/><circle cx="-12" cy="-3" r="5" fill="#A8D3E6"/><circle cx="6" cy="-3" r="5" fill="#A8D3E6"/><circle cx="24" cy="-3" r="5" fill="#A8D3E6"/>
-<path d="M44,-12 Q58,-12 62,-2 L44,-2 Z" fill="#A8D3E6"/>
-</g></g></svg></div>
-<div class="row r1"><span class="lab">上午</span><div>在家整理、中午前出發往桃園機場</div></div><div class="row r2"><span class="lab">下午</span><div>BR196 桃園 15:20 起飛，19:40 抵達成田；入境加領行李估計 20:30 以後</div></div><div class="row r3"><span class="lab">晚上／用餐</span><div>只排入住；晚餐在機場、便利商店或飯店附近簡單吃</div></div><div class="row r4"><span class="lab">交通</span><div>京成 Access Express（アクセス特急）到大門，或 Skyliner 到日暮里再轉 JR 山手線到浜松町（見下方「交通重點」）</div></div><div class="row r5"><span class="lab">住宿</span><div>大門（相鉄フレッサイン 大門駅前，3 晚同一間連通房）</div></div><div class="note warn"><strong>Welcome Suica 當晚可能買不到</strong>官方寫成田機場的 JR 東日本旅行服務中心營業到 19:00（第 1 航廈站）和 20:00（第 2、3 航廈站），20:30 出關時已經關門。當晚可先買 Skyliner 車票，Welcome Suica 改在 7/4 去池袋站的 JR 東日本旅行服務中心買；兒童卡要帶孩子的護照。</div>
-<div class="pager"><button class="pbtn" type="button" disabled>← 上一天</button><button class="pbtn" type="button" data-go="1">7/4 →</button></div></section><section class="section panel" id="panel-d2" role="tabpanel" aria-labelledby="tab-d2" hidden>
-<div class="day-head"><div class="badge c-coral" aria-hidden="true"><span>Day</span><strong>2</strong></div><div><h2>7/4（日）池袋寶可夢中心＋水族館</h2></div></div>
-<div class="illust"><svg viewBox="0 0 640 300" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="寶可夢球圖案與水族館的魚"><rect width="640" height="300" fill="#B9DAA5"/><rect x="400" y="30" width="210" height="240" rx="26" fill="#A8D3E6" stroke="#3E3A39" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/><circle class="rise" style="animation-delay:-0s" cx="470" cy="250" r="7" fill="#FFFCF6" stroke="#3E3A39" stroke-width="4" stroke-linejoin="round" stroke-linecap="round" stroke-width="3"/><circle class="rise" style="animation-delay:-1.2s" cx="500" cy="250" r="5" fill="#FFFCF6" stroke="#3E3A39" stroke-width="4" stroke-linejoin="round" stroke-linecap="round" stroke-width="3"/><circle class="rise" style="animation-delay:-2.1s" cx="540" cy="250" r="8" fill="#FFFCF6" stroke="#3E3A39" stroke-width="4" stroke-linejoin="round" stroke-linecap="round" stroke-width="3"/><circle class="rise" style="animation-delay:-0.6s" cx="580" cy="250" r="5" fill="#FFFCF6" stroke="#3E3A39" stroke-width="4" stroke-linejoin="round" stroke-linecap="round" stroke-width="3"/><g class="bob" style="animation-delay:-0s"><g stroke="#3E3A39" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"><ellipse cx="470" cy="110" rx="26" ry="16" fill="#F6D27A"/><polygon points="492,110 514,96 514,124" fill="#F6D27A"/><circle cx="458" cy="107" r="3" fill="#3E3A39"/></g></g><g class="bob" style="animation-delay:-1.4s"><g stroke="#3E3A39" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"><ellipse cx="540" cy="170" rx="26" ry="16" fill="#F2A497"/><polygon points="562,170 584,156 584,184" fill="#F2A497"/><circle cx="528" cy="167" r="3" fill="#3E3A39"/></g></g><g class="bob" style="animation-delay:-2.4s"><g stroke="#3E3A39" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"><ellipse cx="500" cy="225" rx="26" ry="16" fill="#B9DAA5"/><polygon points="522,225 544,211 544,239" fill="#B9DAA5"/><circle cx="488" cy="222" r="3" fill="#3E3A39"/></g></g><ellipse cx="190" cy="262" rx="130" ry="18" fill="#FFFCF6" stroke="#3E3A39" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/><g class="bob"><g stroke="#3E3A39" stroke-width="4" stroke-linejoin="round" stroke-linecap="round">
-<circle cx="190" cy="150" r="92" fill="#FFFCF6"/>
-<path d="M98,150 A92,92 0 0 1 282,150 Z" fill="#F2A497"/>
-<line x1="98" y1="150" x2="282" y2="150"/>
-<circle cx="190" cy="150" r="26" fill="#FFFCF6"/><circle cx="190" cy="150" r="11" fill="#F6D27A" stroke-width="3"/>
-</g></g><g class="bob b2"><g stroke="#3E3A39" stroke-width="4" stroke-linejoin="round" stroke-linecap="round">
-<circle cx="310" cy="225" r="34" fill="#FFFCF6"/>
-<path d="M276,225 A34,34 0 0 1 344,225 Z" fill="#F2A497"/>
-<line x1="276" y1="225" x2="344" y2="225"/>
-<circle cx="310" cy="225" r="10" fill="#FFFCF6"/><circle cx="310" cy="225" r="4" fill="#F6D27A" stroke-width="3"/>
-</g></g><g class="bob b3"><g stroke="#3E3A39" stroke-width="4" stroke-linejoin="round" stroke-linecap="round">
-<circle cx="66" cy="230" r="28" fill="#FFFCF6"/>
-<path d="M38,230 A28,28 0 0 1 94,230 Z" fill="#F2A497"/>
-<line x1="38" y1="230" x2="94" y2="230"/>
-<circle cx="66" cy="230" r="8" fill="#FFFCF6"/><circle cx="66" cy="230" r="3" fill="#F6D27A" stroke-width="3"/>
-</g></g></svg></div>
-<div class="row r1"><span class="lab">上午</span><div>池袋 Sunshine City 的寶可夢中心 MEGA TOKYO（PTCG 卡牌區）</div></div><div class="row r2"><span class="lab">下午</span><div>同棟的 Sunshine 水族館，室內適合避暑</div></div><div class="row r3"><span class="lab">晚上／用餐</span><div>池袋車站周邊的拉麵、迴轉壽司；回大門再買便利商店補給</div></div><div class="row r4"><span class="lab">交通</span><div>大門→池袋：JR 山手線約 40 分（估計），回程同路</div></div><div class="row r5"><span class="lab">住宿</span><div>大門</div></div><div class="note "><strong>小提醒</strong>寶可夢中心熱門 PTCG 商品常限購或抽選，到時現場規定為準。</div>
-<div class="pager"><button class="pbtn" type="button" data-go="0">← 7/3</button><button class="pbtn" type="button" data-go="2">7/5 →</button></div></section><section class="section panel" id="panel-d3" role="tabpanel" aria-labelledby="tab-d3" hidden>
-<div class="day-head"><div class="badge c-coral" aria-hidden="true"><span>Day</span><strong>3</strong></div><div><h2>7/5（一）華納兄弟哈利波特影城</h2></div></div>
-<div class="illust"><svg viewBox="0 0 640 300" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="魔法帽、魔杖、星星和蒸汽火車"><rect width="640" height="300" fill="#A8D3E6"/><line x1="0" y1="238" x2="640" y2="238" stroke="#3E3A39" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/><g class="slide"><g stroke="#3E3A39" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"><rect x="60" y="150" width="190" height="64" rx="12" fill="#F2A497"/><rect x="60" y="120" width="70" height="40" rx="8" fill="#F2A497"/><rect x="168" y="96" width="40" height="64" rx="6" fill="#3E3A39"/><rect x="160" y="88" width="56" height="12" rx="4" fill="#3E3A39"/><rect x="258" y="164" width="120" height="50" rx="10" fill="#F6D27A"/><rect x="386" y="164" width="120" height="50" rx="10" fill="#F6D27A"/><rect x="74" y="130" width="40" height="22" rx="4" fill="#A8D3E6"/><rect x="276" y="174" width="30" height="20" rx="4" fill="#A8D3E6"/><rect x="326" y="174" width="30" height="20" rx="4" fill="#A8D3E6"/><rect x="404" y="174" width="30" height="20" rx="4" fill="#A8D3E6"/><rect x="454" y="174" width="30" height="20" rx="4" fill="#A8D3E6"/><circle cx="100" cy="222" r="18" fill="#3E3A39"/><circle cx="170" cy="222" r="18" fill="#3E3A39"/><circle cx="300" cy="222" r="14" fill="#3E3A39"/><circle cx="460" cy="222" r="14" fill="#3E3A39"/></g></g><circle class="rise" style="animation-delay:-0s" cx="188" cy="80" r="12" fill="#FFFCF6" stroke="#3E3A39" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/><circle class="rise" style="animation-delay:-1.1s" cx="196" cy="80" r="16" fill="#FFFCF6" stroke="#3E3A39" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/><circle class="rise" style="animation-delay:-2.2s" cx="204" cy="80" r="10" fill="#FFFCF6" stroke="#3E3A39" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/><g class="bob"><g stroke="#3E3A39" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"><polygon points="540,40 584,140 496,140" fill="#A8D3E6"/><ellipse cx="540" cy="142" rx="64" ry="14" fill="#A8D3E6"/><rect x="510" y="118" width="60" height="12" fill="#F6D27A"/></g></g><g stroke="#3E3A39" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"><line x1="520" y1="260" x2="590" y2="210" stroke-width="8"/></g><g class="twinkle" style="animation-delay:-0s"><polygon transform="translate(80 50) scale(1.2)" points="0,-14 4,-4 15,-4 6,3 9,14 0,8 -9,14 -6,3 -15,-4 -4,-4" fill="#F6D27A" stroke="#3E3A39" stroke-width="4" stroke-linejoin="round" stroke-linecap="round" stroke-width="3"/></g><g class="twinkle" style="animation-delay:-1.2s"><polygon transform="translate(330 52) scale(1)" points="0,-14 4,-4 15,-4 6,3 9,14 0,8 -9,14 -6,3 -15,-4 -4,-4" fill="#F6D27A" stroke="#3E3A39" stroke-width="4" stroke-linejoin="round" stroke-linecap="round" stroke-width="3"/></g><g class="twinkle" style="animation-delay:-2s"><polygon transform="translate(610 200) scale(0.9)" points="0,-14 4,-4 15,-4 6,3 9,14 0,8 -9,14 -6,3 -15,-4 -4,-4" fill="#F6D27A" stroke="#3E3A39" stroke-width="4" stroke-linejoin="round" stroke-linecap="round" stroke-width="3"/></g><g class="twinkle" style="animation-delay:-0.6s"><polygon transform="translate(430 100) scale(0.8)" points="0,-14 4,-4 15,-4 6,3 9,14 0,8 -9,14 -6,3 -15,-4 -4,-4" fill="#F6D27A" stroke="#3E3A39" stroke-width="4" stroke-linejoin="round" stroke-linecap="round" stroke-width="3"/></g></svg></div>
-<div class="row r1"><span class="lab">上午</span><div>華納兄弟哈利波特影城東京（練馬豐島園），建議訂上午時段，提早 1 小時到可先逛大廳</div></div><div class="row r2"><span class="lab">下午</span><div>館內走完約 3–4 小時，午餐在館內餐廳；下午回飯店休息、收行李</div></div><div class="row r3"><span class="lab">晚上／用餐</span><div>大門／浜松町周邊簡單吃；晚上先把行李整理好，隔天一早飛北海道</div></div><div class="row r4"><span class="lab">交通</span><div>大門→豐島園：都營大江戶線直達約 50 分（估計），出站步行約 4 分（KKday 介紹）；若改從池袋搭西武池袋線，代理資訊寫約 17 分鐘</div></div><div class="row r5"><span class="lab">住宿</span><div>大門</div></div><div class="note warn"><strong>要先訂票</strong>哈利波特影城要事先預約（日期＋時段指定），不能退票，改期每次收 1,500 日圓。2027 年 7 月的票什麼時候開賣，官方還沒公布，詳見下方「要搶的票」。</div>
-<div class="pager"><button class="pbtn" type="button" data-go="1">← 7/4</button><button class="pbtn" type="button" data-go="3">7/6 →</button></div></section><section class="section panel" id="panel-d4" role="tabpanel" aria-labelledby="tab-d4" hidden>
-<div class="day-head"><div class="badge c-green" aria-hidden="true"><span>Day</span><strong>4</strong></div><div><h2>7/6（二）飛北海道・札幌</h2></div></div>
-<div class="illust"><svg viewBox="0 0 640 300" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="飛往北海道的飛機與綠色丘陵"><rect width="640" height="300" fill="#A8D3E6"/><g stroke="#3E3A39" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"><line x1="104" y1="60" x2="116" y2="60"/><line x1="94" y1="84" x2="103" y2="93"/><line x1="70" y1="94" x2="70" y2="106"/><line x1="46" y1="84" x2="37" y2="93"/><line x1="36" y1="60" x2="24" y2="60"/><line x1="46" y1="36" x2="37" y2="27"/><line x1="70" y1="26" x2="70" y2="14"/><line x1="94" y1="36" x2="103" y2="27"/><circle cx="70" cy="60" r="26" fill="#F6D27A"/></g><g class="float" style="animation-delay:-1s"><g transform="translate(380 46) scale(1)" fill="#FFFCF6" stroke="#3E3A39" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"><ellipse cx="0" cy="8" rx="30" ry="16"/><ellipse cx="30" cy="-2" rx="36" ry="22"/><ellipse cx="62" cy="9" rx="26" ry="15"/></g></g><path d="M-10,220 C120,180 220,210 330,186 C450,162 540,210 660,190 L660,310 L-10,310 Z" fill="#B9DAA5" stroke="#3E3A39" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/>
-<path d="M-10,260 C140,230 300,270 420,242 C520,222 600,250 660,236 L660,310 L-10,310 Z" fill="#F6D27A" stroke="#3E3A39" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/><g transform="translate(560 40) scale(0.8)"><g stroke="#3E3A39" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"><polygon points="0,200 14,70 26,70 40,200" fill="#F2A497"/><rect x="2" y="50" width="36" height="28" rx="4" fill="#FFFCF6"/><line x1="20" y1="50" x2="20" y2="20"/></g></g><g transform="translate(300 130) scale(1.15 1.15)"><g class="fly" stroke="#3E3A39" stroke-width="4" stroke-linejoin="round" stroke-linecap="round">
-<polygon points="-70,-6 -92,-40 -74,-40 -46,-8" fill="#F2A497"/>
-<ellipse cx="0" cy="0" rx="76" ry="19" fill="#FFFCF6"/>
-<path d="M-20,6 L-48,38 L-26,38 L18,8 Z" fill="#F2A497"/>
-<path d="M30,-8 L62,-8" fill="none"/>
-<circle cx="-30" cy="-3" r="5" fill="#A8D3E6"/><circle cx="-12" cy="-3" r="5" fill="#A8D3E6"/><circle cx="6" cy="-3" r="5" fill="#A8D3E6"/><circle cx="24" cy="-3" r="5" fill="#A8D3E6"/>
-<path d="M44,-12 Q58,-12 62,-2 L44,-2 Z" fill="#A8D3E6"/>
-</g></g><g class="sway"><g transform="translate(110 236) scale(0.7)" stroke="#3E3A39" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"><rect x="-6" y="-8" width="12" height="40" fill="#F2A497"/><circle cx="0" cy="-26" r="28" fill="#B9DAA5"/></g></g><g class="sway slow"><g transform="translate(200 250) scale(0.6)" stroke="#3E3A39" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"><rect x="-6" y="-8" width="12" height="40" fill="#F2A497"/><circle cx="0" cy="-26" r="28" fill="#B9DAA5"/></g></g></svg></div>
-<div class="row r1"><span class="lab">上午</span><div>羽田→新千歲（建議選中午前的班次）</div></div><div class="row r2"><span class="lab">下午</span><div>JR 快速 Airport 到札幌約 40 分鐘；大丸札幌的寶可夢中心札幌</div></div><div class="row r3"><span class="lab">晚上／用餐</span><div>札幌湯咖哩或成吉思汗烤肉</div></div><div class="row r4"><span class="lab">交通</span><div>大門→羽田：都營淺草線直通京急，約 20 分（樂天飯店頁寫法，估計）＋國內線＋JR</div></div><div class="row r5"><span class="lab">住宿</span><div>札幌車站周邊</div></div><div class="note "><strong>國內線還沒開賣</strong>2027 年 7 月的班表與票價目前查不到，開賣後盡早訂，詳見下方「航班」。</div>
-<div class="pager"><button class="pbtn" type="button" data-go="2">← 7/5</button><button class="pbtn" type="button" data-go="4">7/7 →</button></div></section><section class="section panel" id="panel-d5" role="tabpanel" aria-labelledby="tab-d5" hidden>
-<div class="day-head"><div class="badge c-green" aria-hidden="true"><span>Day</span><strong>5</strong></div><div><h2>7/7（三）小樽一日遊</h2></div></div>
-<div class="illust"><svg viewBox="0 0 640 300" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="小樽運河的石造倉庫、瓦斯燈與小船"><rect width="640" height="300" fill="#FFFCF6"/><g class="float" style="animation-delay:-0s"><g transform="translate(70 56) scale(1)" fill="#FFFCF6" stroke="#3E3A39" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"><ellipse cx="0" cy="8" rx="30" ry="16"/><ellipse cx="30" cy="-2" rx="36" ry="22"/><ellipse cx="62" cy="9" rx="26" ry="15"/></g></g><g class="float" style="animation-delay:-2.4s"><g transform="translate(430 64) scale(0.8)" fill="#FFFCF6" stroke="#3E3A39" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"><ellipse cx="0" cy="8" rx="30" ry="16"/><ellipse cx="30" cy="-2" rx="36" ry="22"/><ellipse cx="62" cy="9" rx="26" ry="15"/></g></g><g stroke="#3E3A39" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"><rect x="40" y="166" width="90" height="84" fill="#FFFCF6"/><polygon points="34,166 85.0,132 136,166" fill="#F2A497"/><rect x="76.0" y="186" width="18" height="26" rx="3" fill="#A8D3E6"/></g><g stroke="#3E3A39" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"><rect x="150" y="140" width="100" height="110" fill="#F6D27A"/><polygon points="144,140 200.0,106 256,140" fill="#F2A497"/><rect x="191.0" y="160" width="18" height="26" rx="3" fill="#A8D3E6"/></g><g stroke="#3E3A39" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"><rect x="280" y="174" width="90" height="76" fill="#FFFCF6"/><polygon points="274,174 325.0,140 376,174" fill="#F2A497"/><rect x="316.0" y="194" width="18" height="26" rx="3" fill="#A8D3E6"/></g><g stroke="#3E3A39" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"><rect x="390" y="146" width="100" height="104" fill="#B9DAA5"/><polygon points="384,146 440.0,112 496,146" fill="#F2A497"/><rect x="431.0" y="166" width="18" height="26" rx="3" fill="#A8D3E6"/></g><g stroke="#3E3A39" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"><rect x="510" y="164" width="92" height="86" fill="#FFFCF6"/><polygon points="504,164 556.0,130 608,164" fill="#F2A497"/><rect x="547.0" y="184" width="18" height="26" rx="3" fill="#A8D3E6"/></g><rect x="-10" y="250" width="660" height="60" fill="#A8D3E6" stroke="#3E3A39" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/><g stroke="#3E3A39" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"><line x1="140" y1="250" x2="140" y2="170" stroke-width="5"/><circle cx="140" cy="162" r="12" fill="#F6D27A"/></g><g stroke="#3E3A39" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"><line x1="380" y1="250" x2="380" y2="170" stroke-width="5"/><circle cx="380" cy="162" r="12" fill="#F6D27A"/></g><g stroke="#3E3A39" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"><line x1="600" y1="250" x2="600" y2="170" stroke-width="5"/><circle cx="600" cy="162" r="12" fill="#F6D27A"/></g><g class="bob"><g stroke="#3E3A39" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"><path d="M240,262 L420,262 L396,288 L264,288 Z" fill="#F6D27A"/><rect x="316" y="226" width="40" height="36" fill="#FFFCF6"/><line x1="336" y1="226" x2="336" y2="196"/></g></g></svg></div>
-<div class="row r1"><span class="lab">上午</span><div>JR 到小樽約 40 分鐘，小樽運河</div></div><div class="row r2"><span class="lab">下午</span><div>堺町通、音樂盒堂、玻璃工房</div></div><div class="row r3"><span class="lab">晚上／用餐</span><div>小樽吃海鮮丼或壽司，傍晚回札幌</div></div><div class="row r4"><span class="lab">交通</span><div>JR 函館本線</div></div><div class="row r5"><span class="lab">住宿</span><div>札幌</div></div>
-<div class="pager"><button class="pbtn" type="button" data-go="3">← 7/6</button><button class="pbtn" type="button" data-go="5">7/8 →</button></div></section><section class="section panel" id="panel-d6" role="tabpanel" aria-labelledby="tab-d6" hidden>
-<div class="day-head"><div class="badge c-green" aria-hidden="true"><span>Day</span><strong>6</strong></div><div><h2>7/8（四）富良野薰衣草</h2></div></div>
-<div class="illust"><svg viewBox="0 0 640 300" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="富良野薰衣草田一排排花田"><rect width="640" height="300" fill="#A8D3E6"/><g stroke="#3E3A39" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"><line x1="576" y1="56" x2="588" y2="56"/><line x1="565" y1="81" x2="574" y2="90"/><line x1="540" y1="92" x2="540" y2="104"/><line x1="515" y1="81" x2="506" y2="90"/><line x1="504" y1="56" x2="492" y2="56"/><line x1="515" y1="31" x2="506" y2="22"/><line x1="540" y1="20" x2="540" y2="8"/><line x1="565" y1="31" x2="574" y2="22"/><circle cx="540" cy="56" r="28" fill="#F6D27A"/></g><g class="float" style="animation-delay:-0s"><g transform="translate(70 60) scale(1)" fill="#FFFCF6" stroke="#3E3A39" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"><ellipse cx="0" cy="8" rx="30" ry="16"/><ellipse cx="30" cy="-2" rx="36" ry="22"/><ellipse cx="62" cy="9" rx="26" ry="15"/></g></g><rect x="-10" y="130" width="660" height="30" fill="#B9DAA5" stroke="#3E3A39" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/><rect x="-10" y="150" width="660" height="160" fill="#B9DAA5" stroke="#3E3A39" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/><polygon points="-60,300 20,300 274,150 254,150" fill="#A8D3E6" stroke="#3E3A39" stroke-width="4" stroke-linejoin="round" stroke-linecap="round" stroke-width="3"/><polygon points="50,300 130,300 294,150 274,150" fill="#A8D3E6" stroke="#3E3A39" stroke-width="4" stroke-linejoin="round" stroke-linecap="round" stroke-width="3"/><polygon points="160,300 240,300 314,150 294,150" fill="#A8D3E6" stroke="#3E3A39" stroke-width="4" stroke-linejoin="round" stroke-linecap="round" stroke-width="3"/><polygon points="270,300 350,300 334,150 314,150" fill="#A8D3E6" stroke="#3E3A39" stroke-width="4" stroke-linejoin="round" stroke-linecap="round" stroke-width="3"/><polygon points="380,300 460,300 354,150 334,150" fill="#A8D3E6" stroke="#3E3A39" stroke-width="4" stroke-linejoin="round" stroke-linecap="round" stroke-width="3"/><polygon points="490,300 570,300 374,150 354,150" fill="#A8D3E6" stroke="#3E3A39" stroke-width="4" stroke-linejoin="round" stroke-linecap="round" stroke-width="3"/><polygon points="600,300 680,300 394,150 374,150" fill="#A8D3E6" stroke="#3E3A39" stroke-width="4" stroke-linejoin="round" stroke-linecap="round" stroke-width="3"/><g class="sway" style="animation-delay:-0s"><g stroke="#3E3A39" stroke-width="4" stroke-linejoin="round" stroke-linecap="round" stroke-width="3"><line x1="60" y1="282" x2="60" y2="264"/><circle cx="60" cy="260" r="6" fill="#F2A497"/></g></g><g class="sway" style="animation-delay:-1s"><g stroke="#3E3A39" stroke-width="4" stroke-linejoin="round" stroke-linecap="round" stroke-width="3"><line x1="560" y1="278" x2="560" y2="260"/><circle cx="560" cy="256" r="6" fill="#F2A497"/></g></g><g class="sway" style="animation-delay:-2s"><g stroke="#3E3A39" stroke-width="4" stroke-linejoin="round" stroke-linecap="round" stroke-width="3"><line x1="150" y1="296" x2="150" y2="278"/><circle cx="150" cy="274" r="6" fill="#F2A497"/></g></g><g class="sway" style="animation-delay:-0.5s"><g stroke="#3E3A39" stroke-width="4" stroke-linejoin="round" stroke-linecap="round" stroke-width="3"><line x1="480" y1="292" x2="480" y2="274"/><circle cx="480" cy="270" r="6" fill="#F2A497"/></g></g><g class="car"><g stroke="#3E3A39" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"><rect x="270" y="112" width="60" height="26" rx="10" fill="#F6D27A"/><circle cx="284" cy="140" r="7" fill="#3E3A39"/><circle cx="316" cy="140" r="7" fill="#3E3A39"/></g></g></svg></div>
-<div class="row r1"><span class="lab">上午</span><div>札幌取車，開往富良野（約 2 小時，中途休息）</div></div><div class="row r2"><span class="lab">下午</span><div>Farm 富田薰衣草田、哈密瓜霜淇淋</div></div><div class="row r3"><span class="lab">晚上／用餐</span><div>富良野咖哩蛋包飯（地方名物）</div></div><div class="row r4"><span class="lab">交通</span><div>租車</div></div><div class="row r5"><span class="lab">住宿</span><div>富良野</div></div><div class="note "><strong>花期怎麼看</strong>Farm 富田官方說法是例年 7 月上旬至中旬為最盛期，7/8 前後去應在花期內，但每年依天氣不同，出發前看官方開花資訊。薰衣草季的富良野飯店很搶手，建議提早訂房。</div>
-<div class="pager"><button class="pbtn" type="button" data-go="4">← 7/7</button><button class="pbtn" type="button" data-go="6">7/9 →</button></div></section><section class="section panel" id="panel-d7" role="tabpanel" aria-labelledby="tab-d7" hidden>
-<div class="day-head"><div class="badge c-green" aria-hidden="true"><span>Day</span><strong>7</strong></div><div><h2>7/9（五）美瑛四季彩之丘・青池</h2></div></div>
-<div class="illust"><svg viewBox="0 0 640 300" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="美瑛丘陵的拼布田與青池"><rect width="640" height="300" fill="#A8D3E6"/><g stroke="#3E3A39" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"><line x1="124" y1="60" x2="136" y2="60"/><line x1="114" y1="84" x2="123" y2="93"/><line x1="90" y1="94" x2="90" y2="106"/><line x1="66" y1="84" x2="57" y2="93"/><line x1="56" y1="60" x2="44" y2="60"/><line x1="66" y1="36" x2="57" y2="27"/><line x1="90" y1="26" x2="90" y2="14"/><line x1="114" y1="36" x2="123" y2="27"/><circle cx="90" cy="60" r="26" fill="#F6D27A"/></g><g class="float" style="animation-delay:-0s"><g transform="translate(300 50) scale(1)" fill="#FFFCF6" stroke="#3E3A39" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"><ellipse cx="0" cy="8" rx="30" ry="16"/><ellipse cx="30" cy="-2" rx="36" ry="22"/><ellipse cx="62" cy="9" rx="26" ry="15"/></g></g><g class="float" style="animation-delay:-2.2s"><g transform="translate(500 76) scale(0.8)" fill="#FFFCF6" stroke="#3E3A39" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"><ellipse cx="0" cy="8" rx="30" ry="16"/><ellipse cx="30" cy="-2" rx="36" ry="22"/><ellipse cx="62" cy="9" rx="26" ry="15"/></g></g><path d="M-10,190 C100,110 220,150 330,130 C440,110 540,150 660,120 L660,310 L-10,310 Z" fill="#B9DAA5" stroke="#3E3A39" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/><polygon points="40,200 150,160 190,190 70,240" fill="#F6D27A" stroke="#3E3A39" stroke-width="4" stroke-linejoin="round" stroke-linecap="round" stroke-width="3"/><polygon points="150,160 250,150 290,180 190,190" fill="#FFFCF6" stroke="#3E3A39" stroke-width="4" stroke-linejoin="round" stroke-linecap="round" stroke-width="3"/><polygon points="250,150 360,140 400,172 290,180" fill="#B9DAA5" stroke="#3E3A39" stroke-width="4" stroke-linejoin="round" stroke-linecap="round" stroke-width="3"/><polygon points="360,140 470,138 520,168 400,172" fill="#F6D27A" stroke="#3E3A39" stroke-width="4" stroke-linejoin="round" stroke-linecap="round" stroke-width="3"/><polygon points="70,240 190,190 290,180 250,250 120,270" fill="#A8D3E6" stroke="#3E3A39" stroke-width="4" stroke-linejoin="round" stroke-linecap="round" stroke-width="3"/><polygon points="290,180 400,172 440,230 340,250 250,250" fill="#F6D27A" stroke="#3E3A39" stroke-width="4" stroke-linejoin="round" stroke-linecap="round" stroke-width="3"/><polygon points="440,230 520,168 600,190 570,260" fill="#FFFCF6" stroke="#3E3A39" stroke-width="4" stroke-linejoin="round" stroke-linecap="round" stroke-width="3"/><g class="shimmer"><ellipse cx="500" cy="262" rx="80" ry="24" fill="#A8D3E6" stroke="#3E3A39" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/></g><g class="sway"><g transform="translate(40 262) scale(0.7)" stroke="#3E3A39" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"><rect x="-6" y="-8" width="12" height="40" fill="#F2A497"/><circle cx="0" cy="-26" r="28" fill="#B9DAA5"/></g></g><g class="sway slow"><g transform="translate(600 226) scale(0.6)" stroke="#3E3A39" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"><rect x="-6" y="-8" width="12" height="40" fill="#F2A497"/><circle cx="0" cy="-26" r="28" fill="#B9DAA5"/></g></g></svg></div>
-<div class="row r1"><span class="lab">上午</span><div>美瑛四季彩之丘、青池</div></div><div class="row r2"><span class="lab">下午</span><div>看時間決定是否去旭山動物園（從美瑛約 1 小時）</div></div><div class="row r3"><span class="lab">晚上／用餐</span><div>開回札幌或新千歲周邊，晚餐在住宿附近吃</div></div><div class="row r4"><span class="lab">交通</span><div>租車，還車地點選新千歲較方便隔天搭機</div></div><div class="row r5"><span class="lab">住宿</span><div>千歲／新千歲機場周邊或札幌</div></div>
-<div class="pager"><button class="pbtn" type="button" data-go="5">← 7/8</button><button class="pbtn" type="button" data-go="7">7/10 →</button></div></section><section class="section panel" id="panel-d8" role="tabpanel" aria-labelledby="tab-d8" hidden>
-<div class="day-head"><div class="badge c-coral" aria-hidden="true"><span>Day</span><strong>8</strong></div><div><h2>7/10（六）回東京</h2></div></div>
-<div class="illust"><svg viewBox="0 0 640 300" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="飛機降落東京，旁邊有東京鐵塔"><rect width="640" height="300" fill="#A8D3E6"/><g stroke="#3E3A39" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"><line x1="104" y1="60" x2="116" y2="60"/><line x1="94" y1="84" x2="103" y2="93"/><line x1="70" y1="94" x2="70" y2="106"/><line x1="46" y1="84" x2="37" y2="93"/><line x1="36" y1="60" x2="24" y2="60"/><line x1="46" y1="36" x2="37" y2="27"/><line x1="70" y1="26" x2="70" y2="14"/><line x1="94" y1="36" x2="103" y2="27"/><circle cx="70" cy="60" r="26" fill="#F6D27A"/></g><g class="float" style="animation-delay:-0s"><g transform="translate(300 50) scale(1)" fill="#FFFCF6" stroke="#3E3A39" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"><ellipse cx="0" cy="8" rx="30" ry="16"/><ellipse cx="30" cy="-2" rx="36" ry="22"/><ellipse cx="62" cy="9" rx="26" ry="15"/></g></g><rect x="-10" y="250" width="660" height="60" fill="#B9DAA5" stroke="#3E3A39" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/><line x1="0" y1="276" x2="640" y2="276" stroke="#3E3A39" stroke-width="4" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="22 16"/><g transform="translate(120 50) scale(0.7)" stroke="#3E3A39" stroke-width="4" stroke-linejoin="round" stroke-linecap="round">
-<polygon points="-46,200 -9,70 -6,40 -3,10 3,10 6,40 9,70 46,200 28,200 0,120 -28,200" fill="#F2A497"/>
-<rect x="-18" y="62" width="36" height="12" rx="3" fill="#FFFCF6"/>
-<rect x="-12" y="30" width="24" height="9" rx="3" fill="#FFFCF6"/>
-<line x1="0" y1="10" x2="0" y2="-26"/>
-<line x1="-22" y1="140" x2="22" y2="140"/>
-</g><g transform="translate(430 150) scale(-1.15 1.15)"><g class="fly" stroke="#3E3A39" stroke-width="4" stroke-linejoin="round" stroke-linecap="round">
-<polygon points="-70,-6 -92,-40 -74,-40 -46,-8" fill="#F2A497"/>
-<ellipse cx="0" cy="0" rx="76" ry="19" fill="#FFFCF6"/>
-<path d="M-20,6 L-48,38 L-26,38 L18,8 Z" fill="#F2A497"/>
-<path d="M30,-8 L62,-8" fill="none"/>
-<circle cx="-30" cy="-3" r="5" fill="#A8D3E6"/><circle cx="-12" cy="-3" r="5" fill="#A8D3E6"/><circle cx="6" cy="-3" r="5" fill="#A8D3E6"/><circle cx="24" cy="-3" r="5" fill="#A8D3E6"/>
-<path d="M44,-12 Q58,-12 62,-2 L44,-2 Z" fill="#A8D3E6"/>
-</g></g></svg></div>
-<div class="row r1"><span class="lab">上午</span><div>新千歲機場逛（機場內有很多北海道伴手禮與兒童設施）</div></div><div class="row r2"><span class="lab">下午</span><div>新千歲→羽田，回到東京住宿；如果到得早、孩子還有精神，傍晚去日本橋寶可夢中心 TOKYO DX，不然改到 7/11 從小田原回來後再去</div></div><div class="row r3"><span class="lab">晚上／用餐</span><div>大門／浜松町或日本橋周邊</div></div><div class="row r4"><span class="lab">交通</span><div>國內線＋京急直通淺草線到大門（約 20 分，估計）；大門到日本橋淺草線約 5–10 分（估計）</div></div><div class="row r5"><span class="lab">住宿</span><div>大門（備案：品川）</div></div>
-<div class="pager"><button class="pbtn" type="button" data-go="6">← 7/9</button><button class="pbtn" type="button" data-go="8">7/11 →</button></div></section><section class="section panel" id="panel-d9" role="tabpanel" aria-labelledby="tab-d9" hidden>
-<div class="day-head"><div class="badge c-coral" aria-hidden="true"><span>Day</span><strong>9</strong></div><div><h2>7/11（日）小田原城半日遊</h2></div></div>
-<div class="illust"><svg viewBox="0 0 640 300" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="小田原城天守閣與松樹"><rect width="640" height="300" fill="#A8D3E6"/><g stroke="#3E3A39" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"><line x1="594" y1="56" x2="606" y2="56"/><line x1="584" y1="80" x2="593" y2="89"/><line x1="560" y1="90" x2="560" y2="102"/><line x1="536" y1="80" x2="527" y2="89"/><line x1="526" y1="56" x2="514" y2="56"/><line x1="536" y1="32" x2="527" y2="23"/><line x1="560" y1="22" x2="560" y2="10"/><line x1="584" y1="32" x2="593" y2="23"/><circle cx="560" cy="56" r="26" fill="#F6D27A"/></g><g class="float" style="animation-delay:-0s"><g transform="translate(60 60) scale(1)" fill="#FFFCF6" stroke="#3E3A39" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"><ellipse cx="0" cy="8" rx="30" ry="16"/><ellipse cx="30" cy="-2" rx="36" ry="22"/><ellipse cx="62" cy="9" rx="26" ry="15"/></g></g><rect x="-10" y="262" width="660" height="50" fill="#B9DAA5" stroke="#3E3A39" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/><g stroke="#3E3A39" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"><polygon points="170,262 470,262 440,196 200,196" fill="#FFFCF6"/><line x1="200" y1="196" x2="170" y2="262" stroke-width="3"/><line x1="250" y1="196" x2="240" y2="262" stroke-width="3"/><line x1="320" y1="196" x2="320" y2="262" stroke-width="3"/><line x1="390" y1="196" x2="400" y2="262" stroke-width="3"/><line x1="440" y1="196" x2="470" y2="262" stroke-width="3"/></g><g stroke="#3E3A39" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"><rect x="224" y="148" width="192" height="48" fill="#FFFCF6"/><polygon points="204,150 436,150 410,126 230,126" fill="#B9DAA5"/><rect x="254" y="100" width="132" height="28" fill="#FFFCF6"/><polygon points="238,102 402,102 372,76 268,76" fill="#B9DAA5"/><polygon points="268,76 320,36 372,76" fill="#B9DAA5"/><rect x="240" y="162" width="22" height="22" fill="#A8D3E6"/><rect x="304" y="162" width="32" height="34" fill="#F6D27A"/><rect x="378" y="162" width="22" height="22" fill="#A8D3E6"/><rect x="300" y="108" width="40" height="18" fill="#A8D3E6"/></g><g class="sway"><g transform="translate(90 246) scale(0.9)" stroke="#3E3A39" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"><rect x="-6" y="-8" width="12" height="40" fill="#F2A497"/><circle cx="0" cy="-26" r="28" fill="#B9DAA5"/></g></g><g class="sway slow"><g transform="translate(560 246) scale(0.9)" stroke="#3E3A39" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"><rect x="-6" y="-8" width="12" height="40" fill="#F2A497"/><circle cx="0" cy="-26" r="28" fill="#B9DAA5"/></g></g></svg></div>
-<div class="row r1"><span class="lab">上午</span><div>小田原城半日遊：天守閣（9:00–17:00），同票可進 SAMURAI 館</div></div><div class="row r2"><span class="lab">下午</span><div>午餐在小田原吃海鮮；體力夠可順遊箱根湯本，不然下午回東京休息</div></div><div class="row r3"><span class="lab">晚上／用餐</span><div>大門／浜松町周邊</div></div><div class="row r4"><span class="lab">交通</span><div>大門搭 JR 到東京站或品川轉新幹線（約 10 分，估計），東京站搭新幹線到小田原約 35 分鐘（估計）；或新宿搭小田急浪漫特快約 70–90 分鐘（估計）；車站步行到城約 10 分鐘（估計）</div></div><div class="row r5"><span class="lab">住宿</span><div>大門</div></div><div class="note "><strong>最有彈性的一天</strong>小田原城不用預約，現場或官網線上票都可以。想放慢節奏時第一個拿掉，7/11 改成在東京休息或補排 teamLab。</div>
-<div class="pager"><button class="pbtn" type="button" data-go="7">← 7/10</button><button class="pbtn" type="button" data-go="9">7/12 →</button></div></section><section class="section panel" id="panel-d10" role="tabpanel" aria-labelledby="tab-d10" hidden>
-<div class="day-head"><div class="badge c-coral" aria-hidden="true"><span>Day</span><strong>10</strong></div><div><h2>7/12（一）寶可夢公園 PokéPark KANTO</h2></div></div>
-<div class="illust"><svg viewBox="0 0 640 300" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="纜車飛越丘陵，旁邊有寶可夢球圖案"><rect width="640" height="300" fill="#A8D3E6"/><line x1="-10" y1="46" x2="650" y2="22" stroke="#3E3A39" stroke-width="4" stroke-linejoin="round" stroke-linecap="round" stroke-width="5"/><g class="float" style="animation-delay:-1s"><g transform="translate(60 76) scale(1)" fill="#FFFCF6" stroke="#3E3A39" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"><ellipse cx="0" cy="8" rx="30" ry="16"/><ellipse cx="30" cy="-2" rx="36" ry="22"/><ellipse cx="62" cy="9" rx="26" ry="15"/></g></g><g class="swing"><g stroke="#3E3A39" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"><line x1="320" y1="40" x2="320" y2="100" stroke-width="5"/><rect x="278" y="100" width="84" height="56" rx="14" fill="#F6D27A"/><rect x="290" y="114" width="22" height="24" rx="4" fill="#A8D3E6"/><rect x="328" y="114" width="22" height="24" rx="4" fill="#A8D3E6"/></g></g><path d="M-10,240 C120,200 220,230 330,206 C450,182 540,230 660,210 L660,310 L-10,310 Z" fill="#B9DAA5" stroke="#3E3A39" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/>
-<path d="M-10,280 C140,250 300,290 420,262 C520,242 600,270 660,256 L660,310 L-10,310 Z" fill="#F6D27A" stroke="#3E3A39" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/><g class="bob"><g stroke="#3E3A39" stroke-width="4" stroke-linejoin="round" stroke-linecap="round">
-<circle cx="130" cy="190" r="50" fill="#FFFCF6"/>
-<path d="M80,190 A50,50 0 0 1 180,190 Z" fill="#F2A497"/>
-<line x1="80" y1="190" x2="180" y2="190"/>
-<circle cx="130" cy="190" r="14" fill="#FFFCF6"/><circle cx="130" cy="190" r="6" fill="#F6D27A" stroke-width="3"/>
-</g></g><g class="bob b2"><g stroke="#3E3A39" stroke-width="4" stroke-linejoin="round" stroke-linecap="round">
-<circle cx="520" cy="200" r="38" fill="#FFFCF6"/>
-<path d="M482,200 A38,38 0 0 1 558,200 Z" fill="#F2A497"/>
-<line x1="482" y1="200" x2="558" y2="200"/>
-<circle cx="520" cy="200" r="11" fill="#FFFCF6"/><circle cx="520" cy="200" r="5" fill="#F6D27A" stroke-width="3"/>
-</g></g><g class="sway"><g transform="translate(250 250) scale(0.8)" stroke="#3E3A39" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"><rect x="-6" y="-8" width="12" height="40" fill="#F2A497"/><circle cx="0" cy="-26" r="28" fill="#B9DAA5"/></g></g><g class="sway slow"><g transform="translate(430 246) scale(0.7)" stroke="#3E3A39" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"><rect x="-6" y="-8" width="12" height="40" fill="#F2A497"/><circle cx="0" cy="-26" r="28" fill="#B9DAA5"/></g></g><g class="twinkle" style="animation-delay:-0.6s"><polygon transform="translate(570 110) scale(1)" points="0,-14 4,-4 15,-4 6,3 9,14 0,8 -9,14 -6,3 -15,-4 -4,-4" fill="#F6D27A" stroke="#3E3A39" stroke-width="4" stroke-linejoin="round" stroke-linecap="round" stroke-width="3"/></g><g class="twinkle" style="animation-delay:-1.4s"><polygon transform="translate(70 120) scale(0.8)" points="0,-14 4,-4 15,-4 6,3 9,14 0,8 -9,14 -6,3 -15,-4 -4,-4" fill="#F6D27A" stroke="#3E3A39" stroke-width="4" stroke-linejoin="round" stroke-linecap="round" stroke-width="3"/></g></svg></div>
-<div class="row r1"><span class="lab">上午</span><div>寶可夢公園 PokéPark KANTO（讀賣樂園內），挑平日去人比較少</div></div><div class="row r2"><span class="lab">下午</span><div>園區開放時間要看當天官方行事曆；寶可夢森林有 110 階樓梯，要穿好走的鞋</div></div><div class="row r3"><span class="lab">晚上／用餐</span><div>園區內用餐（園內只收無現金付款）；晚上回飯店收行李</div></div><div class="row r4"><span class="lab">交通</span><div>大門搭大江戶線到新宿約 20–25 分（估計），再轉京王線或小田急線到讀賣樂園一帶，再轉纜車或公車，新宿起約 1 小時（估計，請以官方交通頁為準）</div></div><div class="row r5"><span class="lab">住宿</span><div>大門</div></div><div class="note warn"><strong>要先抽票</strong>寶可夢公園是日期指定的抽選票，入場要帶護照正本。寶可夢森林內沒有廁所，進去前要先上。抽不到的話，7/12 改去日本橋寶可夢中心 TOKYO DX 和寶可夢咖啡廳。</div>
-<div class="pager"><button class="pbtn" type="button" data-go="8">← 7/11</button><button class="pbtn" type="button" data-go="10">7/13 →</button></div></section><section class="section panel" id="panel-d11" role="tabpanel" aria-labelledby="tab-d11" hidden>
-<div class="day-head"><div class="badge c-blue" aria-hidden="true"><span>Day</span><strong>11</strong></div><div><h2>7/13（二）回台灣</h2></div></div>
-<div class="illust"><svg viewBox="0 0 640 300" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="電車開往羽田，天空有飛機和東京鐵塔"><rect width="640" height="300" fill="#A8D3E6"/><g stroke="#3E3A39" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"><line x1="102" y1="56" x2="114" y2="56"/><line x1="93" y1="79" x2="101" y2="87"/><line x1="70" y1="88" x2="70" y2="100"/><line x1="47" y1="79" x2="39" y2="87"/><line x1="38" y1="56" x2="26" y2="56"/><line x1="47" y1="33" x2="39" y2="25"/><line x1="70" y1="24" x2="70" y2="12"/><line x1="93" y1="33" x2="101" y2="25"/><circle cx="70" cy="56" r="24" fill="#F6D27A"/></g><g class="float" style="animation-delay:-0s"><g transform="translate(240 40) scale(1)" fill="#FFFCF6" stroke="#3E3A39" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"><ellipse cx="0" cy="8" rx="30" ry="16"/><ellipse cx="30" cy="-2" rx="36" ry="22"/><ellipse cx="62" cy="9" rx="26" ry="15"/></g></g><g transform="translate(570 76) scale(0.5)" stroke="#3E3A39" stroke-width="4" stroke-linejoin="round" stroke-linecap="round">
-<polygon points="-46,200 -9,70 -6,40 -3,10 3,10 6,40 9,70 46,200 28,200 0,120 -28,200" fill="#F2A497"/>
-<rect x="-18" y="62" width="36" height="12" rx="3" fill="#FFFCF6"/>
-<rect x="-12" y="30" width="24" height="9" rx="3" fill="#FFFCF6"/>
-<line x1="0" y1="10" x2="0" y2="-26"/>
-<line x1="-22" y1="140" x2="22" y2="140"/>
-</g><g transform="translate(420 92) scale(0.9 0.9)"><g class="fly" stroke="#3E3A39" stroke-width="4" stroke-linejoin="round" stroke-linecap="round">
-<polygon points="-70,-6 -92,-40 -74,-40 -46,-8" fill="#F2A497"/>
-<ellipse cx="0" cy="0" rx="76" ry="19" fill="#FFFCF6"/>
-<path d="M-20,6 L-48,38 L-26,38 L18,8 Z" fill="#F2A497"/>
-<path d="M30,-8 L62,-8" fill="none"/>
-<circle cx="-30" cy="-3" r="5" fill="#A8D3E6"/><circle cx="-12" cy="-3" r="5" fill="#A8D3E6"/><circle cx="6" cy="-3" r="5" fill="#A8D3E6"/><circle cx="24" cy="-3" r="5" fill="#A8D3E6"/>
-<path d="M44,-12 Q58,-12 62,-2 L44,-2 Z" fill="#A8D3E6"/>
-</g></g><rect x="-10" y="268" width="660" height="40" fill="#F6D27A" stroke="#3E3A39" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/><line x1="-10" y1="266" x2="650" y2="266" stroke="#3E3A39" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/><g class="slide"><g stroke="#3E3A39" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"><rect x="60" y="196" width="150" height="56" rx="14" fill="#FFFCF6"/><rect x="216" y="196" width="150" height="56" rx="14" fill="#FFFCF6"/><rect x="372" y="196" width="150" height="56" rx="14" fill="#FFFCF6"/><rect x="60" y="226" width="150" height="10" fill="#F2A497"/><rect x="216" y="226" width="150" height="10" fill="#F2A497"/><rect x="372" y="226" width="150" height="10" fill="#F2A497"/><rect x="74" y="206" width="26" height="16" rx="4" fill="#A8D3E6"/><rect x="110" y="206" width="26" height="16" rx="4" fill="#A8D3E6"/><rect x="146" y="206" width="26" height="16" rx="4" fill="#A8D3E6"/><rect x="230" y="206" width="26" height="16" rx="4" fill="#A8D3E6"/><rect x="266" y="206" width="26" height="16" rx="4" fill="#A8D3E6"/><rect x="302" y="206" width="26" height="16" rx="4" fill="#A8D3E6"/><rect x="338" y="206" width="26" height="16" rx="4" fill="#A8D3E6"/><rect x="386" y="206" width="26" height="16" rx="4" fill="#A8D3E6"/><rect x="422" y="206" width="26" height="16" rx="4" fill="#A8D3E6"/><rect x="458" y="206" width="26" height="16" rx="4" fill="#A8D3E6"/><rect x="494" y="206" width="26" height="16" rx="4" fill="#A8D3E6"/><circle cx="100" cy="258" r="9" fill="#3E3A39"/><circle cx="170" cy="258" r="9" fill="#3E3A39"/><circle cx="260" cy="258" r="9" fill="#3E3A39"/><circle cx="330" cy="258" r="9" fill="#3E3A39"/><circle cx="420" cy="258" r="9" fill="#3E3A39"/><circle cx="490" cy="258" r="9" fill="#3E3A39"/></g></g></svg></div>
-<div class="row r1"><span class="lab">上午</span><div>早上退房，約 9:15 從大門出發，10:40 前到羽田第 3 航廈</div></div><div class="row r2"><span class="lab">下午</span><div>BR191 羽田 12:40 起飛，15:05 抵達台北松山</div></div><div class="row r3"><span class="lab">晚上／用餐</span><div>早餐在飯店（朝食付き方案）或車站簡單吃</div></div><div class="row r4"><span class="lab">交通</span><div>都營淺草線直通京急，大門→羽田約 20 分（樂天飯店頁寫法，估計）</div></div><div class="row r5"><span class="lab">住宿</span><div>退房回家</div></div><div class="note "><strong>搭車小提醒</strong>去羽田要搭羽田空港行的車，不要搭只到西馬込或其他站的車。建議 9:15 左右從飯店出發，10:00 前後到第 3 航廈，留時間給行李和排隊。</div>
-<div class="pager"><button class="pbtn" type="button" data-go="9">← 7/12</button><button class="pbtn" type="button" disabled>下一天 →</button></div></section>
-<section class="section" id="flights"><h2>航班</h2>
-<h3>台日往返（已確定）</h3>
-<div class="tw"><table class=""><thead><tr><th>日期</th><th>航班</th><th>出發</th><th>抵達</th></tr></thead><tbody><tr><td>2027/7/3（六）</td><td>長榮 BR196</td><td>台北桃園 TPE 15:20</td><td>東京成田 NRT 19:40</td></tr><tr><td>2027/7/13（二）</td><td>長榮 BR191</td><td>東京羽田 HND 12:40</td><td>台北松山 TSA 15:05</td></tr></tbody></table></div>
-<p>時間都是當地時間。去程從桃園出發、回程降落松山，兩個機場不同。</p>
-<h3 style="margin-top:16px">日本國內線（7/6 東京→札幌、7/10 新千歲→羽田）</h3>
-<div class="tw"><table class=""><thead><tr><th>航空公司</th><th>東京機場</th><th>類型</th><th>大約票價</th></tr></thead><tbody><tr><td>JAL 日本航空</td><td>羽田</td><td>傳統航空</td><td>查不到（需上官網輸入日期即時查詢）</td></tr><tr><td>ANA 全日空</td><td>羽田</td><td>傳統航空</td><td>查不到</td></tr><tr><td>Skymark</td><td>羽田</td><td>中價位</td><td>查不到</td></tr><tr><td>AIRDO</td><td>羽田（與 ANA 共用班號）</td><td>中價位</td><td>查不到</td></tr><tr><td>Peach 樂桃</td><td>成田</td><td>廉航，行李另計</td><td>查不到</td></tr><tr><td>Jetstar Japan</td><td>成田</td><td>廉航，行李另計</td><td>查不到</td></tr></tbody></table></div>
-<p>2026/11/3 查詢時，2027 年 7 月的班表與票價多半尚未開賣或查不到，所以這裡不列價格與時刻。JAL 官網有「予約開始日」說明，建議開賣後盡早訂；住市區的話羽田出發比成田方便很多。</p>
-</section>
-<section class="section" id="stay"><h2>住宿</h2>
-<p class="cap">東京住宿比較查詢時間 2026/12/11（台灣時間）。來源：相鉄ホテルズ官網、楽天トラベル、京成與利木津巴士官網、NAVITIME 時刻表（非官方）。標示「估計」的時間沒有逐一查官方時刻。</p>
-<div class="grid">
-<div class="mini c"><h3>東京：相鉄フレッサイン 大門駅前（建議）</h3>
-<p>前段 7/3–7/6、後段 7/10–7/13 都住這間連通房。備案：前段住池袋、後段住品川。</p>
-<div class="kv"><b>位置</b><span>淺草線・大江戶線大門駅 A3 出口步行 2 分，浜松町駅 5 分</span>
-<b>房型</b><span>ダブル＋ツイン連通房，最大 4 人（官網 18.12㎡＋14.5㎡；樂天寫 32.6㎡）</span>
-<b>怎麼訂</b><span>官網客房頁有「禁煙ルームのプラン一覧」可線上訂，官網會員特典只適用官網、官方 App 與電話訂房；樂天有網路限定方案。只收無現金付款</span>
-<b>樂天房價</b><span>2027/7/3–7/6、大人 2＋子供 2、3 泊：食事なし 171,604 円（含稅），朝食付き 226,000 円。畫面旁有「2,000 円引き」字樣，不確定價格是否已含；顯示剩 7 間。7/3–7/6 與 7/10–7/13 顯示金額相同，可能是同價也可能是頁面快取，不要當成確定價格，官網房價還要再查</span></div></div>
-<div class="mini g"><h3>北海道：還沒選飯店</h3>
-<ul><li>札幌 2 晚（7/6、7/7）</li><li>富良野／美瑛 1 晚（7/8）</li><li>札幌或新千歲周邊 1 晚（7/9）</li></ul>
-<p>薰衣草季的富良野飯店很搶手，建議提早訂房。</p></div>
+<header class="topnav"><div class="tn-in"><a class="brand" href="#home"><img src="assets/cat-globe.webp" class="brandcat" alt="" aria-hidden="true" decoding="async"><span>日本親子遊</span></a><nav aria-label="區塊選單"><a href="#home" data-sec="home">首頁</a><a href="#flights" data-sec="flights">航班</a><a href="#days" data-sec="days">每日行程</a><a href="#todo" data-sec="todo">待辦／住宿</a><a href="#prep" data-sec="prep">出發前</a><a href="#pack" data-sec="pack">行李</a></nav></div></header>
+<main class="wrap">
+<section id="home" class="sec">
+<div class="card hero">
+<div class="sky" aria-hidden="true">
+<img src="assets/clouds.webp" class="h-clouds drift" alt="" aria-hidden="true" decoding="async"><img src="assets/cloud.webp" class="h-cloud drift2" alt="" aria-hidden="true" decoding="async"><img src="assets/rainbow.webp" class="h-rainbow float" alt="" aria-hidden="true" decoding="async"><img src="assets/plane-trail.webp" class="h-trail float" alt="" aria-hidden="true" decoding="async">
+<img src="assets/cat-plane.webp" class="h-cat float" alt="" aria-hidden="true" decoding="async"><img src="assets/cat-flag.webp" class="h-cat2 sway" alt="" aria-hidden="true" decoding="async"><img src="assets/stars.webp" class="h-stars twinkle" alt="" aria-hidden="true" decoding="async">
+<div class="hill"></div><div class="hill2"></div>
 </div>
-<h3 style="margin-top:18px">為什麼建議住大門</h3>
-<p>它是連通房、官網可線上訂、成田來的 Access Express 不用轉車、去羽田直通約 20 分，7/6 早飛和 7/13 回程最輕鬆；代價是 7/4、7/5 往池袋和豐島園比住池袋遠約 30 分鐘。池袋沒有 FRESA INN，若不在意連通房，繼續住池袋也可以。</p>
-<h3 style="margin-top:16px">候選區域比較</h3>
-<div class="tw"><table class="wide"><thead><tr><th>候選區域</th><th>7/3 晚成田→飯店</th><th>7/4 去池袋</th><th>7/5 去豐島園</th><th>7/6 去羽田</th><th>FRESA INN 連通房</th></tr></thead><tbody><tr><td>池袋（原案）</td><td>利木津巴士官方標準時間 120 分；或 Skyliner 到日暮里（官方最快 36 分）轉 JR，估計約 1 小時多</td><td>同一區，步行或 1–2 站</td><td>西武池袋線約 17 分（KKday 介紹）</td><td>利木津巴士池袋站西口→羽田，官方標準時間 50 分</td><td>官方分館一覽沒有池袋分館</td></tr><tr><td>上野・日暮里</td><td>Skyliner 官方寫最快 36 分到日暮里、41 分到京成上野</td><td>JR 約 15–20 分（估計）</td><td>轉車約 45 分（估計）</td><td>約 50–60 分，要轉車（估計）</td><td>上野御徒町官方客房頁沒有連通房</td></tr><tr><td>新宿</td><td>N&#x27;EX 直達新宿，到新宿的時間查不到</td><td>約 10–15 分（估計）</td><td>大江戶線約 30 分（估計）</td><td>利木津巴士新宿站西口→羽田，官方標準時間 45 分</td><td>東新宿駅前官方客房頁沒有連通房</td></tr><tr><td>東京站・日本橋・京橋</td><td>Access Express 經日本橋，不用轉車；到日本橋的時間查不到</td><td>約 25 分（估計）</td><td>約 45 分（估計）</td><td>淺草線直通京急，約 30 分（估計）</td><td>京橋有連通房</td></tr><tr><td>大門・浜松町（建議）</td><td>Access Express 不用轉車，NAVITIME 時刻表寫 1 小時 12–27 分；7/3 是週六，依 2026/9 週六時刻表 21:00 後多是京成高砂行，估計要多換一次車</td><td>JR 山手線約 40 分（估計）</td><td>大江戶線約 50 分（估計）</td><td>淺草線直通京急，約 20 分（樂天飯店頁寫法）</td><td>大門駅前有連通房</td></tr></tbody></table></div>
-<p class="cap">表格在手機上可以左右滑動。</p>
-<h3 style="margin-top:16px">其他相鉄フレッサイン 分館</h3>
-<div class="tw"><table class=""><thead><tr><th>分館</th><th>位置</th><th>連通房房型</th><th>怎麼訂／房價</th></tr></thead><tbody><tr><td>銀座三丁目</td><td>東銀座駅（淺草線）A8 出口 2 分</td><td>コンフォートダブル＋ツイン，最大 4 人</td><td>官網可線上訂；樂天顯示該日期查不到空房</td></tr><tr><td>銀座七丁目</td><td>新橋駅銀座口 7 分</td><td>コンフォートダブル＋プレミアムツイン，最大 5 人（含加床）</td><td>官網可線上訂；房價未查</td></tr><tr><td>京橋</td><td>浅草線宝町駅 A5・A6・A7 出口 1 分</td><td>プレミアムツイン＋シングル，官網寫最大 6 人（沙發床）</td><td>官網可線上訂；房價未查</td></tr><tr><td>東京田町（ANNEX 別館）</td><td>JR 田町駅 4 分，隔品川一站</td><td>ダブル＋ツイン 約 30㎡，最大 4 人</td><td>官網可線上訂；樂天 7/3–7/6 與 7/10–7/13 都顯示查不到空房</td></tr><tr><td>六本木、錦糸町</td><td>六本木駅 1 分；錦糸町駅南口 3 分</td><td>六本木：ダブル＋ツイン 4 人；錦糸町：ツイン＋ツイン 4 人</td><td>官網可線上訂；位置離 7/4、7/5 景點與羽田都不順</td></tr><tr><td>浜松町大門、神保町、東陽町駅前</td><td>各自不同</td><td>官網寫可連通，最多 4–5 人</td><td>官網客房頁寫「電話にて受付」，要直接打電話給飯店</td></tr></tbody></table></div>
-<p>官網分館一覽沒有品川、池袋分館。官網的即時房價需要瀏覽器操作，沒查到；樂天價格是用搜尋條件看到的，每天會變動。田町和銀座三丁目查不到空房只代表樂天當下的結果，官網可能不同。這份行程沒有訂房或送出任何表單。</p>
-</section>
-<section class="section" id="tickets"><h2>要搶的票</h2>
-<p class="cap">查詢時間 2026/11/3（台灣時間），來源為各官方網站；2027 年 7 月的營業日、時間與當日票價目前都還沒公布。</p>
-<div class="grid">
-<div class="mini y"><h3>寶可夢公園 PokéPark KANTO（7/12）</h3>
-<div class="kv"><b>怎麼買</b><span>抽選、日期指定。住在海外的人要用英文官方購票站（JTRweb 代理），入場要帶護照正本</span>
-<b>申請時間</b><span>入場月份前 3 個月的 1–12 日，日本時間 19:00（台灣 18:00）開始。7 月入場推算為 2027/4/1–4/12；月底公布結果、當月底前付款</span>
-<b>票價</b><span>依日期浮動。訓練家通行證（Trainer's Pass）大人（13 歲以上）7,900 日圓起、兒童 4,700 日圓起；小鎮通行證（Town Pass）大人 4,700 日圓起、兒童 2,800 日圓起；含讀賣樂園入園</span>
-<b>開放與休園</b><span>每天不同；2026 年 10 月起公告為 11:00–19:00，2027 年 7 月查不到，需看官方行事曆</span>
-<b>抽不到</b><span>7/12 改去日本橋寶可夢中心 TOKYO DX 和寶可夢咖啡廳</span></div></div>
-<div class="mini b"><h3>哈利波特影城東京（7/5）</h3>
-<div class="kv"><b>怎麼買</b><span>日期＋時段指定，官網建議事先購買；不能退票，改期每次收 1,500 日圓</span>
-<b>何時開賣</b><span>官網目前只賣到 2027/3/31 入場；2027 年 7 月何時開賣查不到，請追蹤官方社群公告</span>
-<b>票價</b><span>2026/7/1 起依日期浮動：大人 6,600–7,300 日圓、中人（12–17 歲）5,500–6,000 日圓、小人（4–11 歲）4,000–4,400 日圓</span>
-<b>休館日</b><span>2027 年 7 月查不到（目前只公布到 2027/2）；開放時間每天不同，看官方營運行事曆</span></div></div>
-<div class="mini g"><h3>小田原城天守閣（7/11）</h3>
-<div class="kv"><b>要搶嗎</b><span>不用，現場買或官網線上票都可以</span>
-<b>票價</b><span>大人 1,000 日圓、小中學生 300 日圓（2026/3/1 起新價格）</span>
-<b>開放</b><span>9:00–17:00（16:30 最後入館）；官方公告的休館日只有 12 月第 2 個星期三和 12/31–1/1，7 月照常開放</span></div></div>
-<div class="mini c"><h3>搶票順序</h3>
-<ul><li>2027/4/1–4/12：寶可夢公園上網抽票（最優先保留，最符合孩子的興趣）</li><li>追蹤哈利波特影城 7 月開賣公告，訂到就不太需要變動</li><li>小田原城最有彈性，想放慢節奏時第一個拿掉</li><li>寶可夢公園和哈利波特影城盡量排平日</li><li>寶可夢咖啡廳、吉卜力美術館（若想去）也都要事先預約</li></ul></div>
+<div class="hero-body">
+<div class="tags center"><span class="tag t-rail">初稿</span><span class="tag t-bus">更新 2026/12/11</span><span class="tag t-car">一家四口</span></div>
+<h1>2027 夏天・日本親子遊</h1>
+<p class="lead">東京 → 北海道 → 東京<br>7/3（六）– 7/13（二）・11 天 10 夜</p>
+<div class="countdown" id="countdown"><span class="cd-label">距離 BR196 起飛</span><span class="cd-num"><b id="cd-n">—</b><i id="cd-u">天</i></span><span class="cd-sub" id="cd-s">2027/7/3 15:20（台灣時間）</span></div>
+</div></div>
+<div class="quick">
+<a class="qcard q1" href="#flights"><img src="assets/i-plane.webp" class="qi" alt="" aria-hidden="true" decoding="async"><b>航班</b><span>BR196／BR191</span></a>
+<a class="qcard q2" href="#days"><img src="assets/i-calendar.webp" class="qi" alt="" aria-hidden="true" decoding="async"><b>每日行程</b><span>11 天時間軸</span></a>
+<a class="qcard q3" href="#todo"><img src="assets/ticket.webp" class="qi" alt="" aria-hidden="true" decoding="async"><b>要搶的票</b><span>PokéPark 4/1–4/12</span></a>
+<a class="qcard q4" href="#pack"><img src="assets/i-suitcase.webp" class="qi" alt="" aria-hidden="true" decoding="async"><b>行李</b><span>打勾清單</span></a>
 </div>
-<p style="margin-top:12px">兩位孩子預計都是小人／兒童／小中學生票（以入場日年齡為準）。</p>
+<div class="card note route"><div class="rt"><span class="tag a-tokyo">東京</span>7/3–7/5・3 晚・大門</div><div class="rt"><span class="tag a-hokkaido">北海道</span>7/6–7/9・4 晚・札幌／富良野／千歲</div><div class="rt"><span class="tag a-tokyo">東京</span>7/10–7/13・3 晚・大門（備案品川）</div>
+<p class="small">票價、班表、營業時間大多還沒公布；標「約」的是估計時間，訂之前請以官網為準。</p></div>
 </section>
-<section class="section" id="transport"><h2>交通重點</h2>
-<h3>7/3 成田到住宿</h3>
-<p class="cap">時間為估計值，來源是各官方網站與 NAVITIME，查詢時間 2026/12/11（台灣時間）；2027 年 7 月的末班車時刻查不到。</p>
-<div class="tw"><table class=""><thead><tr><th>方式</th><th>路線</th><th>大約時間</th><th>適合</th></tr></thead><tbody><tr><td>京成 Access Express（アクセス特急）</td><td>成田機場→押上→淺草線→大門（羽田空港行或西馬込行的車才直通）</td><td>NAVITIME 時刻表寫到大門 1 小時 12–27 分，不用轉車、不用特急券；2026/9 週六時刻表 20:35 後的班次多是京成高砂行，要在高砂或青砥換車</td><td>建議給住大門或日本橋；上車前看月台顯示的行先</td></tr><tr><td>京成 Skyliner＋JR 山手線</td><td>成田機場→日暮里，轉 JR 山手線到浜松町（或池袋）</td><td>Skyliner 官方寫最快 36 分鐘；加上轉車和山手線，估計到浜松町或池袋都約 1 小時多</td><td>最快，但要提行李轉一次車</td></tr><tr><td>利木津巴士</td><td>成田機場→池袋（Sunshine City Prince 等停靠站）</td><td>官方標準時間 120 分鐘，依路況變動</td><td>不用轉車，行李放車下；末班時間查不到，要在官網確認晚上 20:30 以後還有沒有車</td></tr><tr><td>JR 成田特快 N&#x27;EX</td><td>成田機場→新宿，再轉 JR 到池袋</td><td>官方寫到東京站最快 53 分鐘；到池袋的總時間查不到</td><td>機場站售票處與附護照讀取的售票機開到 21:45（官方）</td></tr></tbody></table></div>
-<p>估計 20:30 出關，搭 Skyliner 或 Access Express 大約 22:00–22:30 到飯店（估計），搭巴士會更晚。</p>
-<h3 style="margin-top:16px">7/13 到羽田</h3>
-<p>建議住大門駅前：都營淺草線直通京急線到羽田機場，樂天飯店頁寫約 20 分鐘，不用轉車。品川仍是備案，京急線品川到羽田第 3 航廈約 15 分鐘（估計）。建議 9:15 左右從飯店出發，10:00 前後到第 3 航廈，去羽田要搭羽田空港行的車。</p>
-<h3 style="margin-top:16px">票券與租車</h3>
-<div class="grid">
-<div class="mini b"><b style="font-weight:400">Welcome Suica（建議買）</b><p>免押金、自購買日起 28 天有效，可搭東京電車、地鐵、公車，也能在北海道部分區域使用（札幌一帶的 Kitaca 區）。兒童版要出示孩子護照，可享兒童票價。</p></div>
-<div class="mini y"><b style="font-weight:400">JR 北海道鐵路周遊券（大概不划算）</b><p>這次北海道段以札幌、小樽加租車為主，JR 長程搭得少，多半單買車票較省；若改成不租車、搭 JR 去富良野，再試算看看。東京每天移動不多，先用 Suica 即可。</p></div>
-<div class="mini g"><b style="font-weight:400">北海道租車（只租 7/8–7/9）</b><p>札幌與小樽搭 JR 就好。富良野、美瑛景點分散，大眾運輸班次少，帶兩個孩子轉車很累；札幌市區停車不方便。要準備台灣駕照日文譯本（向監理所申請）、兒童座椅規定請向租車公司確認。</p></div>
-<div class="mini c"><b style="font-weight:400">不租車的替代方案</b><p>參加札幌出發的富良野／美瑛一日遊巴士，或搭 JR 到富良野、美瑛（7 月可能有季節觀光列車，需查證）。</p></div>
-</div></section>
-<section class="section" id="weather"><h2>天氣與注意事項</h2>
-<div class="tw"><table class=""><thead><tr><th>地點（7 月平年值）</th><th>平均氣溫</th><th>平均最高</th><th>平均最低</th><th>降雨量</th></tr></thead><tbody><tr><td>東京</td><td>25.7°C</td><td>29.9°C</td><td>22.4°C</td><td>156.2 mm</td></tr><tr><td>札幌</td><td>21.1°C</td><td>25.4°C</td><td>17.9°C</td><td>90.7 mm</td></tr></tbody></table></div>
-<p class="cap">來源：日本氣象廳平年值（1991–2020）。東京又熱又潮濕，7 月上旬可能還在梅雨季；北海道較涼爽，早晚要帶薄外套。</p>
-<ul style="padding-left:1.2em">
-<li>每天只排 1–2 個重點，下午保留休息時間；7 月東京很熱，戶外行程盡量排在上午。</li>
-<li>日本學校暑假多半 7 月下旬才開始，7 月上旬人潮相對少一點。</li>
-<li>寶可夢公園是戶外園區，下雨照常開放，但惡劣天氣時部分設施可能暫停。</li>
-<li>國內線廉航的托運行李另外計費，北海道買伴手禮後行李會變多。</li>
-</ul></section>
-<section class="section" id="todo"><h2>待確認事項</h2><ul class="checks"><li>總預算與機票、住宿的上限</li><li>住宿偏好：飯店或公寓式、是否要四人一房、要不要溫泉</li><li>北海道是否租車、誰開車（要申請駕照日文譯本）</li><li>孩子們特別想去的地方或想買的卡牌</li><li>三處都去，還是放掉小田原城；小田原要不要順遊箱根</li><li>大孩子 2027/7 時的年齡（影響哈利波特影城是小人票還是中人票）</li><li>寶可夢公園要選哪種票（訓練家通行證或小鎮通行證），以及 2027/4/1–4/12 由誰上網抽票</li><li>哈利波特影城 2027 年 7 月開賣時間（官方尚未公布，要追蹤）</li><li>東京住宿：前後兩段都住相鉄フレッサイン 大門駅前（連通房）是否 OK，或前段仍住池袋、後段住品川</li><li>連通房要從官網或樂天訂：官網有會員特典，樂天有網路限定方案；2027/7/3–7/6 與 7/10–7/13 房價要在官網再查，樂天剩 6–7 間連通房</li><li>訂房時間：連通房數量少，建議確認機票與行程後盡早訂；官網的取消規定查不到，訂前要看</li><li>7/3 晚上要搭 Skyliner（快但要轉車）還是利木津巴士（直達但較久）；巴士末班時間要確認</li><li>7/10 抵達羽田的國內線時間（決定當天傍晚能不能去 TOKYO DX）</li><li>回程降落松山後怎麼回家</li></ul><p style="margin-top:10px">狀態截至 2026/12/11，以上都還沒確認。</p></section>
-<section class="section" id="links"><h2>參考連結</h2><div class="links-g"><h3>航班與機場</h3><div class="links"><a class="lk" href="https://www.evaair.com/zh-tw/index.html" target="_blank" rel="noopener noreferrer"><b>長榮航空</b><span>evaair.com</span></a><a class="lk" href="https://www.jal.co.jp/jp/ja/dom/" target="_blank" rel="noopener noreferrer"><b>JAL 國內線訂票</b><span>jal.co.jp</span></a><a class="lk" href="https://www.ana.co.jp/ja/jp/domestic/" target="_blank" rel="noopener noreferrer"><b>ANA 國內線</b><span>ana.co.jp</span></a><a class="lk" href="https://www.skymark.co.jp/ja/" target="_blank" rel="noopener noreferrer"><b>Skymark</b><span>skymark.co.jp</span></a><a class="lk" href="https://www.airdo.jp/" target="_blank" rel="noopener noreferrer"><b>AIRDO</b><span>airdo.jp</span></a><a class="lk" href="https://www.flypeach.com/tw" target="_blank" rel="noopener noreferrer"><b>Peach 樂桃航空</b><span>flypeach.com</span></a><a class="lk" href="https://www.new-chitose-airport.jp/ja/" target="_blank" rel="noopener noreferrer"><b>新千歲機場</b><span>new-chitose-airport.jp</span></a><a class="lk" href="https://www.narita-airport.jp/ch2/access/" target="_blank" rel="noopener noreferrer"><b>成田機場交通</b><span>narita-airport.jp</span></a><a class="lk" href="https://tokyo-haneda.com/en/access/index.html" target="_blank" rel="noopener noreferrer"><b>羽田機場交通</b><span>tokyo-haneda.com</span></a></div></div><div class="links-g"><h3>交通與票券</h3><div class="links"><a class="lk" href="https://www.keisei.co.jp/keisei/tetudou/skyliner/tc/" target="_blank" rel="noopener noreferrer"><b>京成 Skyliner</b><span>keisei.co.jp</span></a><a class="lk" href="https://www.jreast.co.jp/zh-CHT/multi/nex/" target="_blank" rel="noopener noreferrer"><b>JR 成田特快 N&#x27;EX</b><span>jreast.co.jp</span></a><a class="lk" href="https://www.limousinebus.co.jp/ja/line/detail/Narita-Ikebukuro/" target="_blank" rel="noopener noreferrer"><b>利木津巴士 池袋⇔成田機場</b><span>limousinebus.co.jp</span></a><a class="lk" href="https://www.limousinebus.co.jp/guide/realtime/" target="_blank" rel="noopener noreferrer"><b>利木津巴士 所需時間</b><span>limousinebus.co.jp</span></a><a class="lk" href="https://www.jreast.co.jp/zh-CHT/multi/welcomesuica/welcomesuica.html" target="_blank" rel="noopener noreferrer"><b>Welcome Suica</b><span>jreast.co.jp</span></a><a class="lk" href="https://www.jreast.co.jp/zh-CHT/multi/welcomesuica/purchase.html" target="_blank" rel="noopener noreferrer"><b>Welcome Suica 購買地點</b><span>jreast.co.jp</span></a><a class="lk" href="https://www.jrhokkaido.co.jp/global/chinese/ticket/railpass/index.html" target="_blank" rel="noopener noreferrer"><b>JR 北海道鐵路周遊券</b><span>jrhokkaido.co.jp</span></a><a class="lk" href="https://www.odakyu.jp/tc/" target="_blank" rel="noopener noreferrer"><b>小田急電鐵（浪漫特快）</b><span>odakyu.jp</span></a></div></div><div class="links-g"><h3>住宿（相鉄フレッサイン）</h3><div class="links"><a class="lk" href="https://sotetsu-hotels.com/fresa-inn/daimon-ekimae/" target="_blank" rel="noopener noreferrer"><b>大門駅前（官網）</b><span>sotetsu-hotels.com</span></a><a class="lk" href="https://sotetsu-hotels.com/fresa-inn/daimon-ekimae/rooms/" target="_blank" rel="noopener noreferrer"><b>大門駅前 客房（連通房）</b><span>sotetsu-hotels.com</span></a><a class="lk" href="https://hotel.travel.rakuten.co.jp/hotelinfo/plan/183362" target="_blank" rel="noopener noreferrer"><b>大門駅前 樂天旅遊方案頁</b><span>hotel.travel.rakuten.co.jp</span></a><a class="lk" href="https://sotetsu-hotels.com/fresa-inn/ginza3/rooms/" target="_blank" rel="noopener noreferrer"><b>銀座三丁目 客房</b><span>sotetsu-hotels.com</span></a><a class="lk" href="https://sotetsu-hotels.com/fresa-inn/ginza7/" target="_blank" rel="noopener noreferrer"><b>銀座七丁目</b><span>sotetsu-hotels.com</span></a><a class="lk" href="https://sotetsu-hotels.com/fresa-inn/kyobashi/" target="_blank" rel="noopener noreferrer"><b>京橋</b><span>sotetsu-hotels.com</span></a><a class="lk" href="https://sotetsu-hotels.com/fresa-inn/tamachi/rooms/" target="_blank" rel="noopener noreferrer"><b>東京田町 客房</b><span>sotetsu-hotels.com</span></a><a class="lk" href="https://sotetsu-hotels.com/fresa-inn/roppongi/" target="_blank" rel="noopener noreferrer"><b>六本木</b><span>sotetsu-hotels.com</span></a><a class="lk" href="https://sotetsu-hotels.com/fresa-inn/kinshicho/" target="_blank" rel="noopener noreferrer"><b>錦糸町</b><span>sotetsu-hotels.com</span></a><a class="lk" href="https://sotetsu-hotels.com/fresa-inn/daimon/" target="_blank" rel="noopener noreferrer"><b>浜松町大門（電話訂房）</b><span>sotetsu-hotels.com</span></a><a class="lk" href="https://sotetsu-hotels.com/fresa-inn/jimbocho/" target="_blank" rel="noopener noreferrer"><b>神保町（電話訂房）</b><span>sotetsu-hotels.com</span></a><a class="lk" href="https://sotetsu-hotels.com/fresa-inn/toyocho/" target="_blank" rel="noopener noreferrer"><b>東陽町駅前（電話訂房）</b><span>sotetsu-hotels.com</span></a><a class="lk" href="https://sotetsu-hotels.com/column/451/" target="_blank" rel="noopener noreferrer"><b>相鉄ホテルズ 連通房說明</b><span>sotetsu-hotels.com</span></a></div></div><div class="links-g"><h3>景點與要搶的票</h3><div class="links"><a class="lk" href="https://www.wbstudiotour.jp/" target="_blank" rel="noopener noreferrer"><b>哈利波特影城東京 官網</b><span>wbstudiotour.jp</span></a><a class="lk" href="https://www.wbstudiotour.jp/plan-your-visit/opening-times/" target="_blank" rel="noopener noreferrer"><b>哈利波特影城 營運時間</b><span>wbstudiotour.jp</span></a><a class="lk" href="https://www.wbstudiotour.jp/news_20251120/" target="_blank" rel="noopener noreferrer"><b>哈利波特影城 票價調整公告</b><span>wbstudiotour.jp</span></a><a class="lk" href="https://www.wbstudiotour.jp/faqs/tickets/" target="_blank" rel="noopener noreferrer"><b>哈利波特影城 票券 FAQ</b><span>wbstudiotour.jp</span></a><a class="lk" href="https://www.pokepark-kanto.co.jp/" target="_blank" rel="noopener noreferrer"><b>PokéPark KANTO 官網</b><span>pokepark-kanto.co.jp</span></a><a class="lk" href="https://www.pokepark-kanto.co.jp/ppark/ticketInfo/type/index?languageKind=ja_JP" target="_blank" rel="noopener noreferrer"><b>PokéPark KANTO 票券資訊</b><span>pokepark-kanto.co.jp</span></a><a class="lk" href="https://ticket-en.pokepark-kanto.co.jp/" target="_blank" rel="noopener noreferrer"><b>PokéPark KANTO 海外購票（英文官方）</b><span>ticket-en.pokepark-kanto.co.jp</span></a><a class="lk" href="https://www.pokepark-kanto.co.jp/ppark/access/index" target="_blank" rel="noopener noreferrer"><b>PokéPark KANTO 交通方式</b><span>pokepark-kanto.co.jp</span></a><a class="lk" href="https://www.pokepark-kanto.co.jp/ppark/faq/index" target="_blank" rel="noopener noreferrer"><b>PokéPark KANTO FAQ</b><span>pokepark-kanto.co.jp</span></a><a class="lk" href="https://odawaracastle.com/" target="_blank" rel="noopener noreferrer"><b>小田原城 官網</b><span>odawaracastle.com</span></a><a class="lk" href="https://odawaracastle.com/info/" target="_blank" rel="noopener noreferrer"><b>小田原城 參觀資訊</b><span>odawaracastle.com</span></a><a class="lk" href="https://odawaracastle.com/ticket/" target="_blank" rel="noopener noreferrer"><b>小田原城 票券</b><span>odawaracastle.com</span></a><a class="lk" href="https://www.pokemon.co.jp/shop/" target="_blank" rel="noopener noreferrer"><b>寶可夢中心店鋪一覽</b><span>pokemon.co.jp</span></a><a class="lk" href="https://www.pokemon.co.jp/shop/pokecen/tokyodx/" target="_blank" rel="noopener noreferrer"><b>寶可夢中心 TOKYO DX</b><span>pokemon.co.jp</span></a><a class="lk" href="https://www.teamlab.art/jp/e/planets/" target="_blank" rel="noopener noreferrer"><b>teamLab Planets</b><span>teamlab.art</span></a></div></div><div class="links-g"><h3>北海道與天氣</h3><div class="links"><a class="lk" href="https://www.farm-tomita.co.jp/news/detail.asp?id=52" target="_blank" rel="noopener noreferrer"><b>Farm 富田（薰衣草見頃 FAQ）</b><span>farm-tomita.co.jp</span></a><a class="lk" href="https://www.furanotourism.com/jp/bigkey/flower/lavender_kaika.php" target="_blank" rel="noopener noreferrer"><b>富良野觀光協會薰衣草開花資訊</b><span>furanotourism.com</span></a><a class="lk" href="https://www.biei-hokkaido.jp/zh_TW/" target="_blank" rel="noopener noreferrer"><b>美瑛觀光</b><span>biei-hokkaido.jp</span></a><a class="lk" href="https://www.otaru.gr.jp/" target="_blank" rel="noopener noreferrer"><b>小樽觀光協會</b><span>otaru.gr.jp</span></a><a class="lk" href="https://www.sapporo.travel/" target="_blank" rel="noopener noreferrer"><b>札幌觀光</b><span>sapporo.travel</span></a><a class="lk" href="https://www.data.jma.go.jp/stats/etrn/view/nml_sfc_ym.php?prec_no=44&amp;block_no=47662" target="_blank" rel="noopener noreferrer"><b>氣象廳 東京平年值</b><span>jma.go.jp</span></a><a class="lk" href="https://www.data.jma.go.jp/stats/etrn/view/nml_sfc_ym.php?prec_no=14&amp;block_no=47412" target="_blank" rel="noopener noreferrer"><b>氣象廳 札幌平年值</b><span>jma.go.jp</span></a></div></div></section>
-<footer><p>日本親子遊行程（初稿）・更新日期 2026/12/11</p></footer>
+<section id="flights" class="sec"><div class="sechead"><img src="assets/i-plane.webp" class="sicon" alt="" aria-hidden="true" decoding="async"><h2>航班</h2></div>
+<div class="grid2">
+<article class="card flight"><div class="fl-top"><span class="tag t-plane">去程・已確定</span><span class="fno">長榮 BR196</span></div>
+<div class="fl-route"><div><b>TPE</b><span>台北桃園</span><em>15:20</em></div><div class="fl-mid"><img src="assets/plane-trail.webp" class="trail float" alt="" aria-hidden="true" decoding="async"><span>2027/7/3（六）</span></div><div><b>NRT</b><span>東京成田</span><em>19:40</em></div></div></article>
+<article class="card flight"><div class="fl-top"><span class="tag t-plane">回程・已確定</span><span class="fno">長榮 BR191</span></div>
+<div class="fl-route"><div><b>HND</b><span>東京羽田</span><em>12:40</em></div><div class="fl-mid"><img src="assets/plane-trail.webp" class="trail float" alt="" aria-hidden="true" decoding="async"><span>2027/7/13（二）</span></div><div><b>TSA</b><span>台北松山</span><em>15:05</em></div></div></article>
+<article class="card flight dom"><div class="fl-top"><span class="tag pending">國內線・未定</span><span class="fno">7/6（二）</span></div>
+<div class="fl-route"><div><b>HND</b><span>東京羽田</span><em>未定</em></div><div class="fl-mid"><img src="assets/plane-trail.webp" class="trail float" alt="" aria-hidden="true" decoding="async"><span>建議中午前</span></div><div><b>CTS</b><span>新千歲</span><em>未定</em></div></div></article>
+<article class="card flight dom"><div class="fl-top"><span class="tag pending">國內線・未定</span><span class="fno">7/10（六）</span></div>
+<div class="fl-route"><div><b>CTS</b><span>新千歲</span><em>未定</em></div><div class="fl-mid"><img src="assets/plane-trail.webp" class="trail float" alt="" aria-hidden="true" decoding="async"><span>回東京</span></div><div><b>HND</b><span>東京羽田</span><em>未定</em></div></div></article>
 </div>
+<div class="card note"><h3>國內線可以選的航空公司</h3>
+<div class="tags"><span class="tag t-metro">羽田：JAL</span><span class="tag t-metro">羽田：ANA</span><span class="tag t-rail">羽田：Skymark</span><span class="tag t-rail">羽田：AIRDO（與 ANA 共用班號）</span><span class="tag t-bus">成田：Peach（廉航，行李另計）</span><span class="tag t-bus">成田：Jetstar Japan（廉航，行李另計）</span></div>
+<p>2027 年 7 月的班表與票價還沒開賣，所以不列價格與時刻。住市區的話羽田出發比成田方便很多。時間都是當地時間。</p>
+<div class="links"><a class="pill-link" href="https://www.evaair.com/zh-tw/index.html" target="_blank" rel="noopener noreferrer">長榮航空 ↗</a><a class="pill-link" href="https://www.jal.co.jp/jp/ja/dom/" target="_blank" rel="noopener noreferrer">JAL 國內線 ↗</a><a class="pill-link" href="https://www.ana.co.jp/ja/jp/domestic/" target="_blank" rel="noopener noreferrer">ANA 國內線 ↗</a><a class="pill-link" href="https://www.skymark.co.jp/ja/" target="_blank" rel="noopener noreferrer">Skymark ↗</a><a class="pill-link" href="https://www.airdo.jp/" target="_blank" rel="noopener noreferrer">AIRDO ↗</a><a class="pill-link" href="https://www.flypeach.com/tw" target="_blank" rel="noopener noreferrer">Peach ↗</a></div></div>
+</section>
+<section id="days" class="sec"><div class="sechead"><img src="assets/i-calendar.webp" class="sicon" alt="" aria-hidden="true" decoding="async"><h2>每日行程</h2><span class="hint">← 左右滑動 →</span></div>
+<div class="daybar" role="tablist" aria-label="選擇日期"><button class="daybtn" role="tab" type="button" id="dt0" aria-controls="dp0" aria-selected="true" tabindex="0"><b>Day 1</b><span>7/3（六）</span></button><button class="daybtn" role="tab" type="button" id="dt1" aria-controls="dp1" aria-selected="false" tabindex="-1"><b>Day 2</b><span>7/4（日）</span></button><button class="daybtn" role="tab" type="button" id="dt2" aria-controls="dp2" aria-selected="false" tabindex="-1"><b>Day 3</b><span>7/5（一）</span></button><button class="daybtn" role="tab" type="button" id="dt3" aria-controls="dp3" aria-selected="false" tabindex="-1"><b>Day 4</b><span>7/6（二）</span></button><button class="daybtn" role="tab" type="button" id="dt4" aria-controls="dp4" aria-selected="false" tabindex="-1"><b>Day 5</b><span>7/7（三）</span></button><button class="daybtn" role="tab" type="button" id="dt5" aria-controls="dp5" aria-selected="false" tabindex="-1"><b>Day 6</b><span>7/8（四）</span></button><button class="daybtn" role="tab" type="button" id="dt6" aria-controls="dp6" aria-selected="false" tabindex="-1"><b>Day 7</b><span>7/9（五）</span></button><button class="daybtn" role="tab" type="button" id="dt7" aria-controls="dp7" aria-selected="false" tabindex="-1"><b>Day 8</b><span>7/10（六）</span></button><button class="daybtn" role="tab" type="button" id="dt8" aria-controls="dp8" aria-selected="false" tabindex="-1"><b>Day 9</b><span>7/11（日）</span></button><button class="daybtn" role="tab" type="button" id="dt9" aria-controls="dp9" aria-selected="false" tabindex="-1"><b>Day 10</b><span>7/12（一）</span></button><button class="daybtn" role="tab" type="button" id="dt10" aria-controls="dp10" aria-selected="false" tabindex="-1"><b>Day 11</b><span>7/13（二）</span></button></div>
+<div class="legend" aria-label="交通標籤說明"><span class="tag t-plane">飛機</span><span class="tag t-rail">電車</span><span class="tag t-metro">地鐵</span><span class="tag t-bus">巴士／纜車</span><span class="tag t-car">開車</span><span class="tag t-walk">步行</span><span class="tag must">★ 必去</span><span class="legend-note">「約」是估計時間</span></div>
+<div class="daypanel" role="tabpanel" id="dp0" aria-labelledby="dt0">
+<div class="dayhead"><img src="assets/cat-plane.webp" class="daycat float" alt="" aria-hidden="true" decoding="async"><div><p class="daymeta"><span class="tag a-travel">移動日</span> Day 1・2027/7/3（六）</p><h3>出發！飛往東京</h3></div></div>
+<ol class="timeline"><li class="node" style="--i:0"><span class="dot c1"></span><div class="ncard">
+<div class="nhead"><img src="assets/suitcase.webp" class="nicon" alt="" aria-hidden="true" decoding="async"><div><p class="ntime">中午前</p><h4>出發往桃園機場</h4></div></div>
+<p class="ndesc">在家整理行李，中午前出發。</p></div></li><li class="node" style="--i:1"><span class="dot c2"></span><div class="ncard">
+<div class="nhead"><img src="assets/i-plane.webp" class="nicon" alt="" aria-hidden="true" decoding="async"><div><p class="ntime">15:20</p><h4>BR196 桃園 → 成田</h4></div></div>
+<div class="tags"><span class="tag t-plane">飛機 15:20–19:40</span></div><p class="ndesc">長榮 BR196，19:40 抵達東京成田（當地時間）。</p><a class="navbtn" href="https://www.google.com/maps/search/?api=1&query=%E6%A1%83%E5%9C%92%E5%9C%8B%E9%9A%9B%E6%A9%9F%E5%A0%B4" target="_blank" rel="noopener noreferrer">導航 ↗</a></div></li><li class="node" style="--i:2"><span class="dot c3"></span><div class="ncard">
+<div class="nhead"><div><p class="ntime">約 20:30</p><h4>成田機場入境、領行李</h4></div></div>
+<p class="ndesc">入境加領行李，估計 20:30 以後出關。晚餐在機場、便利商店或飯店附近簡單吃。</p><p class="warn">Welcome Suica 當晚可能買不到：成田機場的 JR 東日本旅行服務中心營業到 19:00（第 1 航廈站）和 20:00（第 2、3 航廈站）。當晚先買 Skyliner 車票，Welcome Suica 改在 7/4 去池袋站買；兒童卡要帶孩子的護照。</p><a class="navbtn" href="https://www.google.com/maps/search/?api=1&query=%E6%88%90%E7%94%B0%E5%9B%BD%E9%9A%9B%E7%A9%BA%E6%B8%AF" target="_blank" rel="noopener noreferrer">導航 ↗</a></div></li><li class="node" style="--i:3"><span class="dot c4"></span><div class="ncard">
+<div class="nhead"><img src="assets/i-train.webp" class="nicon" alt="" aria-hidden="true" decoding="async"><div><p class="ntime">晚上</p><h4>成田 → 大門</h4></div></div>
+<div class="tags"><span class="tag t-rail">京成 Access Express 約 1 小時 12–27 分</span><span class="tag t-rail">或 Skyliner＋JR 山手線 約 1 小時多</span></div><p class="ndesc">Access Express 不用轉車；7/3 是週六，21:00 後多是京成高砂行，估計要多換一次車，上車前看月台顯示的行先。估計 22:00–22:30 到飯店。</p></div></li><li class="node" style="--i:4"><span class="dot c6"></span><div class="ncard stay"><div class="nhead"><img src="assets/i-bed.webp" class="nicon" alt="" aria-hidden="true" decoding="async"><div><p class="ntime">今晚住宿</p><h4>相鉄フレッサイン 大門駅前（連通房）</h4></div></div><p class="ndesc">大門，前段 3 晚同一間</p><a class="navbtn" href="https://www.google.com/maps/search/?api=1&query=%E7%9B%B8%E9%89%84%E3%83%95%E3%83%AC%E3%83%83%E3%82%B5%E3%82%A4%E3%83%B3%20%E5%A4%A7%E9%96%80%E9%A7%85%E5%89%8D" target="_blank" rel="noopener noreferrer">導航 ↗</a></div></li></ol></div><div class="daypanel" role="tabpanel" id="dp1" aria-labelledby="dt1" hidden>
+<div class="dayhead"><img src="assets/cat-camera.webp" class="daycat float" alt="" aria-hidden="true" decoding="async"><div><p class="daymeta"><span class="tag a-tokyo">東京</span> Day 2・2027/7/4（日）</p><h3>池袋寶可夢中心＋水族館</h3></div></div>
+<ol class="timeline"><li class="node" style="--i:0"><span class="dot c1"></span><div class="ncard hot">
+<div class="nhead"><img src="assets/i-star.webp" class="nicon" alt="" aria-hidden="true" decoding="async"><div><p class="ntime">上午</p><h4>寶可夢中心 MEGA TOKYO</h4></div></div>
+<div class="tags"><span class="tag t-rail">JR 山手線 約 40 分</span><span class="tag must">★ 必去</span></div><p class="ndesc">池袋 Sunshine City，有 PTCG 卡牌區。熱門 PTCG 商品常限購或抽選，以現場規定為準。</p><a class="navbtn" href="https://www.google.com/maps/search/?api=1&query=%E3%83%9D%E3%82%B1%E3%83%A2%E3%83%B3%E3%82%BB%E3%83%B3%E3%82%BF%E3%83%BC%E3%83%A1%E3%82%AC%E3%83%88%E3%82%A6%E3%82%AD%E3%83%A7%E3%83%BC" target="_blank" rel="noopener noreferrer">導航 ↗</a></div></li><li class="node" style="--i:1"><span class="dot c2"></span><div class="ncard">
+<div class="nhead"><img src="assets/i-ticket.webp" class="nicon" alt="" aria-hidden="true" decoding="async"><div><p class="ntime">上午</p><h4>池袋站買 Welcome Suica</h4></div></div>
+<p class="ndesc">在池袋站的 JR 東日本旅行服務中心買，兒童卡要帶孩子的護照。</p></div></li><li class="node" style="--i:2"><span class="dot c3"></span><div class="ncard">
+<div class="nhead"><img src="assets/i-camera.webp" class="nicon" alt="" aria-hidden="true" decoding="async"><div><p class="ntime">下午</p><h4>Sunshine 水族館</h4></div></div>
+<div class="tags"><span class="tag t-walk">同棟</span></div><p class="ndesc">室內，適合避暑。</p><a class="navbtn" href="https://www.google.com/maps/search/?api=1&query=%E3%82%B5%E3%83%B3%E3%82%B7%E3%83%A3%E3%82%A4%E3%83%B3%E6%B0%B4%E6%97%8F%E9%A4%A8" target="_blank" rel="noopener noreferrer">導航 ↗</a></div></li><li class="node" style="--i:3"><span class="dot c4"></span><div class="ncard">
+<div class="nhead"><div><p class="ntime">晚上</p><h4>池袋晚餐，回大門</h4></div></div>
+<div class="tags"><span class="tag t-rail">JR 山手線 約 40 分</span></div><p class="ndesc">池袋車站周邊的拉麵、迴轉壽司；回大門再買便利商店補給。</p></div></li><li class="node" style="--i:4"><span class="dot c6"></span><div class="ncard stay"><div class="nhead"><img src="assets/i-bed.webp" class="nicon" alt="" aria-hidden="true" decoding="async"><div><p class="ntime">今晚住宿</p><h4>相鉄フレッサイン 大門駅前</h4></div></div><p class="ndesc">大門</p><a class="navbtn" href="https://www.google.com/maps/search/?api=1&query=%E7%9B%B8%E9%89%84%E3%83%95%E3%83%AC%E3%83%83%E3%82%B5%E3%82%A4%E3%83%B3%20%E5%A4%A7%E9%96%80%E9%A7%85%E5%89%8D" target="_blank" rel="noopener noreferrer">導航 ↗</a></div></li></ol></div><div class="daypanel" role="tabpanel" id="dp2" aria-labelledby="dt2" hidden>
+<div class="dayhead"><img src="assets/cat-map.webp" class="daycat float" alt="" aria-hidden="true" decoding="async"><div><p class="daymeta"><span class="tag a-tokyo">東京</span> Day 3・2027/7/5（一）</p><h3>華納兄弟哈利波特影城</h3></div></div>
+<ol class="timeline"><li class="node" style="--i:0"><span class="dot c1"></span><div class="ncard hot">
+<div class="nhead"><img src="assets/i-ticket.webp" class="nicon" alt="" aria-hidden="true" decoding="async"><div><p class="ntime">上午</p><h4>哈利波特影城東京</h4></div></div>
+<div class="tags"><span class="tag t-metro">都營大江戶線 約 50 分</span><span class="tag t-walk">步行 約 4 分</span><span class="tag must">★ 必去</span></div><p class="ndesc">練馬豐島園。建議訂上午時段，提早 1 小時到可先逛大廳；館內走完約 3–4 小時，午餐在館內餐廳。</p><a class="navbtn" href="https://www.google.com/maps/search/?api=1&query=%E3%83%AF%E3%83%BC%E3%83%8A%E3%83%BC%20%E3%83%96%E3%83%A9%E3%82%B6%E3%83%BC%E3%82%B9%20%E3%82%B9%E3%82%BF%E3%82%B8%E3%82%AA%E3%83%84%E3%82%A2%E3%83%BC%E6%9D%B1%E4%BA%AC" target="_blank" rel="noopener noreferrer">導航 ↗</a></div></li><li class="node" style="--i:1"><span class="dot c2"></span><div class="ncard">
+<div class="nhead"><img src="assets/i-suitcase.webp" class="nicon" alt="" aria-hidden="true" decoding="async"><div><p class="ntime">下午</p><h4>回飯店休息、收行李</h4></div></div>
+<div class="tags"><span class="tag t-metro">都營大江戶線</span></div><p class="ndesc">隔天一早飛北海道，先把行李整理好。</p></div></li><li class="node" style="--i:2"><span class="dot c3"></span><div class="ncard">
+<div class="nhead"><div><p class="ntime">晚上</p><h4>大門／浜松町周邊簡單吃</h4></div></div>
+</div></li><li class="node" style="--i:3"><span class="dot c6"></span><div class="ncard stay"><div class="nhead"><img src="assets/i-bed.webp" class="nicon" alt="" aria-hidden="true" decoding="async"><div><p class="ntime">今晚住宿</p><h4>相鉄フレッサイン 大門駅前</h4></div></div><p class="ndesc">大門</p><a class="navbtn" href="https://www.google.com/maps/search/?api=1&query=%E7%9B%B8%E9%89%84%E3%83%95%E3%83%AC%E3%83%83%E3%82%B5%E3%82%A4%E3%83%B3%20%E5%A4%A7%E9%96%80%E9%A7%85%E5%89%8D" target="_blank" rel="noopener noreferrer">導航 ↗</a></div></li></ol></div><div class="daypanel" role="tabpanel" id="dp3" aria-labelledby="dt3" hidden>
+<div class="dayhead"><img src="assets/cat-plane.webp" class="daycat float" alt="" aria-hidden="true" decoding="async"><div><p class="daymeta"><span class="tag a-hokkaido">北海道</span> Day 4・2027/7/6（二）</p><h3>飛北海道・札幌</h3></div></div>
+<ol class="timeline"><li class="node" style="--i:0"><span class="dot c1"></span><div class="ncard">
+<div class="nhead"><img src="assets/i-train.webp" class="nicon" alt="" aria-hidden="true" decoding="async"><div><p class="ntime">上午</p><h4>大門 → 羽田</h4></div></div>
+<div class="tags"><span class="tag t-metro">淺草線直通京急 約 20 分</span></div><p class="ndesc">帶著行李不用換線。</p></div></li><li class="node" style="--i:1"><span class="dot c2"></span><div class="ncard">
+<div class="nhead"><img src="assets/i-plane.webp" class="nicon" alt="" aria-hidden="true" decoding="async"><div><p class="ntime">上午</p><h4>羽田 → 新千歲</h4></div></div>
+<div class="tags"><span class="tag t-plane">國內線（未定）</span></div><p class="ndesc">建議選中午前的班次；航班和票價還沒開賣。</p><a class="navbtn" href="https://www.google.com/maps/search/?api=1&query=%E6%96%B0%E5%8D%83%E6%AD%B3%E7%A9%BA%E6%B8%AF" target="_blank" rel="noopener noreferrer">導航 ↗</a></div></li><li class="node" style="--i:2"><span class="dot c3"></span><div class="ncard">
+<div class="nhead"><div><p class="ntime">下午</p><h4>新千歲 → 札幌</h4></div></div>
+<div class="tags"><span class="tag t-rail">JR 快速 Airport 約 40 分</span></div></div></li><li class="node" style="--i:3"><span class="dot c4"></span><div class="ncard">
+<div class="nhead"><img src="assets/i-star.webp" class="nicon" alt="" aria-hidden="true" decoding="async"><div><p class="ntime">下午</p><h4>寶可夢中心札幌</h4></div></div>
+<p class="ndesc">在大丸札幌。</p><a class="navbtn" href="https://www.google.com/maps/search/?api=1&query=%E3%83%9D%E3%82%B1%E3%83%A2%E3%83%B3%E3%82%BB%E3%83%B3%E3%82%BF%E3%83%BC%E3%82%B5%E3%83%83%E3%83%9D%E3%83%AD" target="_blank" rel="noopener noreferrer">導航 ↗</a></div></li><li class="node" style="--i:4"><span class="dot c5"></span><div class="ncard">
+<div class="nhead"><div><p class="ntime">晚上</p><h4>札幌湯咖哩或成吉思汗烤肉</h4></div></div>
+</div></li><li class="node" style="--i:5"><span class="dot c6"></span><div class="ncard stay"><div class="nhead"><img src="assets/i-bed.webp" class="nicon" alt="" aria-hidden="true" decoding="async"><div><p class="ntime">今晚住宿</p><h4>札幌車站周邊（還沒訂）</h4></div></div><p class="ndesc">札幌 2 晚之 1</p></div></li></ol></div><div class="daypanel" role="tabpanel" id="dp4" aria-labelledby="dt4" hidden>
+<div class="dayhead"><img src="assets/cat-camera.webp" class="daycat float" alt="" aria-hidden="true" decoding="async"><div><p class="daymeta"><span class="tag a-hokkaido">北海道</span> Day 5・2027/7/7（三）</p><h3>小樽一日遊</h3></div></div>
+<ol class="timeline"><li class="node" style="--i:0"><span class="dot c1"></span><div class="ncard">
+<div class="nhead"><img src="assets/i-ship.webp" class="nicon" alt="" aria-hidden="true" decoding="async"><div><p class="ntime">上午</p><h4>小樽運河</h4></div></div>
+<div class="tags"><span class="tag t-rail">JR 函館本線 約 40 分</span></div><a class="navbtn" href="https://www.google.com/maps/search/?api=1&query=%E5%B0%8F%E6%A8%BD%E9%81%8B%E6%B2%B3" target="_blank" rel="noopener noreferrer">導航 ↗</a></div></li><li class="node" style="--i:1"><span class="dot c2"></span><div class="ncard">
+<div class="nhead"><img src="assets/i-gift.webp" class="nicon" alt="" aria-hidden="true" decoding="async"><div><p class="ntime">下午</p><h4>堺町通、音樂盒堂、玻璃工房</h4></div></div>
+<a class="navbtn" href="https://www.google.com/maps/search/?api=1&query=%E5%B0%8F%E6%A8%BD%20%E5%A0%BA%E7%94%BA%E9%80%9A%E3%82%8A" target="_blank" rel="noopener noreferrer">導航 ↗</a></div></li><li class="node" style="--i:2"><span class="dot c3"></span><div class="ncard">
+<div class="nhead"><div><p class="ntime">晚上</p><h4>小樽海鮮丼或壽司，傍晚回札幌</h4></div></div>
+<div class="tags"><span class="tag t-rail">JR 函館本線</span></div></div></li><li class="node" style="--i:3"><span class="dot c6"></span><div class="ncard stay"><div class="nhead"><img src="assets/i-bed.webp" class="nicon" alt="" aria-hidden="true" decoding="async"><div><p class="ntime">今晚住宿</p><h4>札幌（還沒訂）</h4></div></div><p class="ndesc">札幌 2 晚之 2</p></div></li></ol></div><div class="daypanel" role="tabpanel" id="dp5" aria-labelledby="dt5" hidden>
+<div class="dayhead"><img src="assets/cat-flag.webp" class="daycat float" alt="" aria-hidden="true" decoding="async"><div><p class="daymeta"><span class="tag a-hokkaido">北海道</span> Day 6・2027/7/8（四）</p><h3>富良野薰衣草</h3></div></div>
+<ol class="timeline"><li class="node" style="--i:0"><span class="dot c1"></span><div class="ncard">
+<div class="nhead"><img src="assets/i-car.webp" class="nicon" alt="" aria-hidden="true" decoding="async"><div><p class="ntime">上午</p><h4>札幌取車，開往富良野</h4></div></div>
+<div class="tags"><span class="tag t-car">開車 約 2 小時</span></div><p class="ndesc">中途休息。</p></div></li><li class="node" style="--i:1"><span class="dot c2"></span><div class="ncard hot">
+<div class="nhead"><img src="assets/flower.webp" class="nicon" alt="" aria-hidden="true" decoding="async"><div><p class="ntime">下午</p><h4>Farm 富田薰衣草田</h4></div></div>
+<div class="tags"><span class="tag t-car">開車</span><span class="tag must">★ 必去</span></div><p class="ndesc">還有哈密瓜霜淇淋。官方說例年 7 月上旬至中旬是最盛期，出發前看官方開花資訊。</p><a class="navbtn" href="https://www.google.com/maps/search/?api=1&query=%E3%83%95%E3%82%A1%E3%83%BC%E3%83%A0%E5%AF%8C%E7%94%B0" target="_blank" rel="noopener noreferrer">導航 ↗</a></div></li><li class="node" style="--i:2"><span class="dot c3"></span><div class="ncard">
+<div class="nhead"><div><p class="ntime">晚上</p><h4>富良野咖哩蛋包飯</h4></div></div>
+<p class="ndesc">地方名物。</p></div></li><li class="node" style="--i:3"><span class="dot c6"></span><div class="ncard stay"><div class="nhead"><img src="assets/i-bed.webp" class="nicon" alt="" aria-hidden="true" decoding="async"><div><p class="ntime">今晚住宿</p><h4>富良野（還沒訂）</h4></div></div><p class="ndesc">薰衣草季很搶手，要提早訂</p></div></li></ol></div><div class="daypanel" role="tabpanel" id="dp6" aria-labelledby="dt6" hidden>
+<div class="dayhead"><img src="assets/cat-map.webp" class="daycat float" alt="" aria-hidden="true" decoding="async"><div><p class="daymeta"><span class="tag a-hokkaido">北海道</span> Day 7・2027/7/9（五）</p><h3>美瑛四季彩之丘・青池</h3></div></div>
+<ol class="timeline"><li class="node" style="--i:0"><span class="dot c1"></span><div class="ncard">
+<div class="nhead"><img src="assets/i-camera.webp" class="nicon" alt="" aria-hidden="true" decoding="async"><div><p class="ntime">上午</p><h4>四季彩之丘、青池</h4></div></div>
+<div class="tags"><span class="tag t-car">開車</span></div><a class="navbtn" href="https://www.google.com/maps/search/?api=1&query=%E5%9B%9B%E5%AD%A3%E5%BD%A9%E3%81%AE%E4%B8%98" target="_blank" rel="noopener noreferrer">導航 ↗</a></div></li><li class="node" style="--i:1"><span class="dot c2"></span><div class="ncard">
+<div class="nhead"><div><p class="ntime">下午</p><h4>旭山動物園（看時間）</h4></div></div>
+<div class="tags"><span class="tag t-car">從美瑛 約 1 小時</span><span class="tag flex">看體力</span></div><p class="ndesc">看時間決定要不要去。</p><a class="navbtn" href="https://www.google.com/maps/search/?api=1&query=%E6%97%AD%E5%B1%B1%E5%8B%95%E7%89%A9%E5%9C%92" target="_blank" rel="noopener noreferrer">導航 ↗</a></div></li><li class="node" style="--i:2"><span class="dot c3"></span><div class="ncard">
+<div class="nhead"><img src="assets/i-car.webp" class="nicon" alt="" aria-hidden="true" decoding="async"><div><p class="ntime">晚上</p><h4>開回札幌或新千歲周邊</h4></div></div>
+<div class="tags"><span class="tag t-car">開車</span></div><p class="ndesc">還車地點選新千歲比較方便隔天搭機；晚餐在住宿附近吃。</p></div></li><li class="node" style="--i:3"><span class="dot c6"></span><div class="ncard stay"><div class="nhead"><img src="assets/i-bed.webp" class="nicon" alt="" aria-hidden="true" decoding="async"><div><p class="ntime">今晚住宿</p><h4>千歲／新千歲機場周邊或札幌（還沒訂）</h4></div></div><p class="ndesc">北海道最後一晚</p></div></li></ol></div><div class="daypanel" role="tabpanel" id="dp7" aria-labelledby="dt7" hidden>
+<div class="dayhead"><img src="assets/cat-luggage.webp" class="daycat float" alt="" aria-hidden="true" decoding="async"><div><p class="daymeta"><span class="tag a-tokyo">東京</span> Day 8・2027/7/10（六）</p><h3>回東京</h3></div></div>
+<ol class="timeline"><li class="node" style="--i:0"><span class="dot c1"></span><div class="ncard">
+<div class="nhead"><img src="assets/i-gift.webp" class="nicon" alt="" aria-hidden="true" decoding="async"><div><p class="ntime">上午</p><h4>逛新千歲機場</h4></div></div>
+<p class="ndesc">機場內有很多北海道伴手禮與兒童設施。</p><a class="navbtn" href="https://www.google.com/maps/search/?api=1&query=%E6%96%B0%E5%8D%83%E6%AD%B3%E7%A9%BA%E6%B8%AF" target="_blank" rel="noopener noreferrer">導航 ↗</a></div></li><li class="node" style="--i:1"><span class="dot c2"></span><div class="ncard">
+<div class="nhead"><img src="assets/i-plane.webp" class="nicon" alt="" aria-hidden="true" decoding="async"><div><p class="ntime">下午</p><h4>新千歲 → 羽田</h4></div></div>
+<div class="tags"><span class="tag t-plane">國內線（未定）</span></div><p class="ndesc">抵達時間決定傍晚能不能去 TOKYO DX。</p></div></li><li class="node" style="--i:2"><span class="dot c3"></span><div class="ncard">
+<div class="nhead"><img src="assets/i-train.webp" class="nicon" alt="" aria-hidden="true" decoding="async"><div><p class="ntime">下午</p><h4>羽田 → 大門</h4></div></div>
+<div class="tags"><span class="tag t-metro">京急直通淺草線 約 20 分</span></div><p class="ndesc">回東京後住大門（備案：品川）。</p></div></li><li class="node" style="--i:3"><span class="dot c4"></span><div class="ncard">
+<div class="nhead"><img src="assets/i-star.webp" class="nicon" alt="" aria-hidden="true" decoding="async"><div><p class="ntime">傍晚</p><h4>寶可夢中心 TOKYO DX（看體力）</h4></div></div>
+<div class="tags"><span class="tag t-metro">淺草線 約 5–10 分</span><span class="tag flex">看體力</span></div><p class="ndesc">在日本橋。到得早、孩子還有精神再去，不然改到 7/11 從小田原回來後再去。</p><a class="navbtn" href="https://www.google.com/maps/search/?api=1&query=%E3%83%9D%E3%82%B1%E3%83%A2%E3%83%B3%E3%82%BB%E3%83%B3%E3%82%BF%E3%83%BC%E3%83%88%E3%82%A6%E3%82%AD%E3%83%A7%E3%83%BCDX" target="_blank" rel="noopener noreferrer">導航 ↗</a></div></li><li class="node" style="--i:4"><span class="dot c5"></span><div class="ncard">
+<div class="nhead"><div><p class="ntime">晚上</p><h4>大門／浜松町或日本橋周邊吃晚餐</h4></div></div>
+</div></li><li class="node" style="--i:5"><span class="dot c6"></span><div class="ncard stay"><div class="nhead"><img src="assets/i-bed.webp" class="nicon" alt="" aria-hidden="true" decoding="async"><div><p class="ntime">今晚住宿</p><h4>相鉄フレッサイン 大門駅前（備案：品川）</h4></div></div><p class="ndesc">後段 3 晚</p><a class="navbtn" href="https://www.google.com/maps/search/?api=1&query=%E7%9B%B8%E9%89%84%E3%83%95%E3%83%AC%E3%83%83%E3%82%B5%E3%82%A4%E3%83%B3%20%E5%A4%A7%E9%96%80%E9%A7%85%E5%89%8D" target="_blank" rel="noopener noreferrer">導航 ↗</a></div></li></ol></div><div class="daypanel" role="tabpanel" id="dp8" aria-labelledby="dt8" hidden>
+<div class="dayhead"><img src="assets/cat-flag.webp" class="daycat float" alt="" aria-hidden="true" decoding="async"><div><p class="daymeta"><span class="tag a-tokyo">東京</span> Day 9・2027/7/11（日）</p><h3>小田原城半日遊</h3></div></div>
+<ol class="timeline"><li class="node" style="--i:0"><span class="dot c1"></span><div class="ncard">
+<div class="nhead"><img src="assets/i-train.webp" class="nicon" alt="" aria-hidden="true" decoding="async"><div><p class="ntime">上午</p><h4>大門 → 小田原</h4></div></div>
+<div class="tags"><span class="tag t-rail">JR 到東京站或品川 約 10 分</span><span class="tag t-rail">新幹線 約 35 分</span><span class="tag t-walk">步行 約 10 分</span></div><p class="ndesc">或新宿搭小田急浪漫特快，約 70–90 分。</p></div></li><li class="node" style="--i:1"><span class="dot c2"></span><div class="ncard">
+<div class="nhead"><img src="assets/i-camera.webp" class="nicon" alt="" aria-hidden="true" decoding="async"><div><p class="ntime">9:00–17:00</p><h4>小田原城天守閣</h4></div></div>
+<div class="tags"><span class="tag flex">看體力</span></div><p class="ndesc">同票可進 SAMURAI 館，16:30 最後入館。不用預約。想放慢節奏時第一個拿掉。</p><a class="navbtn" href="https://www.google.com/maps/search/?api=1&query=%E5%B0%8F%E7%94%B0%E5%8E%9F%E5%9F%8E" target="_blank" rel="noopener noreferrer">導航 ↗</a></div></li><li class="node" style="--i:2"><span class="dot c3"></span><div class="ncard">
+<div class="nhead"><div><p class="ntime">中午</p><h4>小田原吃海鮮</h4></div></div>
+<p class="ndesc">體力夠可順遊箱根湯本，不然下午回東京休息。</p></div></li><li class="node" style="--i:3"><span class="dot c4"></span><div class="ncard">
+<div class="nhead"><div><p class="ntime">晚上</p><h4>大門／浜松町周邊</h4></div></div>
+</div></li><li class="node" style="--i:4"><span class="dot c6"></span><div class="ncard stay"><div class="nhead"><img src="assets/i-bed.webp" class="nicon" alt="" aria-hidden="true" decoding="async"><div><p class="ntime">今晚住宿</p><h4>相鉄フレッサイン 大門駅前</h4></div></div><p class="ndesc">大門</p><a class="navbtn" href="https://www.google.com/maps/search/?api=1&query=%E7%9B%B8%E9%89%84%E3%83%95%E3%83%AC%E3%83%83%E3%82%B5%E3%82%A4%E3%83%B3%20%E5%A4%A7%E9%96%80%E9%A7%85%E5%89%8D" target="_blank" rel="noopener noreferrer">導航 ↗</a></div></li></ol></div><div class="daypanel" role="tabpanel" id="dp9" aria-labelledby="dt9" hidden>
+<div class="dayhead"><img src="assets/cat-globe.webp" class="daycat float" alt="" aria-hidden="true" decoding="async"><div><p class="daymeta"><span class="tag a-tokyo">東京</span> Day 10・2027/7/12（一）</p><h3>寶可夢公園 PokéPark KANTO</h3></div></div>
+<ol class="timeline"><li class="node" style="--i:0"><span class="dot c1"></span><div class="ncard">
+<div class="nhead"><img src="assets/i-train.webp" class="nicon" alt="" aria-hidden="true" decoding="async"><div><p class="ntime">上午</p><h4>大門 → 讀賣樂園</h4></div></div>
+<div class="tags"><span class="tag t-metro">大江戶線到新宿 約 20–25 分</span><span class="tag t-rail">京王線或小田急線</span><span class="tag t-bus">纜車或巴士</span></div><p class="ndesc">新宿起約 1 小時（估計），以官方交通頁為準。</p></div></li><li class="node" style="--i:1"><span class="dot c2"></span><div class="ncard hot">
+<div class="nhead"><img src="assets/i-star.webp" class="nicon" alt="" aria-hidden="true" decoding="async"><div><p class="ntime">全天</p><h4>PokéPark KANTO</h4></div></div>
+<div class="tags"><span class="tag must">★ 必去</span></div><p class="ndesc">在讀賣樂園內。開放時間看當天官方行事曆；寶可夢森林有 110 階樓梯、裡面沒有廁所，要穿好走的鞋、先上廁所。園內只收無現金付款。抽不到票就改去 TOKYO DX 和寶可夢咖啡廳。</p><a class="navbtn" href="https://www.google.com/maps/search/?api=1&query=%E3%83%9D%E3%82%B1%E3%83%91%E3%83%BC%E3%82%AF%20%E3%82%AB%E3%83%B3%E3%83%88%E3%83%BC" target="_blank" rel="noopener noreferrer">導航 ↗</a></div></li><li class="node" style="--i:2"><span class="dot c3"></span><div class="ncard">
+<div class="nhead"><div><p class="ntime">晚上</p><h4>回飯店收行李</h4></div></div>
+</div></li><li class="node" style="--i:3"><span class="dot c6"></span><div class="ncard stay"><div class="nhead"><img src="assets/i-bed.webp" class="nicon" alt="" aria-hidden="true" decoding="async"><div><p class="ntime">今晚住宿</p><h4>相鉄フレッサイン 大門駅前</h4></div></div><p class="ndesc">後段最後一晚</p><a class="navbtn" href="https://www.google.com/maps/search/?api=1&query=%E7%9B%B8%E9%89%84%E3%83%95%E3%83%AC%E3%83%83%E3%82%B5%E3%82%A4%E3%83%B3%20%E5%A4%A7%E9%96%80%E9%A7%85%E5%89%8D" target="_blank" rel="noopener noreferrer">導航 ↗</a></div></li></ol></div><div class="daypanel" role="tabpanel" id="dp10" aria-labelledby="dt10" hidden>
+<div class="dayhead"><img src="assets/cat-drag.webp" class="daycat float" alt="" aria-hidden="true" decoding="async"><div><p class="daymeta"><span class="tag a-travel">移動日</span> Day 11・2027/7/13（二）</p><h3>回台灣</h3></div></div>
+<ol class="timeline"><li class="node" style="--i:0"><span class="dot c1"></span><div class="ncard">
+<div class="nhead"><img src="assets/suitcase.webp" class="nicon" alt="" aria-hidden="true" decoding="async"><div><p class="ntime">早上</p><h4>退房、吃早餐</h4></div></div>
+<p class="ndesc">早餐在飯店（朝食付き方案）或車站簡單吃。</p></div></li><li class="node" style="--i:1"><span class="dot c2"></span><div class="ncard">
+<div class="nhead"><img src="assets/i-train.webp" class="nicon" alt="" aria-hidden="true" decoding="async"><div><p class="ntime">約 9:15</p><h4>大門 → 羽田第 3 航廈</h4></div></div>
+<div class="tags"><span class="tag t-metro">淺草線直通京急 約 20 分</span></div><p class="ndesc">要搭羽田空港行的車。10:40 前到第 3 航廈，10:00 前後到可以留時間給行李和排隊。</p><a class="navbtn" href="https://www.google.com/maps/search/?api=1&query=%E7%BE%BD%E7%94%B0%E7%A9%BA%E6%B8%AF%E7%AC%AC3%E3%82%BF%E3%83%BC%E3%83%9F%E3%83%8A%E3%83%AB" target="_blank" rel="noopener noreferrer">導航 ↗</a></div></li><li class="node" style="--i:2"><span class="dot c3"></span><div class="ncard">
+<div class="nhead"><img src="assets/i-plane.webp" class="nicon" alt="" aria-hidden="true" decoding="async"><div><p class="ntime">12:40</p><h4>BR191 羽田 → 松山</h4></div></div>
+<div class="tags"><span class="tag t-plane">飛機 12:40–15:05</span></div><p class="ndesc">15:05 抵達台北松山（當地時間）。</p><a class="navbtn" href="https://www.google.com/maps/search/?api=1&query=%E8%87%BA%E5%8C%97%E6%9D%BE%E5%B1%B1%E6%A9%9F%E5%A0%B4" target="_blank" rel="noopener noreferrer">導航 ↗</a></div></li><li class="node" style="--i:3"><span class="dot c6"></span><div class="ncard stay"><div class="nhead"><img src="assets/i-home.webp" class="nicon" alt="" aria-hidden="true" decoding="async"><div><p class="ntime">今晚</p><h4>回到家</h4></div></div><p class="ndesc">回程降落松山後怎麼回家還沒決定。</p></div></li></ol></div>
+<div class="daypager"><button type="button" class="pbtn" data-step="-1">← 前一天</button><button type="button" class="pbtn" data-step="1">下一天 →</button></div>
+</section>
+<section id="todo" class="sec"><div class="sechead"><img src="assets/i-clipboard.webp" class="sicon" alt="" aria-hidden="true" decoding="async"><h2>待辦／住宿</h2></div>
+<div class="card list" data-list="book"><div class="lhead"><img src="assets/ticket.webp" class="licon" alt="" aria-hidden="true" decoding="async"><h3>要搶的票與要訂的</h3><span class="count" aria-live="polite">0／0</span><button type="button" class="reset">重設</button></div><ul class="checks"><li><label class="chk"><input type="checkbox" data-id="book-pokepark"><span class="box" aria-hidden="true"></span><span class="txt">PokéPark KANTO 上網抽票<small>2027/4/1–4/12，每天台灣 18:00 開始；英文官方購票站；月底公布結果、當月底前付款</small></span></label></li><li><label class="chk"><input type="checkbox" data-id="book-wb"><span class="box" aria-hidden="true"></span><span class="txt">追蹤哈利波特影城 7 月開賣<small>官網目前只賣到 2027/3/31 入場，7 月開賣時間未公布；日期＋時段指定，不能退票</small></span></label></li><li><label class="chk"><input type="checkbox" data-id="book-hotel-tokyo"><span class="box" aria-hidden="true"></span><span class="txt">訂東京連通房：相鉄フレッサイン 大門駅前<small>7/3–7/6、7/10–7/13；連通房數量少，確認機票與行程後盡早訂，訂前看取消規定</small></span></label></li><li><label class="chk"><input type="checkbox" data-id="book-hotel-hkd"><span class="box" aria-hidden="true"></span><span class="txt">訂北海道住宿<small>札幌 2 晚（7/6、7/7）、富良野 1 晚（7/8）、千歲或札幌 1 晚（7/9）；富良野薰衣草季很搶手</small></span></label></li><li><label class="chk"><input type="checkbox" data-id="book-domestic"><span class="box" aria-hidden="true"></span><span class="txt">訂日本國內線<small>7/6 羽田→新千歲（建議中午前）、7/10 新千歲→羽田；開賣後盡早訂</small></span></label></li><li><label class="chk"><input type="checkbox" data-id="book-car"><span class="box" aria-hidden="true"></span><span class="txt">預約北海道租車 7/8–7/9<small>札幌取車、新千歲還車較方便；兒童座椅規定問租車公司</small></span></label></li><li><label class="chk"><input type="checkbox" data-id="book-license"><span class="box" aria-hidden="true"></span><span class="txt">申請台灣駕照日文譯本<small>向監理所申請，北海道開車要用</small></span></label></li><li><label class="chk"><input type="checkbox" data-id="book-cafe"><span class="box" aria-hidden="true"></span><span class="txt">寶可夢咖啡廳（若想去）預約<small>PokéPark 抽不到時的備案也會用到</small></span></label></li></ul></div>
+<div class="card note tight"><h3>門票重點</h3>
+<p><b>PokéPark KANTO</b>：抽選、日期指定；海外要用英文官方購票站，入場帶護照正本。票價依日期浮動：訓練家通行證大人 7,900 日圓起、兒童 4,700 日圓起；小鎮通行證大人 4,700 日圓起、兒童 2,800 日圓起（含讀賣樂園入園）。</p>
+<p><b>哈利波特影城</b>：大人 6,600–7,300 日圓、中人（12–17 歲）5,500–6,000 日圓、小人（4–11 歲）4,000–4,400 日圓；改期每次 1,500 日圓。</p>
+<p><b>小田原城</b>：不用搶，大人 1,000 日圓、小中學生 300 日圓。</p>
+<div class="links"><a class="pill-link" href="https://ticket-en.pokepark-kanto.co.jp/" target="_blank" rel="noopener noreferrer">PokéPark 海外購票 ↗</a><a class="pill-link" href="https://www.pokepark-kanto.co.jp/ppark/ticketInfo/type/index?languageKind=ja_JP" target="_blank" rel="noopener noreferrer">PokéPark 票券資訊 ↗</a><a class="pill-link" href="https://www.wbstudiotour.jp/" target="_blank" rel="noopener noreferrer">哈利波特影城 ↗</a><a class="pill-link" href="https://www.wbstudiotour.jp/plan-your-visit/opening-times/" target="_blank" rel="noopener noreferrer">哈利波特 營運時間 ↗</a><a class="pill-link" href="https://odawaracastle.com/ticket/" target="_blank" rel="noopener noreferrer">小田原城 票券 ↗</a></div>
+<p class="small">票價查詢時間 2026/11/3（台灣時間），2027 年 7 月的票價還沒公布。</p></div>
+<div class="card list" data-list="confirm"><div class="lhead"><img src="assets/i-clipboard.webp" class="licon" alt="" aria-hidden="true" decoding="async"><h3>待確認事項</h3><span class="count" aria-live="polite">0／0</span><button type="button" class="reset">重設</button></div><ul class="checks"><li><label class="chk"><input type="checkbox" data-id="confirm-d9aa8c"><span class="box" aria-hidden="true"></span><span class="txt">總預算與機票、住宿的上限</span></label></li><li><label class="chk"><input type="checkbox" data-id="confirm-b8a2fe"><span class="box" aria-hidden="true"></span><span class="txt">住宿偏好：飯店或公寓式、是否要四人一房、要不要溫泉</span></label></li><li><label class="chk"><input type="checkbox" data-id="confirm-672d35"><span class="box" aria-hidden="true"></span><span class="txt">北海道是否租車、誰開車</span></label></li><li><label class="chk"><input type="checkbox" data-id="confirm-f680ca"><span class="box" aria-hidden="true"></span><span class="txt">孩子們特別想去的地方或想買的卡牌</span></label></li><li><label class="chk"><input type="checkbox" data-id="confirm-3e86f6"><span class="box" aria-hidden="true"></span><span class="txt">三處都去，還是放掉小田原城；小田原要不要順遊箱根</span></label></li><li><label class="chk"><input type="checkbox" data-id="confirm-9a06dd"><span class="box" aria-hidden="true"></span><span class="txt">大孩子 2027/7 時的年齡（影響哈利波特影城是小人票還是中人票）</span></label></li><li><label class="chk"><input type="checkbox" data-id="confirm-b8745c"><span class="box" aria-hidden="true"></span><span class="txt">寶可夢公園要選訓練家通行證或小鎮通行證，以及由誰上網抽票</span></label></li><li><label class="chk"><input type="checkbox" data-id="confirm-305689"><span class="box" aria-hidden="true"></span><span class="txt">東京住宿：前後兩段都住大門駅前是否 OK，或前段仍住池袋、後段住品川</span></label></li><li><label class="chk"><input type="checkbox" data-id="confirm-5088b1"><span class="box" aria-hidden="true"></span><span class="txt">連通房要從官網（有會員特典）或樂天（有網路限定方案）訂；官網房價要再查</span></label></li><li><label class="chk"><input type="checkbox" data-id="confirm-894b9c"><span class="box" aria-hidden="true"></span><span class="txt">7/3 晚上搭 Skyliner（快但要轉車）還是利木津巴士（直達但較久）；巴士末班時間要確認</span></label></li><li><label class="chk"><input type="checkbox" data-id="confirm-66bbe4"><span class="box" aria-hidden="true"></span><span class="txt">7/10 抵達羽田的國內線時間</span></label></li><li><label class="chk"><input type="checkbox" data-id="confirm-a684e5"><span class="box" aria-hidden="true"></span><span class="txt">回程降落松山後怎麼回家</span></label></li></ul></div>
+<h3 class="subh"><img src="assets/i-bed.webp" class="sicon sm" alt="" aria-hidden="true" decoding="async">住宿</h3>
+<div class="grid2">
+<article class="card stay-card hot"><span class="tag must">建議</span><h4>相鉄フレッサイン 大門駅前</h4>
+<p class="when">7/3–7/6（3 晚）＋ 7/10–7/13（3 晚）</p>
+<ul class="kv"><li><b>位置</b>大門駅 A3 出口步行 2 分，浜松町駅 5 分</li><li><b>房型</b>ダブル＋ツイン連通房，最大 4 人</li><li><b>交通</b>成田來的 Access Express 不用轉車；去羽田直通約 20 分</li><li><b>付款</b>只收無現金付款</li><li><b>房價</b>樂天 7/3–7/6、2 大 2 小、3 泊：食事なし 171,604 円（含稅），朝食付き 226,000 円；每天會變動，官網要再查</li></ul>
+<div class="links"><a class="pill-link" href="https://sotetsu-hotels.com/fresa-inn/daimon-ekimae/" target="_blank" rel="noopener noreferrer">官網 ↗</a><a class="pill-link" href="https://sotetsu-hotels.com/fresa-inn/daimon-ekimae/rooms/" target="_blank" rel="noopener noreferrer">連通房客房 ↗</a><a class="pill-link" href="https://hotel.travel.rakuten.co.jp/hotelinfo/plan/183362" target="_blank" rel="noopener noreferrer">樂天方案 ↗</a></div>
+<a class="navbtn" href="https://www.google.com/maps/search/?api=1&query=%E7%9B%B8%E9%89%84%E3%83%95%E3%83%AC%E3%83%83%E3%82%B5%E3%82%A4%E3%83%B3%20%E5%A4%A7%E9%96%80%E9%A7%85%E5%89%8D" target="_blank" rel="noopener noreferrer">導航 ↗</a></article>
+<article class="card stay-card"><span class="tag pending">還沒訂</span><h4>北海道</h4>
+<ul class="kv"><li><b>7/6、7/7</b>札幌車站周邊 2 晚</li><li><b>7/8</b>富良野 1 晚（薰衣草季很搶手）</li><li><b>7/9</b>千歲／新千歲機場周邊或札幌 1 晚</li></ul></article>
+<article class="card stay-card"><span class="tag flex">備案</span><h4>池袋（前段）／品川（後段）</h4>
+<ul class="kv"><li><b>池袋</b>7/4 的寶可夢中心就在池袋；沒有 FRESA INN，7/6 去羽田要搭利木津巴士或轉 JR</li><li><b>品川</b>京急到羽田第 3 航廈約 15 分（估計）；品川沒有 FRESA INN</li></ul></article>
+<article class="card stay-card"><span class="tag t-metro">其他連通房分館</span><h4>相鉄フレッサイン</h4>
+<p class="ndesc">銀座三丁目、銀座七丁目、京橋、東京田町、六本木、錦糸町官網可線上訂；浜松町大門、神保町、東陽町駅前要打電話訂。樂天查詢時田町和銀座三丁目沒有空房。</p>
+<div class="links"><a class="pill-link" href="https://sotetsu-hotels.com/column/451/" target="_blank" rel="noopener noreferrer">連通房說明 ↗</a><a class="pill-link" href="https://sotetsu-hotels.com/fresa-inn/kyobashi/" target="_blank" rel="noopener noreferrer">京橋 ↗</a><a class="pill-link" href="https://sotetsu-hotels.com/fresa-inn/ginza3/rooms/" target="_blank" rel="noopener noreferrer">銀座三丁目 ↗</a></div></article>
+</div>
+<p class="small">住宿資料查詢時間 2026/12/11（台灣時間），來源：相鉄ホテルズ官網、楽天トラベル。這份行程沒有訂房。</p>
+</section>
+<section id="prep" class="sec"><div class="sechead"><img src="assets/i-compass.webp" class="sicon" alt="" aria-hidden="true" decoding="async"><h2>出發前</h2></div>
+<div class="card list" data-list="prep"><div class="lhead"><img src="assets/i-calendar.webp" class="licon" alt="" aria-hidden="true" decoding="async"><h3>出發前清單</h3><span class="count" aria-live="polite">0／0</span><button type="button" class="reset">重設</button></div><ul class="checks"><li><label class="chk"><input type="checkbox" data-id="prep-passport"><span class="box" aria-hidden="true"></span><span class="txt">確認全家護照效期<small>PokéPark 入場、Welcome Suica 兒童卡都要用到護照</small></span></label></li><li><label class="chk"><input type="checkbox" data-id="prep-vjw"><span class="box" aria-hidden="true"></span><span class="txt">填寫 Visit Japan Web</span></label></li><li><label class="chk"><input type="checkbox" data-id="prep-insurance"><span class="box" aria-hidden="true"></span><span class="txt">買旅遊保險</span></label></li><li><label class="chk"><input type="checkbox" data-id="prep-sim"><span class="box" aria-hidden="true"></span><span class="txt">準備網卡或 eSIM</span></label></li><li><label class="chk"><input type="checkbox" data-id="prep-cash"><span class="box" aria-hidden="true"></span><span class="txt">換日圓、準備信用卡<small>PokéPark 園內只收無現金付款；大門駅前飯店也只收無現金</small></span></label></li><li><label class="chk"><input type="checkbox" data-id="prep-suica"><span class="box" aria-hidden="true"></span><span class="txt">交通卡：Welcome Suica<small>7/4 在池袋站 JR 東日本旅行服務中心買；兒童版要出示孩子護照</small></span></label></li><li><label class="chk"><input type="checkbox" data-id="prep-weather"><span class="box" aria-hidden="true"></span><span class="txt">出發前看天氣<small>7 月平年值：東京平均最高 29.9°C、可能還在梅雨季；札幌平均最低 17.9°C</small></span></label></li><li><label class="chk"><input type="checkbox" data-id="prep-lavender"><span class="box" aria-hidden="true"></span><span class="txt">看富良野薰衣草開花資訊<small>Farm 富田／富良野觀光協會</small></span></label></li><li><label class="chk"><input type="checkbox" data-id="prep-pokepark-cal"><span class="box" aria-hidden="true"></span><span class="txt">查 PokéPark 和哈利波特影城的營運行事曆<small>2027 年 7 月的開放時間還沒公布</small></span></label></li><li><label class="chk"><input type="checkbox" data-id="prep-transit"><span class="box" aria-hidden="true"></span><span class="txt">查 7/3 晚上京成或利木津巴士的末班時刻<small>2027 年 7 月時刻表還查不到</small></span></label></li><li><label class="chk"><input type="checkbox" data-id="prep-print"><span class="box" aria-hidden="true"></span><span class="txt">把機票、訂房、門票確認信存在手機離線可看</span></label></li></ul></div>
+<div class="card note tight"><h3>天氣（7 月平年值）</h3>
+<div class="wx"><div class="wxc"><img src="assets/sakura.webp" class="wxi" alt="" aria-hidden="true" decoding="async"><b>東京</b><span>平均 25.7°C</span><span>最高 29.9°C／最低 22.4°C</span><span>降雨 156.2 mm</span></div>
+<div class="wxc"><img src="assets/clouds.webp" class="wxi" alt="" aria-hidden="true" decoding="async"><b>札幌</b><span>平均 21.1°C</span><span>最高 25.4°C／最低 17.9°C</span><span>降雨 90.7 mm</span></div></div>
+<p class="small">來源：日本氣象廳平年值（1991–2020）。東京又熱又潮濕，北海道早晚要帶薄外套。</p>
+<div class="links"><a class="pill-link" href="https://www.jreast.co.jp/zh-CHT/multi/welcomesuica/purchase.html" target="_blank" rel="noopener noreferrer">Welcome Suica 購買地點 ↗</a><a class="pill-link" href="https://www.furanotourism.com/jp/bigkey/flower/lavender_kaika.php" target="_blank" rel="noopener noreferrer">富良野薰衣草開花資訊 ↗</a><a class="pill-link" href="https://www.keisei.co.jp/keisei/tetudou/skyliner/tc/" target="_blank" rel="noopener noreferrer">京成 Skyliner ↗</a><a class="pill-link" href="https://www.limousinebus.co.jp/ja/line/detail/Narita-Ikebukuro/" target="_blank" rel="noopener noreferrer">利木津巴士 ↗</a></div></div>
+</section>
+<section id="pack" class="sec"><div class="sechead"><img src="assets/i-suitcase.webp" class="sicon" alt="" aria-hidden="true" decoding="async"><h2>行李</h2></div>
+<div class="packgrid"><div class="card list" data-list="pack0"><div class="lhead"><img src="assets/i-wallet.webp" class="licon" alt="" aria-hidden="true" decoding="async"><h3>證件錢包</h3><span class="count" aria-live="polite">0／0</span><button type="button" class="reset">重設</button></div><ul class="checks"><li><label class="chk"><input type="checkbox" data-id="pack0-4e5105"><span class="box" aria-hidden="true"></span><span class="txt">護照（全家）</span></label></li><li><label class="chk"><input type="checkbox" data-id="pack0-4665fa"><span class="box" aria-hidden="true"></span><span class="txt">機票與訂房確認</span></label></li><li><label class="chk"><input type="checkbox" data-id="pack0-a9d79b"><span class="box" aria-hidden="true"></span><span class="txt">駕照＋日文譯本</span></label></li><li><label class="chk"><input type="checkbox" data-id="pack0-ce3f2e"><span class="box" aria-hidden="true"></span><span class="txt">信用卡</span></label></li><li><label class="chk"><input type="checkbox" data-id="pack0-2b20bc"><span class="box" aria-hidden="true"></span><span class="txt">日圓現金</span></label></li><li><label class="chk"><input type="checkbox" data-id="pack0-f1304b"><span class="box" aria-hidden="true"></span><span class="txt">Welcome Suica（到日本再買）</span></label></li></ul></div><div class="card list" data-list="pack1"><div class="lhead"><img src="assets/i-suitcase.webp" class="licon" alt="" aria-hidden="true" decoding="async"><h3>衣物</h3><span class="count" aria-live="polite">0／0</span><button type="button" class="reset">重設</button></div><ul class="checks"><li><label class="chk"><input type="checkbox" data-id="pack1-048391"><span class="box" aria-hidden="true"></span><span class="txt">東京：透氣短袖</span></label></li><li><label class="chk"><input type="checkbox" data-id="pack1-4ffba8"><span class="box" aria-hidden="true"></span><span class="txt">北海道：早晚用的薄外套</span></label></li><li><label class="chk"><input type="checkbox" data-id="pack1-4c2059"><span class="box" aria-hidden="true"></span><span class="txt">好走的鞋（寶可夢森林有 110 階）</span></label></li><li><label class="chk"><input type="checkbox" data-id="pack1-ead2ec"><span class="box" aria-hidden="true"></span><span class="txt">雨具或折傘（梅雨季）</span></label></li><li><label class="chk"><input type="checkbox" data-id="pack1-5cb807"><span class="box" aria-hidden="true"></span><span class="txt">帽子</span></label></li><li><label class="chk"><input type="checkbox" data-id="pack1-0d4f37"><span class="box" aria-hidden="true"></span><span class="txt">睡衣</span></label></li><li><label class="chk"><input type="checkbox" data-id="pack1-522f56"><span class="box" aria-hidden="true"></span><span class="txt">換洗衣物</span></label></li></ul></div><div class="card list" data-list="pack2"><div class="lhead"><img src="assets/flower.webp" class="licon" alt="" aria-hidden="true" decoding="async"><h3>盥洗</h3><span class="count" aria-live="polite">0／0</span><button type="button" class="reset">重設</button></div><ul class="checks"><li><label class="chk"><input type="checkbox" data-id="pack2-09784f"><span class="box" aria-hidden="true"></span><span class="txt">牙刷牙膏</span></label></li><li><label class="chk"><input type="checkbox" data-id="pack2-489833"><span class="box" aria-hidden="true"></span><span class="txt">洗面乳、保養品</span></label></li><li><label class="chk"><input type="checkbox" data-id="pack2-029fec"><span class="box" aria-hidden="true"></span><span class="txt">防曬乳</span></label></li><li><label class="chk"><input type="checkbox" data-id="pack2-b72890"><span class="box" aria-hidden="true"></span><span class="txt">毛巾或手帕</span></label></li></ul></div><div class="card list" data-list="pack3"><div class="lhead"><img src="assets/i-heart.webp" class="licon" alt="" aria-hidden="true" decoding="async"><h3>藥品</h3><span class="count" aria-live="polite">0／0</span><button type="button" class="reset">重設</button></div><ul class="checks"><li><label class="chk"><input type="checkbox" data-id="pack3-24d802"><span class="box" aria-hidden="true"></span><span class="txt">常備藥</span></label></li><li><label class="chk"><input type="checkbox" data-id="pack3-bdd9af"><span class="box" aria-hidden="true"></span><span class="txt">暈車藥</span></label></li><li><label class="chk"><input type="checkbox" data-id="pack3-9decda"><span class="box" aria-hidden="true"></span><span class="txt">防蚊液</span></label></li><li><label class="chk"><input type="checkbox" data-id="pack3-750f54"><span class="box" aria-hidden="true"></span><span class="txt">OK 繃</span></label></li></ul></div><div class="card list" data-list="pack4"><div class="lhead"><img src="assets/i-camera.webp" class="licon" alt="" aria-hidden="true" decoding="async"><h3>電子</h3><span class="count" aria-live="polite">0／0</span><button type="button" class="reset">重設</button></div><ul class="checks"><li><label class="chk"><input type="checkbox" data-id="pack4-b617de"><span class="box" aria-hidden="true"></span><span class="txt">手機與充電線</span></label></li><li><label class="chk"><input type="checkbox" data-id="pack4-c3d604"><span class="box" aria-hidden="true"></span><span class="txt">行動電源</span></label></li><li><label class="chk"><input type="checkbox" data-id="pack4-1e1d45"><span class="box" aria-hidden="true"></span><span class="txt">網卡／eSIM</span></label></li><li><label class="chk"><input type="checkbox" data-id="pack4-a50087"><span class="box" aria-hidden="true"></span><span class="txt">相機</span></label></li><li><label class="chk"><input type="checkbox" data-id="pack4-e51f09"><span class="box" aria-hidden="true"></span><span class="txt">轉接頭（視需要）</span></label></li></ul></div><div class="card list" data-list="pack5"><div class="lhead"><img src="assets/i-gift.webp" class="licon" alt="" aria-hidden="true" decoding="async"><h3>小孩用品</h3><span class="count" aria-live="polite">0／0</span><button type="button" class="reset">重設</button></div><ul class="checks"><li><label class="chk"><input type="checkbox" data-id="pack5-798fef"><span class="box" aria-hidden="true"></span><span class="txt">水壺</span></label></li><li><label class="chk"><input type="checkbox" data-id="pack5-9d4264"><span class="box" aria-hidden="true"></span><span class="txt">零食</span></label></li><li><label class="chk"><input type="checkbox" data-id="pack5-a458cf"><span class="box" aria-hidden="true"></span><span class="txt">車上打發時間的書或玩具</span></label></li><li><label class="chk"><input type="checkbox" data-id="pack5-2abb87"><span class="box" aria-hidden="true"></span><span class="txt">濕紙巾</span></label></li></ul></div><div class="card list" data-list="pack6"><div class="lhead"><img src="assets/stars.webp" class="licon" alt="" aria-hidden="true" decoding="async"><h3>PTCG 卡牌</h3><span class="count" aria-live="polite">0／0</span><button type="button" class="reset">重設</button></div><ul class="checks"><li><label class="chk"><input type="checkbox" data-id="pack6-deac05"><span class="box" aria-hidden="true"></span><span class="txt">要帶的卡牌</span></label></li><li><label class="chk"><input type="checkbox" data-id="pack6-eb2b90"><span class="box" aria-hidden="true"></span><span class="txt">卡套</span></label></li><li><label class="chk"><input type="checkbox" data-id="pack6-3f9b33"><span class="box" aria-hidden="true"></span><span class="txt">卡盒或收納冊</span></label></li><li><label class="chk"><input type="checkbox" data-id="pack6-3cc340"><span class="box" aria-hidden="true"></span><span class="txt">交換用的卡（若有）</span></label></li></ul></div><div class="card list" data-list="pack7"><div class="lhead"><img src="assets/suitcase.webp" class="licon" alt="" aria-hidden="true" decoding="async"><h3>回程</h3><span class="count" aria-live="polite">0／0</span><button type="button" class="reset">重設</button></div><ul class="checks"><li><label class="chk"><input type="checkbox" data-id="pack7-28fc23"><span class="box" aria-hidden="true"></span><span class="txt">伴手禮的空間或折疊袋</span></label></li><li><label class="chk"><input type="checkbox" data-id="pack7-a009b7"><span class="box" aria-hidden="true"></span><span class="txt">廉航托運行李另計，伴手禮多要預留</span></label></li></ul></div></div>
+<div class="pack-cat"><img src="assets/cat-sleep.webp" class="sleepcat float" alt="" aria-hidden="true" decoding="async"><p>收好行李，早點睡！</p></div>
+</section>
+<details class="card refs"><summary>更多參考連結</summary><div class="links">
+<a class="pill-link" href="https://www.narita-airport.jp/ch2/access/" target="_blank" rel="noopener noreferrer">成田機場交通 ↗</a><a class="pill-link" href="https://tokyo-haneda.com/en/access/index.html" target="_blank" rel="noopener noreferrer">羽田機場交通 ↗</a><a class="pill-link" href="https://www.new-chitose-airport.jp/ja/" target="_blank" rel="noopener noreferrer">新千歲機場 ↗</a><a class="pill-link" href="https://www.jreast.co.jp/zh-CHT/multi/nex/" target="_blank" rel="noopener noreferrer">JR 成田特快 N&#x27;EX ↗</a><a class="pill-link" href="https://www.jreast.co.jp/zh-CHT/multi/welcomesuica/welcomesuica.html" target="_blank" rel="noopener noreferrer">Welcome Suica ↗</a><a class="pill-link" href="https://www.jrhokkaido.co.jp/global/chinese/ticket/railpass/index.html" target="_blank" rel="noopener noreferrer">JR 北海道鐵路周遊券 ↗</a><a class="pill-link" href="https://www.odakyu.jp/tc/" target="_blank" rel="noopener noreferrer">小田急浪漫特快 ↗</a><a class="pill-link" href="https://www.pokepark-kanto.co.jp/" target="_blank" rel="noopener noreferrer">PokéPark 官網 ↗</a><a class="pill-link" href="https://www.pokepark-kanto.co.jp/ppark/access/index" target="_blank" rel="noopener noreferrer">PokéPark 交通 ↗</a><a class="pill-link" href="https://www.pokepark-kanto.co.jp/ppark/faq/index" target="_blank" rel="noopener noreferrer">PokéPark FAQ ↗</a><a class="pill-link" href="https://www.wbstudiotour.jp/faqs/tickets/" target="_blank" rel="noopener noreferrer">哈利波特 票券 FAQ ↗</a><a class="pill-link" href="https://odawaracastle.com/info/" target="_blank" rel="noopener noreferrer">小田原城 ↗</a><a class="pill-link" href="https://www.pokemon.co.jp/shop/" target="_blank" rel="noopener noreferrer">寶可夢中心店鋪 ↗</a><a class="pill-link" href="https://www.pokemon.co.jp/shop/pokecen/tokyodx/" target="_blank" rel="noopener noreferrer">寶可夢中心 TOKYO DX ↗</a><a class="pill-link" href="https://www.farm-tomita.co.jp/news/detail.asp?id=52" target="_blank" rel="noopener noreferrer">Farm 富田 ↗</a><a class="pill-link" href="https://www.biei-hokkaido.jp/zh_TW/" target="_blank" rel="noopener noreferrer">美瑛觀光 ↗</a><a class="pill-link" href="https://www.otaru.gr.jp/" target="_blank" rel="noopener noreferrer">小樽觀光協會 ↗</a><a class="pill-link" href="https://www.sapporo.travel/" target="_blank" rel="noopener noreferrer">札幌觀光 ↗</a><a class="pill-link" href="https://www.data.jma.go.jp/stats/etrn/view/nml_sfc_ym.php?prec_no=44&amp;block_no=47662" target="_blank" rel="noopener noreferrer">氣象廳 東京 ↗</a><a class="pill-link" href="https://www.data.jma.go.jp/stats/etrn/view/nml_sfc_ym.php?prec_no=14&amp;block_no=47412" target="_blank" rel="noopener noreferrer">氣象廳 札幌 ↗</a>
+</div></details>
+<footer><p>2027 夏天・日本親子遊（初稿）・更新日期 2026/12/11</p><p class="small">打勾紀錄只存在這台裝置的瀏覽器裡。</p></footer>
+</main>
 <script>
 (function(){
- var tabs=[].slice.call(document.querySelectorAll('[role=tab]'));
- var panels=tabs.map(function(t){return document.getElementById(t.getAttribute('aria-controls'));});
- var reduce=window.matchMedia('(prefers-reduced-motion: reduce)');
- function activate(i,focus,scrollTab){
-  tabs.forEach(function(t,j){var on=j===i;t.setAttribute('aria-selected',on?'true':'false');t.tabIndex=on?0:-1;});
-  panels.forEach(function(p,j){var on=j===i;p.hidden=!on;p.classList.remove('is-active');if(on){void p.offsetWidth;p.classList.add('is-active');}});
-  if(focus)tabs[i].focus({preventScroll:true});
-  if(scrollTab!==false)tabs[i].scrollIntoView({inline:'center',block:'nearest',behavior:reduce.matches?'auto':'smooth'});
- }
- tabs.forEach(function(t,i){
-  t.addEventListener('click',function(){activate(i,false);});
-  t.addEventListener('keydown',function(e){
-   var n=null;
-   if(e.key==='ArrowRight')n=(i+1)%tabs.length;
-   if(e.key==='ArrowLeft')n=(i-1+tabs.length)%tabs.length;
-   if(e.key==='Home')n=0;if(e.key==='End')n=tabs.length-1;
-   if(n!==null){e.preventDefault();activate(n,true);}
-  });
- });
- [].forEach.call(document.querySelectorAll('[data-go]'),function(b){
-  b.addEventListener('click',function(){
-   activate(+b.getAttribute('data-go'),false);
-   document.querySelector('.tabwrap').scrollIntoView({block:'start',behavior:reduce.matches?'auto':'smooth'});
-  });
- });
+var reduce=window.matchMedia('(prefers-reduced-motion: reduce)');
+function beh(){return reduce.matches?'auto':'smooth';}
+/* countdown: BR196 departs 2027-07-03 15:20 Taipei (UTC+8); BR191 lands 2027-07-13 15:05 */
+var dep=Date.UTC(2027,6,3,7,20), back=Date.UTC(2027,6,13,7,5);
+function twDay(ms){return Math.floor((ms+8*3600e3)/86400e3);}
+function tick(){
+ var now=Date.now(),n=document.getElementById('cd-n'),u=document.getElementById('cd-u'),s=document.getElementById('cd-s'),l=document.querySelector('.cd-label');
+ if(now<dep){var days=twDay(dep)-twDay(now);
+  if(days<=0){l.textContent='今天出發！';n.textContent=Math.max(0,Math.ceil((dep-now)/3600e3));u.textContent='小時後起飛';}
+  else{l.textContent='距離 BR196 起飛還有';n.textContent=days;u.textContent='天';}
+  s.textContent='2027/7/3（六）15:20 台灣時間・桃園出發';}
+ else if(now<back){l.textContent='旅途中・第';n.textContent=twDay(now)-twDay(dep)+1;u.textContent='天';s.textContent='共 11 天，玩得開心！';}
+ else{l.textContent='旅程結束';n.textContent='已回家';u.textContent='';s.textContent='7/13（二）BR191 抵達台北松山';}
+}
+tick();setInterval(tick,60000);
+/* day tabs */
+var tabs=[].slice.call(document.querySelectorAll('.daybtn')),panels=tabs.map(function(t){return document.getElementById(t.getAttribute('aria-controls'));});
+var cur=0,pbtns=document.querySelectorAll('.pbtn');
+function show(i,focus,scrollTop){
+ if(i<0||i>=tabs.length)return;cur=i;
+ tabs.forEach(function(t,j){var on=j===i;t.setAttribute('aria-selected',on);t.tabIndex=on?0:-1;});
+ panels.forEach(function(p,j){var on=j===i;p.hidden=!on;p.classList.remove('anim');if(on){void p.offsetWidth;p.classList.add('anim');}});
+ var bar=tabs[i].parentNode,t=tabs[i];bar.scrollTo({left:t.offsetLeft-bar.clientWidth/2+t.clientWidth/2,behavior:beh()});
+ if(focus)t.focus({preventScroll:true});
+ pbtns[0].disabled=i===0;pbtns[1].disabled=i===tabs.length-1;
+ if(scrollTop)document.getElementById('days').scrollIntoView({behavior:beh()});
+ try{localStorage.setItem('jp2027:day',i);}catch(e){}
+}
+tabs.forEach(function(t,i){t.addEventListener('click',function(){show(i);});
+ t.addEventListener('keydown',function(e){var n=null;if(e.key==='ArrowRight')n=i+1;if(e.key==='ArrowLeft')n=i-1;if(e.key==='Home')n=0;if(e.key==='End')n=tabs.length-1;if(n!==null&&n>=0&&n<tabs.length){e.preventDefault();show(n,true);}});});
+[].forEach.call(pbtns,function(b){b.addEventListener('click',function(){show(cur+(+b.getAttribute('data-step')),false,true);});});
+/* open today's tab during the trip, else last viewed */
+var start=-1,now=Date.now();
+if(now>=dep&&now<back)start=twDay(now)-twDay(dep);
+else{try{var v=parseInt(localStorage.getItem('jp2027:day'),10);if(v>=0&&v<tabs.length)start=v;}catch(e){}}
+panels.forEach(function(p){p.classList.remove('anim');});
+show(start>=0?start:0);
+/* checklists in localStorage */
+var KEY='jp2027:checks',state={};
+try{state=JSON.parse(localStorage.getItem(KEY)||'{}')||{};}catch(e){state={};}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(state));}catch(e){}}
+[].forEach.call(document.querySelectorAll('[data-list]'),function(list){
+ var boxes=list.querySelectorAll('input[type=checkbox]'),cnt=list.querySelector('.count');
+ function upd(){var d=0;[].forEach.call(boxes,function(b){if(b.checked)d++;});cnt.textContent=d+'／'+boxes.length;}
+ [].forEach.call(boxes,function(b){b.checked=!!state[b.dataset.id];b.addEventListener('change',function(){if(b.checked)state[b.dataset.id]=1;else delete state[b.dataset.id];save();upd();});});
+ list.querySelector('.reset').addEventListener('click',function(){
+  if(!confirm('確定要把「'+list.querySelector('h3').textContent+'」全部取消打勾嗎？'))return;
+  [].forEach.call(boxes,function(b){b.checked=false;delete state[b.dataset.id];});save();upd();});
+ upd();
+});
+/* nav highlight */
+var links=[].slice.call(document.querySelectorAll('.topnav nav a'));
+if('IntersectionObserver' in window){
+ var io=new IntersectionObserver(function(es){es.forEach(function(en){if(en.isIntersecting){links.forEach(function(a){var on=a.dataset.sec===en.target.id;a.classList.toggle('on',on);if(on){a.setAttribute('aria-current','true');var nv=a.parentNode;nv.scrollTo({left:a.offsetLeft-nv.clientWidth/2+a.clientWidth/2,behavior:beh()});}else a.removeAttribute('aria-current');});}});},{rootMargin:'-45% 0px -50% 0px'});
+ links.forEach(function(a){var s=document.getElementById(a.dataset.sec);if(s)io.observe(s);});
+}
 })();
 </script>
 </body></html>
