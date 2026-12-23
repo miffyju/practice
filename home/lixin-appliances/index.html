@@ -251,7 +251,7 @@
     .budget { margin-top: 18px; }
     .budget-kpis {
       display: grid;
-      grid-template-columns: repeat(3, minmax(0, 1fr));
+      grid-template-columns: 1fr;
       gap: 12px;
       margin-bottom: 12px;
     }
@@ -403,7 +403,7 @@
       body:not(.show-prices) .price-col { display: none !important; }
       body:not(.show-prices) #budget { display: none !important; }
       body.show-prices #budget { display: block !important; }
-      .budget-kpis { grid-template-columns: 1fr 1fr 1fr; }
+      .budget-kpis { grid-template-columns: 1fr; }
       section { break-inside: avoid; margin-bottom: 18px; }
       .stat, .chart-card, .takara-card, .check-card, .table-wrap { box-shadow: none; }
       a { color: inherit; text-decoration: none; }
@@ -445,38 +445,21 @@
 
     <section id="budget">
       <h2>預算估算總覽</h2>
-      <p class="lead">以 2026 年 12 月台灣公開售價整理的參考區間，方便抓總預算；實際成交與施工仍以報價為準。</p>
+      <p class="lead">以 2026 年 12 月台灣公開售價整理的待購家電參考區間；空調工程另行報價，不列入此表。</p>
       <div class="budget">
         <div class="budget-kpis">
           <article class="card budget-kpi">
-            <div class="label">一般家電（不含空調、全熱、吊隱除濕這 3 項；微波爐與電鍋已計 0）</div>
-            <div class="value">約 NT$46.2 萬～74.4 萬</div>
-            <div class="exact">NT$462,179～744,358</div>
-            <div class="hint">燒烤微波爐與大同電鍋家裡已有計 0 元</div>
-          </article>
-          <article class="card budget-kpi">
-            <div class="label">空調＋全熱＋吊隱除濕（含管線與施工行情）</div>
-            <div class="value">約 NT$28.0 萬～63.0 萬</div>
-            <div class="exact">NT$280,000～630,000</div>
-            <div class="hint">實際依空調商現場報價</div>
-          </article>
-          <article class="card budget-kpi">
-            <div class="label">全室 20 項合計（含空調施工行情）</div>
-            <div class="value">約 NT$74.2 萬～137.4 萬</div>
-            <div class="exact">NT$742,179～1,374,358</div>
-            <div class="hint">一般家電＋空調空氣系統</div>
+            <div class="label">待購家電總計（13 項待購；4 項已有計 0 元，不含空調冷氣全熱工程）</div>
+            <div class="value">約 NT$44.6 萬～72.5 萬</div>
+            <div class="exact">NT$445,510～724,868</div>
+            <div class="hint">燒烤微波爐、大同電鍋、事務機、裁切機家裡已有計 0 元</div>
           </article>
         </div>
         <div class="card budget-break">
-          <h3>分類小計</h3>
-          <div class="budget-row">
-            <div class="budget-name">空調與空氣系統（三項含管線安裝）</div>
-            <div class="bar-track"><div class="bar-fill" style="width:46%"></div></div>
-            <div class="budget-amt">NT$280,000～630,000</div>
-          </div>
+          <h3>分類小計（4 類）</h3>
           <div class="budget-row">
             <div class="budget-name">廚房大型與嵌入式（微波爐已計 0）</div>
-            <div class="bar-track"><div class="bar-fill" style="width:32%"></div></div>
+            <div class="bar-track"><div class="bar-fill" style="width:62%"></div></div>
             <div class="budget-amt">NT$308,540～446,100</div>
           </div>
           <div class="budget-row">
@@ -485,17 +468,17 @@
             <div class="budget-amt">NT$1,499～3,280</div>
           </div>
           <div class="budget-row">
-            <div class="budget-name">客餐廳與生活家電</div>
-            <div class="bar-track"><div class="bar-fill" style="width:15%"></div></div>
-            <div class="budget-amt">NT$123,522～205,078</div>
+            <div class="budget-name">客餐廳與生活家電（事務機、裁切機已計 0）</div>
+            <div class="bar-track"><div class="bar-fill" style="width:26%"></div></div>
+            <div class="budget-amt">NT$106,853～185,588</div>
           </div>
           <div class="budget-row">
             <div class="budget-name">後陽台洗衣區</div>
-            <div class="bar-track"><div class="bar-fill" style="width:7%"></div></div>
+            <div class="bar-track"><div class="bar-fill" style="width:12%"></div></div>
             <div class="budget-amt">NT$28,618～89,900</div>
           </div>
         </div>
-        <div class="callout disclaimer">價格為 2026 年 12 月台灣公開網路售價／牌價參考，實際成交價會隨促銷變動；空調、全熱、吊隱除濕與嵌門板等施工費需依現場報價為準。</div>
+        <div class="callout disclaimer">空調、冷氣、全熱交換機與全室除濕機由空調工程另行報價，不計入此家電預算表；燒烤微波爐、大同電鍋、事務機、裁切機為家裡已有（計 NT$0）。價格為 2026 年 12 月台灣公開網路售價／牌價參考，實際成交價會隨促銷變動；嵌門板等施工費需依現場報價為準。</div>
       </div>
     </section>
 
@@ -788,7 +771,7 @@
         area: "餐邊櫃（餐桌上方開放格）",
         name: "無線事務機",
         model: "Brother MFC-J4340DW",
-        status: "型號已定",
+        status: "已有",
         dimensions: "43.5 × 34.3 × 18.0",
         clearance: "左格內寬 ≥ 48–50；深 ≥ 40–45；淨高 ≥ 38–42（原位掀蓋）",
         utilities: "110V 插座（背板預留）",
@@ -802,7 +785,7 @@
         area: "餐邊櫃（餐桌上方開放格）",
         name: "智慧裁切機",
         model: "Cricut Maker 4",
-        status: "型號已定",
+        status: "已有",
         dimensions: "56.1 × 18.0 × 15.7",
         clearance: "右格內寬 ≥ 60–62；深 ≥ 25（配合櫃深 40–45）；淨高 ≥ 22",
         utilities: "110V 插座（背板預留）",
@@ -840,9 +823,9 @@
     ];
 
     const PRICES = {
-      "01": { range: "32,000～46,200", note: "單機價；含全戶管線與木作安裝行情約 80,000～180,000" },
-      "02": { range: "39,220～49,200", note: "單機價；含管線安裝行情約 68,000～150,000；MD-35/62LB 需經銷商報價" },
-      "03": { range: "132,000～300,000", note: "客餐廳＋3 臥室，含基本安裝行情，需空調商現場報價" },
+      "01": { range: "由空調商報價", note: "", quoteOnly: true },
+      "02": { range: "由空調商報價", note: "", quoteOnly: true },
+      "03": { range: "由空調商報價", note: "", quoteOnly: true },
       "04": { range: "62,000～86,900", note: "若選法式對開如日立 RS600PTW 約 41,656～49,330" },
       "05": { range: "55,200～69,000", note: "不含安裝" },
       "06": { range: "20,640～58,500", note: "60cm 入門至 BOSCH 中階；歐系 45cm 蒸烤可達 6～10 萬" },
@@ -856,8 +839,8 @@
       "14": { range: "22,335～82,900", note: "三星 QLED 75Q7F 約 45,971，旗艦款最高約 82,900" },
       "15": { range: "47,831～52,900", note: "樂器行常含琴椅" },
       "16": { range: "18,787～24,888", note: "momo 活動價區間，上下水管路安裝費另計" },
-      "17": { range: "5,990～6,490", note: "" },
-      "18": { range: "10,679～13,000", note: "" },
+      "17": { range: "0", note: "家裡已有；市價參考 5,990～6,490" },
+      "18": { range: "0", note: "家裡已有；市價參考 10,679～13,000" },
       "19": { range: "17,900～24,900", note: "" },
       "20": { range: "28,618～89,900", note: "單機洗脫烘約 2.8～6 萬；塔型約 7.3～9 萬" },
     };
@@ -1162,7 +1145,9 @@
             "<header><div><h3>" + escapeHtml(item.name) + "</h3>" +
             '<div class="meta">' + escapeHtml(item.id) + " · " + escapeHtml(item.zoneName) + " · " + escapeHtml(item.area) + "</div></div>" +
             '<span class="badge ' + statusClass(item.status) + '">' + escapeHtml(item.status) + "</span></header>" +
-            '<div class="price-row"><div class="price-main">參考價位 NT$' + escapeHtml(price.range) + "</div>" +
+            '<div class="price-row"><div class="price-main">' +
+              (price.quoteOnly ? escapeHtml(price.range) : ("參考價位 NT$" + escapeHtml(price.range))) +
+            "</div>" +
               (price.note ? '<span class="price-note">' + escapeHtml(price.note) + "</span>" : "") +
             "</div>" +
             '<dl class="kv">' +
