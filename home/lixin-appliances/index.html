@@ -1,0 +1,1139 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>新家裝潢 — 家電尺寸與水電預留總表</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%238C6D4F'/%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #FAF7F2;
+      --card: #FFFFFF;
+      --border: #E6DDD1;
+      --text: #3D352E;
+      --muted: #7A6B5D;
+      --oak: #8C6D4F;
+      --oak-soft: #F3EBE1;
+      --green-bg: #E5F2E8;
+      --green-fg: #2F6B3A;
+      --amber-bg: #F8E8C8;
+      --amber-fg: #8A5A12;
+      --neutral-bg: #EFE8DF;
+      --neutral-fg: #5C534A;
+      --shadow: 0 8px 24px rgba(61, 53, 46, 0.06);
+      --nav-h: 64px;
+      --radius: 16px;
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      font-family: "Noto Sans TC", "PingFang TC", "Hiragino Sans CNS", "Microsoft JhengHei", system-ui, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.65;
+      font-size: 16px;
+    }
+
+    a { color: var(--oak); }
+    button, input { font: inherit; }
+    button:focus-visible,
+    input:focus-visible,
+    a:focus-visible,
+    label:focus-within {
+      outline: 3px solid var(--oak);
+      outline-offset: 2px;
+    }
+
+    .topnav {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: rgba(250, 247, 242, 0.94);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border);
+    }
+    .topnav-inner {
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 10px 16px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    .brand {
+      font-weight: 700;
+      color: var(--text);
+      text-decoration: none;
+      letter-spacing: 0.02em;
+      white-space: nowrap;
+    }
+    .nav-links {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+      flex: 1;
+    }
+    .nav-links a {
+      text-decoration: none;
+      color: var(--text);
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 6px 12px;
+      font-size: 14px;
+    }
+    .nav-links a:hover,
+    .nav-links a.is-active {
+      background: var(--oak);
+      border-color: var(--oak);
+      color: #fff;
+    }
+    .print-btn {
+      border: 1px solid var(--oak);
+      background: var(--oak);
+      color: #fff;
+      border-radius: 999px;
+      padding: 7px 14px;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+    .print-btn:hover { filter: brightness(1.05); }
+
+    .wrap {
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 20px 16px 72px;
+    }
+
+    section { scroll-margin-top: calc(var(--nav-h) + 12px); margin-bottom: 36px; }
+    h1 { font-size: clamp(1.45rem, 2.4vw, 2rem); line-height: 1.3; margin: 0 0 8px; }
+    h2 { font-size: 1.25rem; margin: 0 0 12px; }
+    .lead { color: var(--muted); margin: 0 0 18px; }
+
+    .callout {
+      background: var(--oak-soft);
+      border: 1px solid var(--border);
+      border-left: 4px solid var(--oak);
+      border-radius: 12px;
+      padding: 14px 16px;
+      margin-bottom: 18px;
+    }
+
+    .stats {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+    .stat, .card, .chart-card, .appliance-card, .takara-card, .check-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+    }
+    .stat { padding: 16px; }
+    .stat .label { color: var(--muted); font-size: 13px; }
+    .stat .value { font-size: 1.8rem; font-weight: 700; color: var(--oak); line-height: 1.2; }
+    .stat .hint { font-size: 13px; color: var(--muted); }
+
+    .charts {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+    }
+    .chart-card { padding: 16px; }
+    .chart-card h3 { margin: 0 0 12px; font-size: 1rem; }
+    .bar-row { display: grid; grid-template-columns: 7.5em 1fr 2.2em; gap: 8px; align-items: center; margin-bottom: 8px; }
+    .bar-row:last-child { margin-bottom: 0; }
+    .bar-label { font-size: 13px; color: var(--muted); }
+    .bar-track { height: 10px; background: var(--oak-soft); border-radius: 999px; overflow: hidden; }
+    .bar-fill { height: 100%; background: var(--oak); border-radius: 999px; }
+    .bar-count { font-size: 13px; text-align: right; font-variant-numeric: tabular-nums; }
+
+    .toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: center;
+      margin-bottom: 14px;
+    }
+    .pills { display: flex; flex-wrap: wrap; gap: 6px; }
+    .pill {
+      border: 1px solid var(--border);
+      background: var(--card);
+      color: var(--text);
+      border-radius: 999px;
+      padding: 6px 12px;
+      cursor: pointer;
+    }
+    .pill.is-active {
+      background: var(--oak);
+      border-color: var(--oak);
+      color: #fff;
+    }
+    .search {
+      flex: 1 1 220px;
+      min-width: 180px;
+      border: 1px solid var(--border);
+      background: var(--card);
+      border-radius: 999px;
+      padding: 8px 14px;
+      color: var(--text);
+    }
+    .toggle {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 6px 12px;
+      cursor: pointer;
+      user-select: none;
+    }
+    .toggle input { accent-color: var(--oak); width: 16px; height: 16px; }
+
+    .table-wrap {
+      overflow: visible;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      table-layout: fixed;
+      font-size: 13.5px;
+    }
+    th, td {
+      border-bottom: 1px solid var(--border);
+      padding: 10px 8px;
+      vertical-align: top;
+      text-align: left;
+      word-break: break-word;
+    }
+    th {
+      background: var(--oak-soft);
+      color: var(--oak);
+      font-weight: 700;
+      font-size: 12.5px;
+    }
+    tbody tr:last-child td { border-bottom: 0; }
+    tbody tr:hover td { background: #FCF9F5; }
+    .col-id { width: 42px; }
+    .col-zone { width: 92px; }
+    .col-area { width: 110px; }
+    .col-name { width: 108px; }
+    .col-status { width: 88px; }
+    .note-col { display: none; }
+    body.show-notes .note-col { display: table-cell; }
+
+    .badge {
+      display: inline-block;
+      border-radius: 999px;
+      padding: 2px 8px;
+      font-size: 12px;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+    .badge-green { background: var(--green-bg); color: var(--green-fg); }
+    .badge-amber { background: var(--amber-bg); color: var(--amber-fg); }
+    .badge-neutral { background: var(--neutral-bg); color: var(--neutral-fg); }
+    .circuit-tag {
+      display: inline-block;
+      margin-top: 4px;
+      font-size: 11px;
+      color: var(--oak);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 0 6px;
+    }
+
+    .cards { display: none; gap: 12px; }
+    .appliance-card { padding: 14px; }
+    .appliance-card header {
+      display: flex;
+      justify-content: space-between;
+      gap: 8px;
+      align-items: flex-start;
+      margin-bottom: 8px;
+    }
+    .appliance-card h3 { margin: 0; font-size: 1.05rem; }
+    .meta { color: var(--muted); font-size: 13px; margin-bottom: 8px; }
+    .kv { display: grid; grid-template-columns: 5.5em 1fr; gap: 4px 8px; font-size: 14px; }
+    .kv dt { color: var(--muted); }
+    .kv dd { margin: 0; }
+    .note-block { display: none; margin-top: 10px; padding-top: 10px; border-top: 1px dashed var(--border); }
+    body.show-notes .note-block { display: block; }
+
+    .takara-list, .check-list { display: grid; gap: 10px; }
+    .takara-card, .check-card {
+      padding: 14px 16px;
+      display: grid;
+      grid-template-columns: auto 1fr;
+      gap: 12px;
+      align-items: start;
+    }
+    .takara-card.is-done, .check-card.is-done { opacity: 0.72; }
+    .takara-card input, .check-card input { width: 18px; height: 18px; margin-top: 4px; accent-color: var(--oak); }
+    .item-num { color: var(--oak); font-weight: 700; font-size: 13px; }
+    .item-title { font-weight: 700; margin: 0 0 4px; }
+    .item-sub { color: var(--muted); font-size: 13px; margin-bottom: 6px; }
+    .counter {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--oak-soft);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 6px 12px;
+      font-weight: 700;
+      color: var(--oak);
+    }
+    .empty {
+      padding: 24px;
+      text-align: center;
+      color: var(--muted);
+      background: var(--card);
+      border: 1px dashed var(--border);
+      border-radius: var(--radius);
+    }
+    .footer-note { color: var(--muted); font-size: 13px; margin-top: 8px; }
+
+    @media (max-width: 980px) {
+      .stats { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .charts { grid-template-columns: 1fr; }
+      .table-wrap { display: none; }
+      .cards { display: grid; }
+      body.show-notes .note-col { display: none; }
+    }
+    @media (max-width: 720px) {
+      :root { --nav-h: 108px; }
+      .topnav-inner {
+        display: grid;
+        grid-template-columns: 1fr auto;
+        grid-template-areas:
+          "brand print"
+          "nav nav";
+        align-items: center;
+      }
+      .brand { grid-area: brand; }
+      .print-btn { grid-area: print; margin-left: 0; }
+      .nav-links {
+        grid-area: nav;
+        width: 100%;
+        flex-wrap: nowrap;
+        overflow-x: auto;
+        padding-bottom: 2px;
+        -webkit-overflow-scrolling: touch;
+      }
+      .nav-links a { flex: 0 0 auto; }
+    }
+    @media (max-width: 560px) {
+      .stats { grid-template-columns: 1fr 1fr; }
+    }
+
+    @media print {
+      :root { --shadow: none; }
+      body { background: #fff; font-size: 11px; }
+      .topnav, .print-btn, .toolbar, .nav-links { display: none !important; }
+      .wrap { max-width: none; padding: 0; }
+      .table-wrap { display: block !important; box-shadow: none; }
+      .cards { display: none !important; }
+      .note-col { display: table-cell !important; }
+      .note-block { display: block !important; }
+      section { break-inside: avoid; margin-bottom: 18px; }
+      .stat, .chart-card, .takara-card, .check-card, .table-wrap { box-shadow: none; }
+      a { color: inherit; text-decoration: none; }
+    }
+  </style>
+</head>
+<body>
+  <nav class="topnav" aria-label="頁內導覽">
+    <div class="topnav-inner">
+      <a class="brand" href="#overview">新家裝潢總表</a>
+      <div class="nav-links">
+        <a href="#overview">總覽</a>
+        <a href="#appliances">家電總表</a>
+        <a href="#takara">Takara 對接</a>
+        <a href="#checklist">水電檢核</a>
+      </div>
+      <button class="print-btn" type="button" id="printBtn">列印／存成 PDF</button>
+    </div>
+  </nav>
+
+  <main class="wrap">
+    <section id="overview">
+      <h1>新家裝潢 — 家電尺寸與水電預留總表</h1>
+      <p class="lead">給設計師、廚具與水電師傅對圖用的尺寸、淨空與專迴備忘。尺寸單位為公分，除非另註。</p>
+      <div class="callout">主客衛免治馬桶與暖風機由建商標配；廚具預計選用日本 Takara standard 琺瑯廚具；冰箱位上方高度已預留。</div>
+      <div class="stats" id="stats"></div>
+      <div class="charts">
+        <div class="chart-card">
+          <h3>分區數量</h3>
+          <div id="zoneChart"></div>
+        </div>
+        <div class="chart-card">
+          <h3>狀態數量</h3>
+          <div id="statusChart"></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="appliances">
+      <h2>家電尺寸與預留總表</h2>
+      <div class="toolbar">
+        <div class="pills" id="zonePills" role="tablist" aria-label="分區篩選"></div>
+        <input class="search" id="searchInput" type="search" placeholder="搜尋設備、型號、位置或水電需求" aria-label="關鍵字搜尋">
+        <label class="toggle">
+          <input type="checkbox" id="notesToggle">
+          顯示「給設計師＆水電提醒」欄位
+        </label>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th class="col-id">#</th>
+              <th class="col-zone">分區</th>
+              <th class="col-area">位置</th>
+              <th class="col-name">設備</th>
+              <th>型號</th>
+              <th class="col-status">狀態</th>
+              <th>尺寸</th>
+              <th>預留／淨空</th>
+              <th>水電</th>
+              <th class="note-col">給設計師＆水電提醒</th>
+            </tr>
+          </thead>
+          <tbody id="applianceBody"></tbody>
+        </table>
+      </div>
+      <div class="cards" id="applianceCards"></div>
+      <p class="empty" id="applianceEmpty" hidden>沒有符合條件的家電項目。</p>
+    </section>
+
+    <section id="takara">
+      <h2>Takara standard 琺瑯廚具對接備忘</h2>
+      <p class="lead">與廚具廠確認檯面高度、烤箱疊放、散熱與電器高櫃分包。勾選狀態會存在此瀏覽器。</p>
+      <div class="takara-list" id="takaraList"></div>
+    </section>
+
+    <section id="checklist">
+      <h2>開工前水電專迴與木作檢核清單</h2>
+      <div class="toolbar">
+        <div class="pills" id="checkPills" role="tablist" aria-label="檢核分類篩選"></div>
+        <div class="counter" id="checkCounter" aria-live="polite">0 / 17 完成</div>
+      </div>
+      <div class="check-list" id="checkList"></div>
+      <p class="empty" id="checkEmpty" hidden>此分類目前沒有項目。</p>
+      <p class="footer-note">勾選進度僅儲存在本機瀏覽器，不會上傳。</p>
+    </section>
+  </main>
+
+  <script>
+    const APPLIANCES = [
+      {
+        id: "01",
+        zone: "hvac",
+        zoneName: "天花板空調",
+        area: "全室天花板",
+        name: "全熱交換機",
+        model: "三菱重工（建議 SAF250 級，型號待確認）",
+        status: "品牌已定",
+        dimensions: "約 88.2 × 59.9 × 27.0",
+        clearance: "降板 ≥ 35–40；維修孔 ≥ 45×45",
+        utilities: "220V 電源；外牆進排風口",
+        note: "主機藏玄關／走道／廚房天花板避開臥室床頭；先確認穿樑或過樑與後陽台進排風口位置。",
+        dedicatedCircuit: true,
+      },
+      {
+        id: "02",
+        zone: "hvac",
+        zoneName: "天花板空調",
+        area: "全室天花板",
+        name: "全室吊隱式除濕機",
+        model: "米多力 Medole（MD-35/40/62/70LB 待選）",
+        status: "品牌已定",
+        dimensions: "68–84.5 × 44.5–48.5 × 26.5–31",
+        clearance: "降板 ≥ 35–42；維修孔 ≥ 40×60",
+        utilities: "110V (35型) 或 220V (40型↑)；3/4\" 排水管",
+        note: "主機須靠近衛浴或後陽台排水點，排水管保持 1/100~1/50 洩水坡度不可倒坡；留濾網好抽出的維修孔。",
+        dedicatedCircuit: true,
+      },
+      {
+        id: "03",
+        zone: "hvac",
+        zoneName: "天花板空調",
+        area: "全室",
+        name: "冷氣",
+        model: "三菱（三菱重工或三菱電機，壁掛／吊隱待定）",
+        status: "品牌已定",
+        dimensions: "依最終機型",
+        clearance: "依天花板整合圖",
+        utilities: "220V 專用迴路；冷媒管＋排水",
+        note: "與全熱、米多力除濕合畫天花板管路整合圖，確認樑下淨高（若吃緊建議改壁掛）；核對後陽台室外機位。",
+        dedicatedCircuit: true,
+      },
+      {
+        id: "04",
+        zone: "kitchen",
+        zoneName: "廚房與中島",
+        area: "廚房冰箱位",
+        name: "冰箱",
+        model: "三菱／日立 日製五～六門（600L 級待定）",
+        status: "候選中",
+        dimensions: "約 68.5 × 73.8 × 183.3（日立五門約 65×70.1×183.3）",
+        clearance: "寬 ≥ 73–75；深 ≥ 75；高 ≥ 189–190",
+        utilities: "110V 獨立迴路（出國不斷電）",
+        note: "冰箱位上方高度已預留；因前方至中島走道 72.48 cm，建議選法式雙開門節省開門迴轉空間。",
+        dedicatedCircuit: true,
+      },
+      {
+        id: "05",
+        zone: "kitchen",
+        zoneName: "廚房與中島",
+        area: "廚房爐具區",
+        name: "IH 全區感應爐",
+        model: "FRANKE MYTHOS FMY 658 I FP BK（65 cm）",
+        status: "型號已定",
+        dimensions: "65.0 × 51.0 × 5.7",
+        clearance: "檯面挖孔約 58 × 49；爐下吃深 11.7（含 6 cm 散熱）",
+        utilities: "220V / 34A 專用迴路（7,400W）附接地",
+        note: "須從總電箱單獨拉 220V/34A 專迴（建議 40A NFB＋8mm² 線）；無邊框可做檯面平接；下櫃寬建議 75–90 cm。",
+        dedicatedCircuit: true,
+      },
+      {
+        id: "06",
+        zone: "kitchen",
+        zoneName: "廚房與中島",
+        area: "IH 爐正下方",
+        name: "內嵌式烤箱",
+        model: "待定（歐系標準 60 cm 寬）",
+        status: "待選型號",
+        dimensions: "面寬 59.5 × 高 59.5（或 45 cm 矮款）",
+        clearance: "開孔寬 56 × 深 55 × 高 59–60（或 45）",
+        utilities: "獨立 220V / 16–20A 專迴（約 3,000–3,600W）",
+        note: "不可與 IH 爐共迴路；IH 爐與烤箱間須加隔熱層板與前緣散熱縫；選 60 cm 高款時檯面建議 88–90 cm。",
+        dedicatedCircuit: true,
+      },
+      {
+        id: "07",
+        zone: "kitchen",
+        zoneName: "廚房與中島",
+        area: "IH 爐正上方",
+        name: "排油煙機",
+        model: "藍天廚飾（待定，候選 BS-9309H / BF35 / 9609A）",
+        status: "品牌已定",
+        dimensions: "寬 89.8 × 深 35–50 × 高 8–36",
+        clearance: "吊櫃預留 90 cm 寬；機底離檯面 65–70",
+        utilities: "110V 插座（吊櫃內）；6 吋（15 cm）排風管",
+        note: "配 65 cm IH 爐＋開放式廚房強烈建議抓 90 cm 寬；排風管走天花板通後陽台，須與全熱／除濕風管錯開。",
+        dedicatedCircuit: false,
+      },
+      {
+        id: "08",
+        zone: "kitchen",
+        zoneName: "廚房與中島",
+        area: "中島水槽旁",
+        name: "抽屜式洗碗機",
+        model: "費雪品克 雙層設計師款 DD60DHI9（或加高款 DD60DTX6HI1）",
+        status: "品牌已定",
+        dimensions: "59.9 × 57.1 × 82.0（加高款高 86.5）",
+        clearance: "淨空 60 × 56–58 × 82–87（不含門片）",
+        utilities: "110V 插座＋進排水（全留於相鄰水槽下櫃）",
+        note: "機器正後方禁止留任何管線插座；緊鄰水槽左或右側；嵌門板須依原廠尺寸訂製且不可做斜口把手。",
+        dedicatedCircuit: false,
+      },
+      {
+        id: "09",
+        zone: "kitchen",
+        zoneName: "廚房與中島",
+        area: "中島水槽下",
+        name: "櫥下氣泡三溫飲水機",
+        model: "OASIS LUXES-FIZZ-401＋三道軟水濾心",
+        status: "型號已定",
+        dimensions: "主機 23 × 35 × 46.5；濾心 32 × 7 × 37.5（另含氣瓶）",
+        clearance: "主機後留 15、左右各 7；龍頭檯面鑽孔 Ø2.5 cm",
+        utilities: "110V / 450W＋進水",
+        note: "壓縮機製冷，水槽櫃門片或踢腳板必開上下散熱孔；與洗碗機共用中島水槽櫃時寬度建議 ≥80–90 cm 並留 2 組 110V 插座。",
+        dedicatedCircuit: false,
+      },
+      {
+        id: "10",
+        zone: "kitchen",
+        zoneName: "廚房與中島",
+        area: "廚房電器高櫃",
+        name: "炊飯器收納櫃",
+        model: "藍天廚飾 60H（曜岩黑／含托盤與緩衝內抽）",
+        status: "型號已定",
+        dimensions: "外觀 59.5 × 57.0 × 59.5；內部 55.7 × 52.0 × 34.0",
+        clearance: "標準 60 cm 電器高櫃；櫃深 ≥ 60；下緣離地 80–95",
+        utilities: "獨立 110V / 20A 專迴（櫃內附 2 組插座）",
+        note: "確切內框開孔依藍天 BS-1015 說明書施作；內部高 34 cm 可直接放 10 人份大同電鍋。",
+        dedicatedCircuit: true,
+      },
+      {
+        id: "11",
+        zone: "kitchen",
+        zoneName: "廚房與中島",
+        area: "廚房電器高櫃",
+        name: "燒烤微波爐",
+        model: "伊萊克斯 EMG25D22BM（25L，岩爍黑）",
+        status: "型號已定",
+        dimensions: "46.5 × 37.5 × 28.0",
+        clearance: "60 cm 寬開放格；淨高 ≥ 40–45；後留 5–10 散熱",
+        utilities: "獨立 110V / 20A 專迴（與炊飯櫃分開迴路）",
+        note: "可與藍天 60H 炊飯櫃上下疊放於同座 60 cm 電器高櫃（同為黑色系）；含 1000W 燒烤功能，機頂須留足 12–15 cm 散熱。",
+        dedicatedCircuit: true,
+      },
+      {
+        id: "12",
+        zone: "kitchen",
+        zoneName: "廚房與中島",
+        area: "藍天炊飯櫃內",
+        name: "電鍋",
+        model: "大同電鍋 10 人份",
+        status: "已有／已定",
+        dimensions: "約 34.8 × 29.5 × 26.5",
+        clearance: "放藍天 60H 內（上方餘裕約 7.5 cm）",
+        utilities: "110V / 700W（插炊飯櫃內插座）",
+        note: "已核對可放入藍天 60H 含內抽版（內高 34 cm），盛飯掀蓋時拉出不鏽鋼托盤即可。",
+        dedicatedCircuit: false,
+      },
+      {
+        id: "13",
+        zone: "kitchen",
+        zoneName: "廚房與中島",
+        area: "廚房檯面／抽盤",
+        name: "氣炸鍋",
+        model: "國際牌（如 NF-HC100）或 BRUNO（3.5L / BXM301）",
+        status: "候選中",
+        dimensions: "24–33.4 × 32.4–34.8 × 30.7–32.2",
+        clearance: "使用時背後留 10–15 排熱",
+        utilities: "110V / 1,200–1,500W（廚房檯面 20A 獨立迴路）",
+        note: "不可於封閉櫃格內原地運轉，建議平時收下櫃、使用時置於檯面或拉出抽盤，廚房檯面插座建議獨立 20A 迴路。",
+        dedicatedCircuit: true,
+      },
+      {
+        id: "14",
+        zone: "living",
+        zoneName: "客餐廳與其他",
+        area: "客廳電視牆",
+        name: "電視",
+        model: "約 75 吋（三星或其他品牌，型號待定）",
+        status: "尺寸已定",
+        dimensions: "約 168 × 3 × 96",
+        clearance: "壁掛區左右各留 ≥15–20；中心點離地 95–105",
+        utilities: "110V 雙插＋RJ45 網路孔；埋 2 吋（50 mm）暗管",
+        note: "電視牆加 18 mm 六分木心板補強；暗管直通下方矮櫃；插座避開壁掛中心鎖點；若選三星 One Connect 集線盒，下櫃須留散熱空間。",
+        dedicatedCircuit: false,
+      },
+      {
+        id: "15",
+        zone: "living",
+        zoneName: "客餐廳與其他",
+        area: "客廳沙發旁牆",
+        name: "數位鋼琴",
+        model: "Yamaha YDP-S56",
+        status: "型號已定",
+        dimensions: "135.3 × 30.9（防傾 38.2）× 79.2（開蓋 97.6）",
+        clearance: "寬留 ≥ 145；上方吊櫃底緣離地 ≥ 140",
+        utilities: "110V 插座（近牆腳）",
+        note: "客廳沙發＋鋼琴牆總寬約 405–410 cm；琴上方淺吊櫃高度避開譜架與開蓋不壓迫。",
+        dedicatedCircuit: false,
+      },
+      {
+        id: "16",
+        zone: "living",
+        zoneName: "客餐廳與其他",
+        area: "客衛洗手槽下",
+        name: "掃地機器人（上下水版）",
+        model: "三選一：推科沃斯 T90S PRO（另有石頭 Curv 2 FlowX / 追覓 Aqua 10）",
+        status: "候選中",
+        dimensions: "T90S：33.8 × 45.9 × 24.7（另兩款高 45–50.5）",
+        clearance: "洗手槽下寬約 60；高度依最終機型",
+        utilities: "110V 防潑水插座；冷水上水三通＋排水",
+        note: "客衛洗手槽下櫃做懸空＋牆排（或偏心存水彎）騰出底部空間；確認客衛門檻高度讓機器人順利進出，或評估穿牆改藏餐邊櫃下。",
+        dedicatedCircuit: false,
+      },
+      {
+        id: "17",
+        zone: "living",
+        zoneName: "客餐廳與其他",
+        area: "餐邊櫃（餐桌上方開放格）",
+        name: "無線事務機",
+        model: "Brother MFC-J4340DW",
+        status: "型號已定",
+        dimensions: "43.5 × 34.3 × 18.0",
+        clearance: "左格內寬 ≥ 48–50；深 ≥ 40–45；淨高 ≥ 38–42（原位掀蓋）",
+        utilities: "110V 插座（背板預留）",
+        note: "擺於餐桌上方餐邊櫃開放格（與 Cricut 並排）；背板留 110V 插座，深 ≥40–45 cm 避開線頭凸出，淨高 ≥38–42 cm 可原位掀蓋掃描。",
+        dedicatedCircuit: false,
+      },
+      {
+        id: "18",
+        zone: "living",
+        zoneName: "客餐廳與其他",
+        area: "餐邊櫃（餐桌上方開放格）",
+        name: "智慧裁切機",
+        model: "Cricut Maker 4",
+        status: "型號已定",
+        dimensions: "56.1 × 18.0 × 15.7",
+        clearance: "右格內寬 ≥ 60–62；深 ≥ 25（配合櫃深 40–45）；淨高 ≥ 22",
+        utilities: "110V 插座（背板預留）",
+        note: "擺於餐桌上方餐邊櫃開放格（使用時直接往前移至餐桌操作，不卡背牆）；建議核對左右中隔板位置或取消中隔板改一整條開放格。",
+        dedicatedCircuit: false,
+      },
+      {
+        id: "19",
+        zone: "living",
+        zoneName: "客餐廳與其他",
+        area: "儲藏室／儲藏櫃",
+        name: "無線吸塵器",
+        model: "Dyson（型號待定，V12/V15/Gen5 級）",
+        status: "品牌已定",
+        dimensions: "約 25 × 27 × 127",
+        clearance: "櫃內淨空 ≥ 35–40 × 35–40 × 135–140",
+        utilities: "110V 插座（櫃內）",
+        note: "預計放儲藏室／儲藏櫃區；背板加厚 18 mm 方便鎖壁掛充電座，插座留離地約 120–130 cm（落地架則留離地 20–30 cm）。",
+        dedicatedCircuit: false,
+      },
+      {
+        id: "20",
+        zone: "living",
+        zoneName: "客餐廳與其他",
+        area: "後陽台",
+        name: "洗脫烘／洗乾衣塔",
+        model: "國際牌（NA-V150RPH / NA-V1515SP）或 LG（WD-S15 / WashTower WD-S1818PB）",
+        status: "候選中",
+        dimensions: "單機 64×77.3×94–103.5；塔型 64.2×77.8×185–191.6",
+        clearance: "預留深度 ≥ 85–90（含管線）；塔型淨高 ≥ 195–200",
+        utilities: "110V 專迴（塔型須雙插頭專用分支）；冷水龍頭＋排水",
+        note: "務必實量後陽台門框淨寬與陽台寬度，確認搬運進得去、開門不卡牆；並與冷氣室外機、熱水器確認擺放位置。",
+        dedicatedCircuit: true,
+      },
+    ];
+
+    const TAKARA_ITEMS = [
+      {
+        num: "01",
+        topic: "檯面完成高度（85 vs. 90 cm）",
+        appliances: "費雪品克雙層洗碗機 DD60DHI9（高 82 cm，加高款 86.5 cm）",
+        detail:
+          "確認選 90 cm 檯面高度（或 85 cm 扣掉檯面厚度後的淨高是否放得下 82 cm 機身）；並確認 Takara 能否留 60 cm 空位及訂製上下兩片平口（非斜口）同色嵌門板。",
+      },
+      {
+        num: "02",
+        topic: "IH 爐正下方疊放內嵌烤箱",
+        appliances: "FRANKE FMY 658（65 cm）＋歐規內嵌烤箱（60 / 45 cm）",
+        detail:
+          "FRANKE IH 爐含下方 6 cm 散熱共吃 11.7 cm；確認 Takara 下櫃能否開歐規 60 cm 烤箱格並加隔熱板與散熱縫。若 85 cm 檯面高度不足，可改選 90 cm 檯面、45 cm 矮款蒸烤爐或移至電器高櫃。",
+      },
+      {
+        num: "03",
+        topic: "水槽下櫃散熱與寬度配置",
+        appliances: "OASIS 氣泡三溫飲水機 LUXES-FIZZ-401＋洗碗機水電",
+        detail:
+          "Takara 琺瑯門板無法現場挖散熱孔；提前確認從踢腳板或櫃體側／背板做對流散熱，並確認中島水槽櫃寬度 ≥ 80–90 cm 以容納主機、三道濾心、氣瓶與洗碗機水電接頭。",
+      },
+      {
+        num: "04",
+        topic: "60 cm 電器高櫃分包搭配",
+        appliances: "藍天 60H 炊飯器收納櫃＋伊萊克斯 25L 微波爐",
+        detail:
+          "評估「主廚具＋中島＋琺瑯壁板由 Takara 施作，旁邊 60 cm 電器高櫃交由室內設計師以同色系統櫃訂做」，精準配合藍天 BS-1015 開孔、微波爐散熱格與兩組 110V/20A 專迴，也較省預算。",
+      },
+      {
+        num: "05",
+        topic: "排油煙機吊櫃與琺瑯壁板",
+        appliances: "藍天廚飾排油煙機（90 cm）＋全室琺瑯壁板",
+        detail:
+          "確認 90 cm 寬排油煙機（隱藏式或倒 T 式）與 Takara 吊櫃門片色號／寬度對齊方式，以及爐具區與中島側面是否一併貼覆 Takara 磁吸琺瑯壁板。",
+      },
+    ];
+
+    const CHECKLIST_ITEMS = [
+      {
+        category: "220V 專迴",
+        title: "IH 全區感應爐專迴",
+        target: "FRANKE FMY 658（廚房）",
+        spec: "單獨拉 220V / 34A（建議 40A NFB＋8mm² 線）附接地，總功率 7,400W",
+      },
+      {
+        category: "220V 專迴",
+        title: "內嵌式烤箱專迴",
+        target: "IH 爐正下方（廚房）",
+        spec: "單獨拉 220V / 16–20A 專迴，不可與上方 IH 爐共用迴路",
+      },
+      {
+        category: "220V 專迴",
+        title: "空調／全熱／除濕專迴",
+        target: "三菱冷氣＋三菱重工全熱＋米多力除濕",
+        spec: "依最終機型配 220V 專迴（米多力若選 MD-35LB 為 110V，40 型以上為 220V）",
+      },
+      {
+        category: "110V 專迴",
+        title: "冰箱不斷電獨立迴路",
+        target: "廚房冰箱位",
+        spec: "110V 獨立迴路，避免出遠門關總電誤斷冰箱",
+      },
+      {
+        category: "110V 專迴",
+        title: "炊飯器收納櫃專迴",
+        target: "藍天 60H（電器高櫃）",
+        spec: "110V / 20A 獨立迴路（內放大同電鍋等高瓦數蒸氣電器）",
+      },
+      {
+        category: "110V 專迴",
+        title: "燒烤微波爐專迴",
+        target: "伊萊克斯 EMG25D22BM（電器高櫃）",
+        spec: "110V / 20A 獨立迴路，與炊飯櫃分開避免同時運轉跳電",
+      },
+      {
+        category: "110V 專迴",
+        title: "廚房檯面高瓦插座",
+        target: "氣炸鍋等小家電（廚房檯面）",
+        spec: "110V / 20A 獨立迴路，應付氣炸鍋 1,200–1,500W 負載",
+      },
+      {
+        category: "110V 專迴",
+        title: "中島水槽下雙插座",
+        target: "費雪品克洗碗機＋OASIS 氣泡飲水機",
+        spec: "中島水槽櫃內留 2 組 110V 插座；洗碗機正後方禁留插座管線",
+      },
+      {
+        category: "110V 專迴",
+        title: "後陽台洗脫烘專迴",
+        target: "國際牌／LG 洗脫烘或洗乾衣塔",
+        spec: "110V 專用分支電路；若選洗乾衣塔需預留 2 組 110V 插座",
+      },
+      {
+        category: "給排水",
+        title: "中島水槽下給排水",
+        target: "洗碗機＋OASIS 氣泡飲水機",
+        spec: "進水三通＋提籠排水全集中於水槽櫃內；檯面預留 Ø2.5 cm 飲水機龍頭孔",
+      },
+      {
+        category: "給排水",
+        title: "掃地機器人上下水",
+        target: "客衛洗手槽下（或改餐邊櫃）",
+        spec: "冷水上水三通＋排水＋110V 防潑水插座；洗手槽做牆排或偏心存水彎",
+      },
+      {
+        category: "給排水",
+        title: "全室除濕機排水坡度",
+        target: "米多力吊隱式除濕機",
+        spec: "3/4\" 排水管接至衛浴或陽台排水，保持 1/100~1/50 洩水坡度",
+      },
+      {
+        category: "木作與散熱",
+        title: "天花板三機管路整合圖",
+        target: "全熱＋除濕＋冷氣＋6 吋排油煙管",
+        spec: "開工前約齊廠商合圖，確認降板高度（主機區 35–42 cm）與維修孔位置",
+      },
+      {
+        category: "木作與散熱",
+        title: "廚具散熱孔＆隔熱板",
+        target: "OASIS 飲水機＋IH 爐／烤箱",
+        spec: "飲水機門片或踢腳必開上下散熱孔；IH 爐底留 6 cm 散熱並與烤箱隔熱",
+      },
+      {
+        category: "木作與散熱",
+        title: "電視牆補強＆埋暗管",
+        target: "客廳 75 吋電視牆",
+        spec: "18 mm 木心板補強＋2 吋暗管通下櫃＋110V 雙插與 RJ45 網路孔",
+      },
+      {
+        category: "木作與散熱",
+        title: "收納櫃內預留插座",
+        target: "餐邊櫃開放格（事務機＋裁切機）＋儲藏室 Dyson",
+        spec: "餐邊櫃餐桌上方紅框開放格背板留 110V 雙插座（並核對左 50／右 62 cm 內寬與 40–45 cm 深度）；儲藏室留 Dyson 家政格（背板補強＋110V）",
+      },
+      {
+        category: "待確認項目",
+        title: "建商既有／未決項目",
+        target: "後陽台與門窗",
+        spec: "確認建商是否已附熱水器、電子鎖；評估是否要加電動曬衣架、電動窗簾電源、咖啡機",
+      },
+    ];
+
+    const ZONE_FILTERS = [
+      { key: "all", label: "全部" },
+      { key: "hvac", label: "天花板空調" },
+      { key: "kitchen", label: "廚房與中島" },
+      { key: "living", label: "客餐廳與其他" },
+    ];
+    const CHECK_FILTERS = ["全部", "220V 專迴", "110V 專迴", "給排水", "木作與散熱", "待確認項目"];
+    const TAKARA_KEY = "lixin-takara-checks";
+    const CHECK_KEY = "lixin-checklist-checks";
+
+    const state = {
+      zone: "all",
+      query: "",
+      checkCategory: "全部",
+    };
+
+    function escapeHtml(value) {
+      return String(value)
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+    }
+
+    function statusClass(status) {
+      if (status === "型號已定" || status === "已有／已定" || status === "尺寸已定") return "badge-green";
+      if (status === "待選型號") return "badge-amber";
+      return "badge-neutral";
+    }
+
+    function loadMap(key) {
+      try {
+        const raw = localStorage.getItem(key);
+        return raw ? JSON.parse(raw) : {};
+      } catch (err) {
+        return {};
+      }
+    }
+
+    function saveMap(key, map) {
+      localStorage.setItem(key, JSON.stringify(map));
+    }
+
+    function countBy(list, getter) {
+      const map = new Map();
+      list.forEach((item) => {
+        const key = getter(item);
+        map.set(key, (map.get(key) || 0) + 1);
+      });
+      return map;
+    }
+
+    function renderBars(target, entries, total) {
+      target.innerHTML = entries.map(([label, count]) => {
+        const pct = total ? Math.round((count / total) * 100) : 0;
+        return (
+          '<div class="bar-row">' +
+            '<div class="bar-label">' + escapeHtml(label) + "</div>" +
+            '<div class="bar-track"><div class="bar-fill" style="width:' + pct + '%"></div></div>' +
+            '<div class="bar-count">' + count + "</div>" +
+          "</div>"
+        );
+      }).join("");
+    }
+
+    function renderOverview() {
+      const decided = APPLIANCES.filter((item) =>
+        item.status === "型號已定" || item.status === "已有／已定" || item.status === "尺寸已定"
+      ).length;
+      const circuits = APPLIANCES.filter((item) => item.dedicatedCircuit).length;
+      const pending = APPLIANCES.filter((item) =>
+        item.status === "待選型號" || item.status === "候選中"
+      ).length;
+
+      document.getElementById("stats").innerHTML = [
+        { label: "家電項目", value: APPLIANCES.length, hint: "含空調、廚房與生活家電" },
+        { label: "需專用迴路", value: circuits, hint: "開工前先對總電箱容量" },
+        { label: "型號／尺寸已定", value: decided, hint: "可先鎖預留尺寸" },
+        { label: "待選或候選中", value: pending, hint: "仍待最終機型確認" },
+      ].map((stat) =>
+        '<article class="stat"><div class="label">' + stat.label +
+        '</div><div class="value">' + stat.value +
+        '</div><div class="hint">' + stat.hint + "</div></article>"
+      ).join("");
+
+      const zoneOrder = ["天花板空調", "廚房與中島", "客餐廳與其他"];
+      const zoneCounts = countBy(APPLIANCES, (item) => item.zoneName);
+      renderBars(
+        document.getElementById("zoneChart"),
+        zoneOrder.map((label) => [label, zoneCounts.get(label) || 0]),
+        APPLIANCES.length
+      );
+
+      const statusOrder = ["型號已定", "已有／已定", "尺寸已定", "品牌已定", "候選中", "待選型號"];
+      const statusCounts = countBy(APPLIANCES, (item) => item.status);
+      renderBars(
+        document.getElementById("statusChart"),
+        statusOrder.map((label) => [label, statusCounts.get(label) || 0]),
+        APPLIANCES.length
+      );
+    }
+
+    function matchesAppliance(item) {
+      if (state.zone !== "all" && item.zone !== state.zone) return false;
+      const q = state.query.trim().toLowerCase();
+      if (!q) return true;
+      const hay = [
+        item.id, item.zoneName, item.area, item.name, item.model, item.status,
+        item.dimensions, item.clearance, item.utilities, item.note,
+      ].join(" ").toLowerCase();
+      return hay.includes(q);
+    }
+
+    function renderZonePills() {
+      document.getElementById("zonePills").innerHTML = ZONE_FILTERS.map((zone) =>
+        '<button type="button" class="pill' + (state.zone === zone.key ? " is-active" : "") +
+        '" data-zone="' + zone.key + '">' + zone.label + "</button>"
+      ).join("");
+    }
+
+    function renderAppliances() {
+      const rows = APPLIANCES.filter(matchesAppliance);
+      const body = document.getElementById("applianceBody");
+      const cards = document.getElementById("applianceCards");
+      const empty = document.getElementById("applianceEmpty");
+
+      empty.hidden = rows.length > 0;
+      body.innerHTML = rows.map((item) =>
+        "<tr>" +
+          "<td>" + escapeHtml(item.id) + "</td>" +
+          "<td>" + escapeHtml(item.zoneName) + "</td>" +
+          "<td>" + escapeHtml(item.area) + "</td>" +
+          "<td>" + escapeHtml(item.name) + (item.dedicatedCircuit ? '<div class="circuit-tag">專迴</div>' : "") + "</td>" +
+          "<td>" + escapeHtml(item.model) + "</td>" +
+          '<td><span class="badge ' + statusClass(item.status) + '">' + escapeHtml(item.status) + "</span></td>" +
+          "<td>" + escapeHtml(item.dimensions) + "</td>" +
+          "<td>" + escapeHtml(item.clearance) + "</td>" +
+          "<td>" + escapeHtml(item.utilities) + "</td>" +
+          '<td class="note-col">' + escapeHtml(item.note) + "</td>" +
+        "</tr>"
+      ).join("");
+
+      cards.innerHTML = rows.map((item) =>
+        '<article class="appliance-card">' +
+          "<header><div><h3>" + escapeHtml(item.name) + "</h3>" +
+          '<div class="meta">' + escapeHtml(item.id) + " · " + escapeHtml(item.zoneName) + " · " + escapeHtml(item.area) + "</div></div>" +
+          '<span class="badge ' + statusClass(item.status) + '">' + escapeHtml(item.status) + "</span></header>" +
+          '<dl class="kv">' +
+            "<dt>型號</dt><dd>" + escapeHtml(item.model) + "</dd>" +
+            "<dt>尺寸</dt><dd>" + escapeHtml(item.dimensions) + "</dd>" +
+            "<dt>預留</dt><dd>" + escapeHtml(item.clearance) + "</dd>" +
+            "<dt>水電</dt><dd>" + escapeHtml(item.utilities) + (item.dedicatedCircuit ? " · 專迴" : "") + "</dd>" +
+          "</dl>" +
+          '<div class="note-block"><strong>給設計師＆水電提醒</strong><div>' + escapeHtml(item.note) + "</div></div>" +
+        "</article>"
+      ).join("");
+    }
+
+    function renderTakara() {
+      const saved = loadMap(TAKARA_KEY);
+      document.getElementById("takaraList").innerHTML = TAKARA_ITEMS.map((item) => {
+        const checked = Boolean(saved[item.num]);
+        return (
+          '<label class="takara-card' + (checked ? " is-done" : "") + '">' +
+            '<input type="checkbox" data-takara="' + item.num + '"' + (checked ? " checked" : "") + ">" +
+            "<div>" +
+              '<div class="item-num">備忘 ' + escapeHtml(item.num) + "</div>" +
+              '<p class="item-title">' + escapeHtml(item.topic) + "</p>" +
+              '<div class="item-sub">' + escapeHtml(item.appliances) + "</div>" +
+              "<div>" + escapeHtml(item.detail) + "</div>" +
+            "</div>" +
+          "</label>"
+        );
+      }).join("");
+    }
+
+    function renderCheckPills() {
+      document.getElementById("checkPills").innerHTML = CHECK_FILTERS.map((label) =>
+        '<button type="button" class="pill' + (state.checkCategory === label ? " is-active" : "") +
+        '" data-check="' + escapeHtml(label) + '">' + escapeHtml(label) + "</button>"
+      ).join("");
+    }
+
+    function renderChecklist() {
+      const saved = loadMap(CHECK_KEY);
+      const done = CHECKLIST_ITEMS.filter((_, index) => saved[String(index)]).length;
+      document.getElementById("checkCounter").textContent = done + " / " + CHECKLIST_ITEMS.length + " 完成";
+
+      const rows = CHECKLIST_ITEMS
+        .map((item, index) => ({ item, index }))
+        .filter(({ item }) => state.checkCategory === "全部" || item.category === state.checkCategory);
+
+      document.getElementById("checkEmpty").hidden = rows.length > 0;
+      document.getElementById("checkList").innerHTML = rows.map(({ item, index }) => {
+        const checked = Boolean(saved[String(index)]);
+        return (
+          '<label class="check-card' + (checked ? " is-done" : "") + '">' +
+            '<input type="checkbox" data-check-index="' + index + '"' + (checked ? " checked" : "") + ">" +
+            "<div>" +
+              '<div class="item-num">' + escapeHtml(item.category) + "</div>" +
+              '<p class="item-title">' + escapeHtml(item.title) + "</p>" +
+              '<div class="item-sub">' + escapeHtml(item.target) + "</div>" +
+              "<div>" + escapeHtml(item.spec) + "</div>" +
+            "</div>" +
+          "</label>"
+        );
+      }).join("");
+    }
+
+    function updateNav() {
+      const ids = ["overview", "appliances", "takara", "checklist"];
+      const y = window.scrollY + 90;
+      let current = ids[0];
+      ids.forEach((id) => {
+        const el = document.getElementById(id);
+        if (el && el.offsetTop <= y) current = id;
+      });
+      document.querySelectorAll(".nav-links a").forEach((link) => {
+        link.classList.toggle("is-active", link.getAttribute("href") === "#" + current);
+      });
+    }
+
+    document.getElementById("printBtn").addEventListener("click", () => window.print());
+    document.getElementById("notesToggle").addEventListener("change", (event) => {
+      document.body.classList.toggle("show-notes", event.target.checked);
+    });
+    document.getElementById("searchInput").addEventListener("input", (event) => {
+      state.query = event.target.value;
+      renderAppliances();
+    });
+    document.getElementById("zonePills").addEventListener("click", (event) => {
+      const btn = event.target.closest("[data-zone]");
+      if (!btn) return;
+      state.zone = btn.getAttribute("data-zone");
+      renderZonePills();
+      renderAppliances();
+    });
+    document.getElementById("checkPills").addEventListener("click", (event) => {
+      const btn = event.target.closest("[data-check]");
+      if (!btn) return;
+      state.checkCategory = btn.getAttribute("data-check");
+      renderCheckPills();
+      renderChecklist();
+    });
+    document.getElementById("takaraList").addEventListener("change", (event) => {
+      const input = event.target.closest("[data-takara]");
+      if (!input) return;
+      const saved = loadMap(TAKARA_KEY);
+      saved[input.getAttribute("data-takara")] = input.checked;
+      saveMap(TAKARA_KEY, saved);
+      renderTakara();
+    });
+    document.getElementById("checkList").addEventListener("change", (event) => {
+      const input = event.target.closest("[data-check-index]");
+      if (!input) return;
+      const saved = loadMap(CHECK_KEY);
+      saved[input.getAttribute("data-check-index")] = input.checked;
+      saveMap(CHECK_KEY, saved);
+      renderChecklist();
+    });
+    window.addEventListener("scroll", updateNav, { passive: true });
+
+    renderOverview();
+    renderZonePills();
+    renderAppliances();
+    renderTakara();
+    renderCheckPills();
+    renderChecklist();
+    updateNav();
+  </script>
+</body>
+</html>
