@@ -450,8 +450,8 @@
         <div class="budget-kpis">
           <article class="card budget-kpi">
             <div class="label">待購家電總計（13 項待購；4 項已有計 0 元，不含空調冷氣全熱工程）</div>
-            <div class="value">約 NT$44.6 萬～69.5 萬</div>
-            <div class="exact">NT$445,510～694,868</div>
+            <div class="value">約 NT$44.8 萬～69.7 萬</div>
+            <div class="exact">NT$447,710～697,168</div>
             <div class="hint">燒烤微波爐、大同電鍋、事務機、裁切機家裡已有計 0 元</div>
           </article>
         </div>
@@ -460,7 +460,7 @@
           <div class="budget-row">
             <div class="budget-name">廚房大型與嵌入式（微波爐已計 0）</div>
             <div class="bar-track"><div class="bar-fill" style="width:64%"></div></div>
-            <div class="budget-amt">NT$308,540～446,100</div>
+            <div class="budget-amt">NT$310,740～448,400</div>
           </div>
           <div class="budget-row">
             <div class="budget-name">廚房小家電（電鍋已計 0）</div>
@@ -672,10 +672,11 @@
         zoneName: "廚房與中島",
         area: "廚房電器高櫃",
         name: "炊飯器收納櫃",
-        model: "藍天廚飾 60H（曜岩黑；若欲共放大同電鍋＋氣炸鍋，建議改選含托盤無內抽 T1 版，內高 42 cm）",
+        model: "藍天廚飾 60H（曜岩黑／含托盤、無內抽）BS-1015D60T1R",
+        modelUrl: "https://www.bluesky-tw.com/tw/goods.php?act=view&no=405",
         status: "型號已定",
-        dimensions: "外觀 59.5×57.0×59.5 cm；內部 55.7×52.0×34.0 cm（含內抽 T2）或高 42.0 cm（無內抽 T1）",
-        clearance: "標準 60 cm 電器高櫃；櫃深 ≥ 60；下緣離地 80–95",
+        dimensions: "外觀 59.5 × 57.0 × 59.5 cm；置物空間 W55.7 × D52.0 × H42.0 cm",
+        clearance: "無內抽版內高 42 cm，可共放大同電鍋＋氣炸鍋；兩台共放時請輪流使用，勿同時開啟。標準 60 cm 電器高櫃；櫃深 ≥ 60；下緣離地 80–95",
         utilities: "獨立 110V / 20A 專迴（櫃內附 2 組插座）",
         note: "110V 獨立專迴（內附 2 插座）。若大同電鍋（700W）與氣炸鍋（1200–1500W）共放於 1 台 60H 內，電鍋耳朵需微轉斜角錯開，且請輪流使用、勿兩台同時開啟以免過載。",
         dedicatedCircuit: true,
@@ -832,7 +833,7 @@
       "07": { range: "23,000～34,600", note: "BS-9309H、BF35 無公開單價需詢價，此為藍天他款 80～90cm 參考價" },
       "08": { range: "62,800～98,800", note: "標準款 62,800、加高款 89,000～98,800，含安裝、嵌門板另計" },
       "09": { range: "54,800～64,800", note: "OASIS 單機 54,800、搭淨水組最高 64,800；備案 VOCA TC-X 約 50,800～65,600（濾芯組另約 6,800～11,500）" },
-      "10": { range: "30,100～33,500", note: "含托盤版 33,500 含基本安裝；空櫃 30,100" },
+      "10": { range: "32,300～35,800", note: "老王電器含標準安裝約 NT$32,300；藍天官網／沐上國際定價 NT$35,800，2026/12 查價" },
       "11": { range: "0", note: "家裡已有；市價參考 4,990～5,990" },
       "12": { range: "0", note: "家裡已有；市價參考 2,750～4,690" },
       "13": { range: "1,499～3,280", note: "國際牌約 1,500；BRUNO 3.5L 型號為 BZK-KZ02TW 約 2,288～3,280；另 BXM301 實為 15L 氣炸烤箱約 2,999" },
@@ -1010,6 +1011,12 @@
       checkCategory: "全部",
     };
 
+    function modelHtml(item) {
+      const text = escapeHtml(item.model);
+      if (!item.modelUrl) return text;
+      return '<a href="' + escapeHtml(item.modelUrl) + '" target="_blank" rel="noopener noreferrer">' + text + "</a>";
+    }
+
     function escapeHtml(value) {
       return String(value)
         .replace(/&/g, "&amp;")
@@ -1131,7 +1138,7 @@
             "<td>" + escapeHtml(item.zoneName) + "</td>" +
             "<td>" + escapeHtml(item.area) + "</td>" +
             "<td>" + escapeHtml(item.name) + (item.dedicatedCircuit ? '<div class="circuit-tag">專迴</div>' : "") + "</td>" +
-            "<td>" + escapeHtml(item.model) + "</td>" +
+            "<td>" + modelHtml(item) + "</td>" +
             '<td><span class="badge ' + statusClass(item.status) + '">' + escapeHtml(item.status) + "</span></td>" +
             "<td>" + escapeHtml(item.dimensions) + "</td>" +
             "<td>" + escapeHtml(item.clearance) + "</td>" +
@@ -1157,7 +1164,7 @@
               (price.note ? '<span class="price-note">' + escapeHtml(price.note) + "</span>" : "") +
             "</div>" +
             '<dl class="kv">' +
-              "<dt>型號</dt><dd>" + escapeHtml(item.model) + "</dd>" +
+              "<dt>型號</dt><dd>" + modelHtml(item) + "</dd>" +
               "<dt>尺寸</dt><dd>" + escapeHtml(item.dimensions) + "</dd>" +
               "<dt>預留</dt><dd>" + escapeHtml(item.clearance) + "</dd>" +
               "<dt>水電</dt><dd>" + escapeHtml(item.utilities) + (item.dedicatedCircuit ? " · 專迴" : "") + "</dd>" +
