@@ -530,7 +530,7 @@
       <h2>開工前水電專迴與木作檢核清單</h2>
       <div class="toolbar">
         <div class="pills" id="checkPills" role="tablist" aria-label="檢核分類篩選"></div>
-        <div class="counter" id="checkCounter" aria-live="polite">0 / 17 完成</div>
+        <div class="counter" id="checkCounter" aria-live="polite">0 / 18 完成</div>
       </div>
       <div class="check-list" id="checkList"></div>
       <p class="empty" id="checkEmpty" hidden>此分類目前沒有項目。</p>
@@ -657,14 +657,14 @@
         zone: "kitchen",
         zoneName: "廚房與中島",
         area: "中島水槽下",
-        name: "櫥下氣泡三溫飲水機",
-        model: "OASIS LUXES-FIZZ-401＋三道軟水濾心",
-        status: "型號已定",
-        dimensions: "主機 23 × 35 × 46.5；濾心 32 × 7 × 37.5（另含氣瓶）",
+        name: "櫥下飲水機（氣泡三溫／瞬熱）",
+        model: "OASIS LUXES-FIZZ-401（首選，氣泡三溫，110V）或 VOCA 瞬熱 TX1／TC-X 220V 版（備案，廚下放不下時改選）",
+        status: "候選中",
+        dimensions: "OASIS 主機 23×35×46.5＋濾芯 32×7×37.5 cm（後留 15／左右各 7 cm）；VOCA 主機僅 5.2×23.4×38.2 cm（免散熱孔，另加外掛濾芯）",
         clearance: "主機後留 15、左右各 7；龍頭檯面鑽孔 Ø2.5 cm",
-        utilities: "110V / 450W＋進水",
-        note: "壓縮機製冷，水槽櫃門片或踢腳板必開上下散熱孔；與洗碗機共用中島水槽櫃時寬度建議 ≥80–90 cm 並留 2 組 110V 插座。",
-        dedicatedCircuit: false,
+        utilities: "水槽下請同時預留 110V（OASIS 用）與 220V 獨立專迴（VOCA 220V / 2650W 用）",
+        note: "水槽下請同時預留 110V（OASIS 用）與 220V 獨立專迴（VOCA 220V / 2650W 用），以免水電進場後無法切換。OASIS 必開散熱孔，VOCA 免開孔",
+        dedicatedCircuit: true,
       },
       {
         id: "10",
@@ -831,7 +831,7 @@
       "06": { range: "20,640～58,500", note: "60cm 入門至 BOSCH 中階；歐系 45cm 蒸烤可達 6～10 萬" },
       "07": { range: "23,000～34,600", note: "BS-9309H、BF35 無公開單價需詢價，此為藍天他款 80～90cm 參考價" },
       "08": { range: "62,800～98,800", note: "標準款 62,800、加高款 89,000～98,800，含安裝、嵌門板另計" },
-      "09": { range: "54,800～64,800", note: "單機 54,800，搭淨水／RO 組最高 64,800；散熱孔施工另計" },
+      "09": { range: "54,800～64,800", note: "OASIS 單機 54,800、搭淨水組最高 64,800；備案 VOCA TC-X 約 50,800～65,600（濾芯組另約 6,800～11,500）" },
       "10": { range: "30,100～33,500", note: "含托盤版 33,500 含基本安裝；空櫃 30,100" },
       "11": { range: "0", note: "家裡已有；市價參考 4,990～5,990" },
       "12": { range: "0", note: "家裡已有；市價參考 2,750～4,690" },
@@ -929,8 +929,8 @@
       {
         category: "110V 專迴",
         title: "中島水槽下雙插座",
-        target: "費雪品克洗碗機＋OASIS 氣泡飲水機",
-        spec: "中島水槽櫃內留 2 組 110V 插座；洗碗機正後方禁留插座管線",
+        target: "費雪品克洗碗機＋櫥下飲水機（OASIS／VOCA）",
+        spec: "中島水槽櫃內留 2 組 110V 插座；洗碗機正後方禁留插座管線。水槽下請同時預留 110V（OASIS 用）與 220V 獨立專迴（VOCA 220V / 2650W 用），以免水電進場後無法切換。",
       },
       {
         category: "110V 專迴",
@@ -985,6 +985,12 @@
         title: "建商既有／未決項目",
         target: "後陽台與門窗",
         spec: "確認建商是否已附熱水器、電子鎖；評估是否要加電動曬衣架、電動窗簾電源、咖啡機",
+      },
+      {
+        category: "220V 專迴",
+        title: "水槽下飲水機雙電壓預留",
+        target: "OASIS LUXES-FIZZ-401 或 VOCA 瞬熱 TX1／TC-X 220V 版",
+        spec: "水槽下請同時預留 110V（OASIS 用）與 220V 獨立專迴（VOCA 220V / 2650W 用），以免水電進場後無法切換。",
       },
     ];
 
