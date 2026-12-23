@@ -449,10 +449,10 @@
       <div class="budget">
         <div class="budget-kpis">
           <article class="card budget-kpi">
-            <div class="label">一般家電（不含空調、全熱、吊隱除濕這 3 項）</div>
-            <div class="value">約 NT$46.7 萬～75.0 萬</div>
-            <div class="exact">NT$467,169～750,348</div>
-            <div class="hint">大同電鍋家裡已有計 0 元</div>
+            <div class="label">一般家電（不含空調、全熱、吊隱除濕這 3 項；微波爐與電鍋已計 0）</div>
+            <div class="value">約 NT$46.2 萬～74.4 萬</div>
+            <div class="exact">NT$462,179～744,358</div>
+            <div class="hint">燒烤微波爐與大同電鍋家裡已有計 0 元</div>
           </article>
           <article class="card budget-kpi">
             <div class="label">空調＋全熱＋吊隱除濕（含管線與施工行情）</div>
@@ -462,8 +462,8 @@
           </article>
           <article class="card budget-kpi">
             <div class="label">全室 20 項合計（含空調施工行情）</div>
-            <div class="value">約 NT$74.7 萬～138.0 萬</div>
-            <div class="exact">NT$747,169～1,380,348</div>
+            <div class="value">約 NT$74.2 萬～137.4 萬</div>
+            <div class="exact">NT$742,179～1,374,358</div>
             <div class="hint">一般家電＋空調空氣系統</div>
           </article>
         </div>
@@ -475,9 +475,9 @@
             <div class="budget-amt">NT$280,000～630,000</div>
           </div>
           <div class="budget-row">
-            <div class="budget-name">廚房大型與嵌入式</div>
-            <div class="bar-track"><div class="bar-fill" style="width:33%"></div></div>
-            <div class="budget-amt">NT$313,530～452,090</div>
+            <div class="budget-name">廚房大型與嵌入式（微波爐已計 0）</div>
+            <div class="bar-track"><div class="bar-fill" style="width:32%"></div></div>
+            <div class="budget-amt">NT$308,540～446,100</div>
           </div>
           <div class="budget-row">
             <div class="budget-name">廚房小家電（電鍋已計 0）</div>
@@ -704,7 +704,7 @@
         area: "廚房電器高櫃",
         name: "燒烤微波爐",
         model: "伊萊克斯 EMG25D22BM（25L，岩爍黑）",
-        status: "型號已定",
+        status: "已有",
         dimensions: "46.5 × 37.5 × 28.0",
         clearance: "60 cm 寬開放格；淨高 ≥ 40–45；後留 5–10 散熱",
         utilities: "獨立 110V / 20A 專迴（與炊飯櫃分開迴路）",
@@ -850,8 +850,8 @@
       "08": { range: "62,800～98,800", note: "標準款 62,800、加高款 89,000～98,800，含安裝、嵌門板另計" },
       "09": { range: "54,800～64,800", note: "單機 54,800，搭淨水／RO 組最高 64,800；散熱孔施工另計" },
       "10": { range: "30,100～33,500", note: "含托盤版 33,500 含基本安裝；空櫃 30,100" },
-      "11": { range: "4,990～5,990", note: "官網特價 4,990" },
-      "12": { range: "0", note: "家裡已有；新購市價約 2,750～4,690" },
+      "11": { range: "0", note: "家裡已有；市價參考 4,990～5,990" },
+      "12": { range: "0", note: "家裡已有；市價參考 2,750～4,690" },
       "13": { range: "1,499～3,280", note: "國際牌約 1,500；BRUNO 3.5L 型號為 BZK-KZ02TW 約 2,288～3,280；另 BXM301 實為 15L 氣炸烤箱約 2,999" },
       "14": { range: "22,335～82,900", note: "三星 QLED 75Q7F 約 45,971，旗艦款最高約 82,900" },
       "15": { range: "47,831～52,900", note: "樂器行常含琴椅" },
@@ -1030,7 +1030,7 @@
     }
 
     function statusClass(status) {
-      if (status === "型號已定" || status === "已有／已定" || status === "尺寸已定") return "badge-green";
+      if (status === "型號已定" || status === "已有" || status === "已有／已定" || status === "尺寸已定") return "badge-green";
       if (status === "待選型號") return "badge-amber";
       return "badge-neutral";
     }
@@ -1072,7 +1072,7 @@
 
     function renderOverview() {
       const decided = APPLIANCES.filter((item) =>
-        item.status === "型號已定" || item.status === "已有／已定" || item.status === "尺寸已定"
+        item.status === "型號已定" || item.status === "已有" || item.status === "已有／已定" || item.status === "尺寸已定"
       ).length;
       const circuits = APPLIANCES.filter((item) => item.dedicatedCircuit).length;
       const pending = APPLIANCES.filter((item) =>
@@ -1098,7 +1098,7 @@
         APPLIANCES.length
       );
 
-      const statusOrder = ["型號已定", "已有／已定", "尺寸已定", "品牌已定", "候選中", "待選型號"];
+      const statusOrder = ["型號已定", "已有", "已有／已定", "尺寸已定", "品牌已定", "候選中", "待選型號"];
       const statusCounts = countBy(APPLIANCES, (item) => item.status);
       renderBars(
         document.getElementById("statusChart"),
