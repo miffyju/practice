@@ -234,6 +234,37 @@
     .col-status { width: 88px; }
     .note-col { display: none; }
     body.show-notes .note-col { display: table-cell; }
+    .price-col { display: none; }
+    body.show-prices .price-col { display: table-cell; }
+    .col-price { width: 132px; }
+    .price-main { font-weight: 700; color: var(--oak); }
+    .price-note { display: block; margin-top: 4px; color: var(--muted); font-size: 12px; line-height: 1.45; font-weight: 400; }
+
+    .budget { margin-top: 18px; }
+    .budget-kpis {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 12px;
+      margin-bottom: 12px;
+    }
+    .budget-kpi { padding: 16px; }
+    .budget-kpi .label { color: var(--muted); font-size: 13px; }
+    .budget-kpi .value { font-size: 1.35rem; font-weight: 700; color: var(--oak); line-height: 1.3; margin: 4px 0; }
+    .budget-kpi .exact { font-size: 13px; color: var(--text); }
+    .budget-kpi .hint { font-size: 13px; color: var(--muted); margin-top: 4px; }
+    .budget-break { padding: 16px; }
+    .budget-break h3 { margin: 0 0 12px; font-size: 1rem; }
+    .budget-row {
+      display: grid;
+      grid-template-columns: minmax(0, 1.4fr) 1fr auto;
+      gap: 10px;
+      align-items: center;
+      margin-bottom: 10px;
+    }
+    .budget-row:last-child { margin-bottom: 0; }
+    .budget-name { font-size: 14px; }
+    .budget-amt { font-size: 13px; text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
+    .disclaimer { margin-top: 12px; }
 
     .badge {
       display: inline-block;
@@ -272,6 +303,14 @@
     .kv dd { margin: 0; }
     .note-block { display: none; margin-top: 10px; padding-top: 10px; border-top: 1px dashed var(--border); }
     body.show-notes .note-block { display: block; }
+    .price-row {
+      display: none;
+      margin: 0 0 10px;
+      padding: 8px 10px;
+      background: var(--oak-soft);
+      border-radius: 12px;
+    }
+    body.show-prices .price-row { display: block; }
 
     .takara-list, .check-list { display: grid; gap: 10px; }
     .takara-card, .check-card {
@@ -309,10 +348,13 @@
 
     @media (max-width: 980px) {
       .stats { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-      .charts { grid-template-columns: 1fr; }
+      .charts, .budget-kpis { grid-template-columns: 1fr; }
       .table-wrap { display: none; }
       .cards { display: grid; }
       body.show-notes .note-col { display: none; }
+      body.show-prices .price-col { display: none; }
+      .budget-row { grid-template-columns: 1fr; gap: 4px; }
+      .budget-amt { text-align: left; white-space: normal; }
     }
     @media (max-width: 720px) {
       :root { --nav-h: 108px; }
@@ -349,18 +391,22 @@
       .cards { display: none !important; }
       .note-col { display: table-cell !important; }
       .note-block { display: block !important; }
+      body.show-prices .price-col { display: table-cell !important; }
+      body:not(.show-prices) .price-col { display: none !important; }
+      .budget-kpis { grid-template-columns: 1fr 1fr 1fr; }
       section { break-inside: avoid; margin-bottom: 18px; }
       .stat, .chart-card, .takara-card, .check-card, .table-wrap { box-shadow: none; }
       a { color: inherit; text-decoration: none; }
     }
   </style>
 </head>
-<body>
+<body class="show-prices">
   <nav class="topnav" aria-label="頁內導覽">
     <div class="topnav-inner">
       <a class="brand" href="#overview">新家裝潢總表</a>
       <div class="nav-links">
         <a href="#overview">總覽</a>
+        <a href="#budget">預算</a>
         <a href="#appliances">家電總表</a>
         <a href="#takara">Takara 對接</a>
         <a href="#checklist">水電檢核</a>
@@ -387,6 +433,62 @@
       </div>
     </section>
 
+    <section id="budget">
+      <h2>預算估算總覽</h2>
+      <p class="lead">以 2026 年 12 月台灣公開售價整理的參考區間，方便抓總預算；實際成交與施工仍以報價為準。</p>
+      <div class="budget">
+        <div class="budget-kpis">
+          <article class="card budget-kpi">
+            <div class="label">一般家電（不含空調、全熱、吊隱除濕這 3 項）</div>
+            <div class="value">約 NT$46.7 萬～75.0 萬</div>
+            <div class="exact">NT$467,169～750,348</div>
+            <div class="hint">大同電鍋家裡已有計 0 元</div>
+          </article>
+          <article class="card budget-kpi">
+            <div class="label">空調＋全熱＋吊隱除濕（含管線與施工行情）</div>
+            <div class="value">約 NT$28.0 萬～63.0 萬</div>
+            <div class="exact">NT$280,000～630,000</div>
+            <div class="hint">實際依空調商現場報價</div>
+          </article>
+          <article class="card budget-kpi">
+            <div class="label">全室 20 項合計（含空調施工行情）</div>
+            <div class="value">約 NT$74.7 萬～138.0 萬</div>
+            <div class="exact">NT$747,169～1,380,348</div>
+            <div class="hint">一般家電＋空調空氣系統</div>
+          </article>
+        </div>
+        <div class="card budget-break">
+          <h3>分類小計</h3>
+          <div class="budget-row">
+            <div class="budget-name">空調與空氣系統（三項含管線安裝）</div>
+            <div class="bar-track"><div class="bar-fill" style="width:46%"></div></div>
+            <div class="budget-amt">NT$280,000～630,000</div>
+          </div>
+          <div class="budget-row">
+            <div class="budget-name">廚房大型與嵌入式</div>
+            <div class="bar-track"><div class="bar-fill" style="width:33%"></div></div>
+            <div class="budget-amt">NT$313,530～452,090</div>
+          </div>
+          <div class="budget-row">
+            <div class="budget-name">廚房小家電（電鍋已計 0）</div>
+            <div class="bar-track"><div class="bar-fill" style="width:1%"></div></div>
+            <div class="budget-amt">NT$1,499～3,280</div>
+          </div>
+          <div class="budget-row">
+            <div class="budget-name">客餐廳與生活家電</div>
+            <div class="bar-track"><div class="bar-fill" style="width:15%"></div></div>
+            <div class="budget-amt">NT$123,522～205,078</div>
+          </div>
+          <div class="budget-row">
+            <div class="budget-name">後陽台洗衣區</div>
+            <div class="bar-track"><div class="bar-fill" style="width:7%"></div></div>
+            <div class="budget-amt">NT$28,618～89,900</div>
+          </div>
+        </div>
+        <div class="callout disclaimer">價格為 2026 年 12 月台灣公開網路售價／牌價參考，實際成交價會隨促銷變動；空調、全熱、吊隱除濕與嵌門板等施工費需依現場報價為準。</div>
+      </div>
+    </section>
+
     <section id="appliances">
       <h2>家電尺寸與預留總表</h2>
       <div class="toolbar">
@@ -395,6 +497,10 @@
         <label class="toggle">
           <input type="checkbox" id="notesToggle">
           顯示「給設計師＆水電提醒」欄位
+        </label>
+        <label class="toggle">
+          <input type="checkbox" id="priceToggle" checked>
+          顯示「參考價位」欄位
         </label>
       </div>
       <div class="table-wrap">
@@ -410,6 +516,7 @@
               <th>尺寸</th>
               <th>預留／淨空</th>
               <th>水電</th>
+              <th class="price-col col-price">參考價位 (NT$)</th>
               <th class="note-col">給設計師＆水電提醒</th>
             </tr>
           </thead>
@@ -614,7 +721,7 @@
         zoneName: "廚房與中島",
         area: "廚房檯面／抽盤",
         name: "氣炸鍋",
-        model: "國際牌（如 NF-HC100）或 BRUNO（3.5L / BXM301）",
+        model: "國際牌（如 NF-HC100）或 BRUNO 3.5L（BZK-KZ02TW；BXM301 為 15L 氣炸烤箱）",
         status: "候選中",
         dimensions: "24–33.4 × 32.4–34.8 × 30.7–32.2",
         clearance: "使用時背後留 10–15 排熱",
@@ -721,6 +828,29 @@
         dedicatedCircuit: true,
       },
     ];
+
+    const PRICES = {
+      "01": { range: "32,000～46,200", note: "單機價；含全戶管線與木作安裝行情約 80,000～180,000" },
+      "02": { range: "39,220～49,200", note: "單機價；含管線安裝行情約 68,000～150,000；MD-35/62LB 需經銷商報價" },
+      "03": { range: "132,000～300,000", note: "客餐廳＋3 臥室，含基本安裝行情，需空調商現場報價" },
+      "04": { range: "62,000～86,900", note: "若選法式對開如日立 RS600PTW 約 41,656～49,330" },
+      "05": { range: "55,200～69,000", note: "不含安裝" },
+      "06": { range: "20,640～58,500", note: "60cm 入門至 BOSCH 中階；歐系 45cm 蒸烤可達 6～10 萬" },
+      "07": { range: "23,000～34,600", note: "BS-9309H、BF35 無公開單價需詢價，此為藍天他款 80～90cm 參考價" },
+      "08": { range: "62,800～98,800", note: "標準款 62,800、加高款 89,000～98,800，含安裝、嵌門板另計" },
+      "09": { range: "54,800～64,800", note: "單機 54,800，搭淨水／RO 組最高 64,800；散熱孔施工另計" },
+      "10": { range: "30,100～33,500", note: "含托盤版 33,500 含基本安裝；空櫃 30,100" },
+      "11": { range: "4,990～5,990", note: "官網特價 4,990" },
+      "12": { range: "0", note: "家裡已有；新購市價約 2,750～4,690" },
+      "13": { range: "1,499～3,280", note: "國際牌約 1,500；BRUNO 3.5L 型號為 BZK-KZ02TW 約 2,288～3,280；另 BXM301 實為 15L 氣炸烤箱約 2,999" },
+      "14": { range: "22,335～82,900", note: "三星 QLED 75Q7F 約 45,971，旗艦款最高約 82,900" },
+      "15": { range: "47,831～52,900", note: "樂器行常含琴椅" },
+      "16": { range: "18,787～24,888", note: "momo 活動價區間，上下水管路安裝費另計" },
+      "17": { range: "5,990～6,490", note: "" },
+      "18": { range: "10,679～13,000", note: "" },
+      "19": { range: "17,900～24,900", note: "" },
+      "20": { range: "28,618～89,900", note: "單機洗脫烘約 2.8～6 萬；塔型約 7.3～9 萬" },
+    };
 
     const TAKARA_ITEMS = [
       {
@@ -971,9 +1101,11 @@
       if (state.zone !== "all" && item.zone !== state.zone) return false;
       const q = state.query.trim().toLowerCase();
       if (!q) return true;
+      const price = PRICES[item.id] || { range: "", note: "" };
       const hay = [
         item.id, item.zoneName, item.area, item.name, item.model, item.status,
         item.dimensions, item.clearance, item.utilities, item.note,
+        price.range, price.note,
       ].join(" ").toLowerCase();
       return hay.includes(q);
     }
@@ -992,35 +1124,47 @@
       const empty = document.getElementById("applianceEmpty");
 
       empty.hidden = rows.length > 0;
-      body.innerHTML = rows.map((item) =>
-        "<tr>" +
-          "<td>" + escapeHtml(item.id) + "</td>" +
-          "<td>" + escapeHtml(item.zoneName) + "</td>" +
-          "<td>" + escapeHtml(item.area) + "</td>" +
-          "<td>" + escapeHtml(item.name) + (item.dedicatedCircuit ? '<div class="circuit-tag">專迴</div>' : "") + "</td>" +
-          "<td>" + escapeHtml(item.model) + "</td>" +
-          '<td><span class="badge ' + statusClass(item.status) + '">' + escapeHtml(item.status) + "</span></td>" +
-          "<td>" + escapeHtml(item.dimensions) + "</td>" +
-          "<td>" + escapeHtml(item.clearance) + "</td>" +
-          "<td>" + escapeHtml(item.utilities) + "</td>" +
-          '<td class="note-col">' + escapeHtml(item.note) + "</td>" +
-        "</tr>"
-      ).join("");
+      body.innerHTML = rows.map((item) => {
+        const price = PRICES[item.id] || { range: "", note: "" };
+        return (
+          "<tr>" +
+            "<td>" + escapeHtml(item.id) + "</td>" +
+            "<td>" + escapeHtml(item.zoneName) + "</td>" +
+            "<td>" + escapeHtml(item.area) + "</td>" +
+            "<td>" + escapeHtml(item.name) + (item.dedicatedCircuit ? '<div class="circuit-tag">專迴</div>' : "") + "</td>" +
+            "<td>" + escapeHtml(item.model) + "</td>" +
+            '<td><span class="badge ' + statusClass(item.status) + '">' + escapeHtml(item.status) + "</span></td>" +
+            "<td>" + escapeHtml(item.dimensions) + "</td>" +
+            "<td>" + escapeHtml(item.clearance) + "</td>" +
+            "<td>" + escapeHtml(item.utilities) + "</td>" +
+            '<td class="price-col"><div class="price-main">' + escapeHtml(price.range) + "</div>" +
+              (price.note ? '<span class="price-note">' + escapeHtml(price.note) + "</span>" : "") +
+            "</td>" +
+            '<td class="note-col">' + escapeHtml(item.note) + "</td>" +
+          "</tr>"
+        );
+      }).join("");
 
-      cards.innerHTML = rows.map((item) =>
-        '<article class="appliance-card">' +
-          "<header><div><h3>" + escapeHtml(item.name) + "</h3>" +
-          '<div class="meta">' + escapeHtml(item.id) + " · " + escapeHtml(item.zoneName) + " · " + escapeHtml(item.area) + "</div></div>" +
-          '<span class="badge ' + statusClass(item.status) + '">' + escapeHtml(item.status) + "</span></header>" +
-          '<dl class="kv">' +
-            "<dt>型號</dt><dd>" + escapeHtml(item.model) + "</dd>" +
-            "<dt>尺寸</dt><dd>" + escapeHtml(item.dimensions) + "</dd>" +
-            "<dt>預留</dt><dd>" + escapeHtml(item.clearance) + "</dd>" +
-            "<dt>水電</dt><dd>" + escapeHtml(item.utilities) + (item.dedicatedCircuit ? " · 專迴" : "") + "</dd>" +
-          "</dl>" +
-          '<div class="note-block"><strong>給設計師＆水電提醒</strong><div>' + escapeHtml(item.note) + "</div></div>" +
-        "</article>"
-      ).join("");
+      cards.innerHTML = rows.map((item) => {
+        const price = PRICES[item.id] || { range: "", note: "" };
+        return (
+          '<article class="appliance-card">' +
+            "<header><div><h3>" + escapeHtml(item.name) + "</h3>" +
+            '<div class="meta">' + escapeHtml(item.id) + " · " + escapeHtml(item.zoneName) + " · " + escapeHtml(item.area) + "</div></div>" +
+            '<span class="badge ' + statusClass(item.status) + '">' + escapeHtml(item.status) + "</span></header>" +
+            '<div class="price-row"><div class="price-main">參考價位 NT$' + escapeHtml(price.range) + "</div>" +
+              (price.note ? '<span class="price-note">' + escapeHtml(price.note) + "</span>" : "") +
+            "</div>" +
+            '<dl class="kv">' +
+              "<dt>型號</dt><dd>" + escapeHtml(item.model) + "</dd>" +
+              "<dt>尺寸</dt><dd>" + escapeHtml(item.dimensions) + "</dd>" +
+              "<dt>預留</dt><dd>" + escapeHtml(item.clearance) + "</dd>" +
+              "<dt>水電</dt><dd>" + escapeHtml(item.utilities) + (item.dedicatedCircuit ? " · 專迴" : "") + "</dd>" +
+            "</dl>" +
+            '<div class="note-block"><strong>給設計師＆水電提醒</strong><div>' + escapeHtml(item.note) + "</div></div>" +
+          "</article>"
+        );
+      }).join("");
     }
 
     function renderTakara() {
@@ -1075,7 +1219,7 @@
     }
 
     function updateNav() {
-      const ids = ["overview", "appliances", "takara", "checklist"];
+      const ids = ["overview", "budget", "appliances", "takara", "checklist"];
       const y = window.scrollY + 90;
       let current = ids[0];
       ids.forEach((id) => {
@@ -1090,6 +1234,9 @@
     document.getElementById("printBtn").addEventListener("click", () => window.print());
     document.getElementById("notesToggle").addEventListener("change", (event) => {
       document.body.classList.toggle("show-notes", event.target.checked);
+    });
+    document.getElementById("priceToggle").addEventListener("change", (event) => {
+      document.body.classList.toggle("show-prices", event.target.checked);
     });
     document.getElementById("searchInput").addEventListener("input", (event) => {
       state.query = event.target.value;
