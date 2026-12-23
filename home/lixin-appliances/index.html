@@ -450,8 +450,8 @@
         <div class="budget-kpis">
           <article class="card budget-kpi">
             <div class="label">待購家電總計（13 項待購；4 項已有計 0 元，不含空調冷氣全熱工程）</div>
-            <div class="value">約 NT$44.6 萬～72.5 萬</div>
-            <div class="exact">NT$445,510～724,868</div>
+            <div class="value">約 NT$44.6 萬～69.5 萬</div>
+            <div class="exact">NT$445,510～694,868</div>
             <div class="hint">燒烤微波爐、大同電鍋、事務機、裁切機家裡已有計 0 元</div>
           </article>
         </div>
@@ -459,7 +459,7 @@
           <h3>分類小計（4 類）</h3>
           <div class="budget-row">
             <div class="budget-name">廚房大型與嵌入式（微波爐已計 0）</div>
-            <div class="bar-track"><div class="bar-fill" style="width:62%"></div></div>
+            <div class="bar-track"><div class="bar-fill" style="width:64%"></div></div>
             <div class="budget-amt">NT$308,540～446,100</div>
           </div>
           <div class="budget-row">
@@ -469,13 +469,13 @@
           </div>
           <div class="budget-row">
             <div class="budget-name">客餐廳與生活家電（事務機、裁切機已計 0）</div>
-            <div class="bar-track"><div class="bar-fill" style="width:26%"></div></div>
+            <div class="bar-track"><div class="bar-fill" style="width:27%"></div></div>
             <div class="budget-amt">NT$106,853～185,588</div>
           </div>
           <div class="budget-row">
             <div class="budget-name">後陽台洗衣區</div>
-            <div class="bar-track"><div class="bar-fill" style="width:12%"></div></div>
-            <div class="budget-amt">NT$28,618～89,900</div>
+            <div class="bar-track"><div class="bar-fill" style="width:9%"></div></div>
+            <div class="budget-amt">NT$28,618～59,900</div>
           </div>
         </div>
         <div class="callout disclaimer">空調、冷氣、全熱交換機與全室除濕機由空調工程另行報價，不計入此家電預算表；燒烤微波爐、大同電鍋、事務機、裁切機為家裡已有（計 NT$0）。價格為 2026 年 12 月台灣公開網路售價／牌價參考，實際成交價會隨促銷變動；嵌門板等施工費需依現場報價為準。</div>
@@ -811,13 +811,13 @@
         zone: "living",
         zoneName: "客餐廳與其他",
         area: "後陽台",
-        name: "洗脫烘／洗乾衣塔",
-        model: "國際牌（NA-V150RPH / NA-V1515SP）或 LG（WD-S15 / WashTower WD-S1818PB）",
+        name: "滾筒洗脫烘（單台）",
+        model: "國際牌（如 NA-V150RPH）或 LG（如 WD-S15TBD／WD-S15NDB）",
         status: "候選中",
-        dimensions: "單機 64×77.3×94–103.5；塔型 64.2×77.8×185–191.6",
-        clearance: "預留深度 ≥ 85–90（含管線）；塔型淨高 ≥ 195–200",
-        utilities: "110V 專迴（塔型須雙插頭專用分支）；冷水龍頭＋排水",
-        note: "務必實量後陽台門框淨寬與陽台寬度，確認搬運進得去、開門不卡牆；並與冷氣室外機、熱水器確認擺放位置。",
+        dimensions: "約 寬 60–64 × 深 68–77 × 高 85–99 cm（單台滾筒，免留塔型 189 cm 高度）",
+        clearance: "預留深度 ≥ 85–90（含管線）；門片開啟半徑需留走道餘裕",
+        utilities: "110V 獨立專迴單插（附防潮蓋）＋進排水孔",
+        note: "110V 獨立專迴單插（附防潮蓋）＋進排水孔，門片開啟半徑需留走道餘裕",
         dedicatedCircuit: true,
       },
     ];
@@ -842,7 +842,7 @@
       "17": { range: "0", note: "家裡已有；市價參考 5,990～6,490" },
       "18": { range: "0", note: "家裡已有；市價參考 10,679～13,000" },
       "19": { range: "17,900～24,900", note: "" },
-      "20": { range: "28,618～89,900", note: "單機洗脫烘約 2.8～6 萬；塔型約 7.3～9 萬" },
+      "20": { range: "28,618～59,900", note: "LG 單機洗脫烘約 2.8～3.9 萬；國際牌 NA-V150RPH 約 5.1～6.0 萬" },
     };
 
     const TAKARA_ITEMS = [
@@ -935,8 +935,8 @@
       {
         category: "110V 專迴",
         title: "後陽台洗脫烘專迴",
-        target: "國際牌／LG 洗脫烘或洗乾衣塔",
-        spec: "110V 專用分支電路；若選洗乾衣塔需預留 2 組 110V 插座",
+        target: "國際牌／LG 單台滾筒洗脫烘",
+        spec: "110V 獨立專迴單插（附防潮蓋）＋進排水孔",
       },
       {
         category: "給排水",
