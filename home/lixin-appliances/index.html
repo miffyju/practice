@@ -236,6 +236,14 @@
     body.show-notes .note-col { display: table-cell; }
     .price-col { display: none; }
     body.show-prices .price-col { display: table-cell; }
+    #budget { display: none; }
+    body.show-prices #budget { display: block; animation: fade-in 0.22s ease; }
+    .nav-budget { display: none; }
+    body.show-prices .nav-budget { display: inline-flex; }
+    @keyframes fade-in {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: none; }
+    }
     .col-price { width: 132px; }
     .price-main { font-weight: 700; color: var(--oak); }
     .price-note { display: block; margin-top: 4px; color: var(--muted); font-size: 12px; line-height: 1.45; font-weight: 400; }
@@ -393,6 +401,8 @@
       .note-block { display: block !important; }
       body.show-prices .price-col { display: table-cell !important; }
       body:not(.show-prices) .price-col { display: none !important; }
+      body:not(.show-prices) #budget { display: none !important; }
+      body.show-prices #budget { display: block !important; }
       .budget-kpis { grid-template-columns: 1fr 1fr 1fr; }
       section { break-inside: avoid; margin-bottom: 18px; }
       .stat, .chart-card, .takara-card, .check-card, .table-wrap { box-shadow: none; }
@@ -400,13 +410,13 @@
     }
   </style>
 </head>
-<body class="show-prices">
+<body>
   <nav class="topnav" aria-label="頁內導覽">
     <div class="topnav-inner">
       <a class="brand" href="#overview">新家裝潢總表</a>
       <div class="nav-links">
         <a href="#overview">總覽</a>
-        <a href="#budget">預算</a>
+        <a class="nav-budget" href="#budget">預算</a>
         <a href="#appliances">家電總表</a>
         <a href="#takara">Takara 對接</a>
         <a href="#checklist">水電檢核</a>
@@ -499,8 +509,8 @@
           顯示「給設計師＆水電提醒」欄位
         </label>
         <label class="toggle">
-          <input type="checkbox" id="priceToggle" checked>
-          顯示「參考價位」欄位
+          <input type="checkbox" id="priceToggle">
+          顯示參考價位與預算
         </label>
       </div>
       <div class="table-wrap">
@@ -1224,7 +1234,8 @@
       let current = ids[0];
       ids.forEach((id) => {
         const el = document.getElementById(id);
-        if (el && el.offsetTop <= y) current = id;
+        if (!el || (id === "budget" && !document.body.classList.contains("show-prices"))) return;
+        if (el.offsetTop <= y) current = id;
       });
       document.querySelectorAll(".nav-links a").forEach((link) => {
         link.classList.toggle("is-active", link.getAttribute("href") === "#" + current);
@@ -1237,6 +1248,7 @@
     });
     document.getElementById("priceToggle").addEventListener("change", (event) => {
       document.body.classList.toggle("show-prices", event.target.checked);
+      updateNav();
     });
     document.getElementById("searchInput").addEventListener("input", (event) => {
       state.query = event.target.value;
