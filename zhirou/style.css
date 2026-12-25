@@ -527,6 +527,8 @@ body.sp-open main{padding-bottom:56vh}
 .fillpad button{min-height:68px;font-size:1.6rem;font-weight:800;border-radius:16px;background:#fff;color:var(--ink);border:var(--stroke) solid var(--brown);box-shadow:0 var(--shadow) 0 var(--brown);}
 .fillpad button:active{transform:translateY(3px);box-shadow:0 1px 0 var(--brown)}
 .fillpad .wipe,.fillpad button[data-fk="清除"]{background:var(--yellow);color:var(--ink);font-size:1.15rem;}
+.fillpad button[data-fk="⌫"],.keypad button[data-k="⌫"]{display:inline-flex;align-items:center;justify-content:center;}
+.bksp{display:block;width:33px;height:23px;pointer-events:none;overflow:visible;}
 .fill-extra{gap:.4rem;margin-top:.45rem;}
 .fill-extra button{min-height:48px;font-size:1.15rem;border-radius:14px;}
 .fill-extra button[data-fk="空白"]{font-size:1rem;}

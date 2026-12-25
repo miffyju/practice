@@ -179,6 +179,8 @@ function unbindFillKeys(){
   if(fillKeysBound){ document.removeEventListener("keydown", fillKeysBound, true); fillKeysBound=null; }
   if(fillBkTimer){ clearTimeout(fillBkTimer); fillBkTimer=null; }
 }
+// 退格鍵圖示：內嵌 SVG，避免 iOS 把 Unicode ⌫（U+232B）換成很小的符號字型
+var BKSP_SVG='<svg class="bksp" viewBox="0 0 40 28" width="30" height="21" aria-hidden="true" focusable="false"><path d="M13.2 3.2H33.4A4.2 4.2 0 0 1 37.6 7.4V20.6A4.2 4.2 0 0 1 33.4 24.8H13.2A3 3 0 0 1 11 23.8L3.4 15.6A2.4 2.4 0 0 1 3.4 12.4L11 4.2A3 3 0 0 1 13.2 3.2Z" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/><path d="M19.2 9.6L28.6 18.4M28.6 9.6L19.2 18.4" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/></svg>';
 function renderFill(){
   var d=document.getElementById("filldisp");
   if(!d) return;
@@ -271,7 +273,7 @@ function showQ(){
     ["1","2","3","4","5","6","7","8","9","⌫","0","清除"].forEach(function(k){
       var lab=k==="⌫"?"刪除（長按清除）":k==="清除"?"全部清除":k;
       var cls=k==="清除"?' class="wipe"':'';
-      h+='<button type="button" data-fk="'+k+'" aria-label="'+lab+'"'+cls+'>'+k+'</button>';
+      h+='<button type="button" data-fk="'+k+'" aria-label="'+lab+'"'+cls+'>'+(k==="⌫"?BKSP_SVG:k)+'</button>';
     });
     h+='</div>';
     h+='<div class="keypad fillpad fill-extra" aria-label="其他符號">';
@@ -284,7 +286,7 @@ function showQ(){
     h+='<div class="display" id="disp" aria-live="polite" aria-label="你的答案"></div><div class="keypad">';
     ["1","2","3","4","5","6","7","8","9","⌫","0","✔"].forEach(function(k){
       var lab = k==="⌫"?"刪除":k==="✔"?"送出":k;
-      h+='<button data-k="'+k+'" aria-label="'+lab+'"'+(k==="✔"?' class="ok"':'')+'>'+k+'</button>'; });
+      h+='<button data-k="'+k+'" aria-label="'+lab+'"'+(k==="✔"?' class="ok"':'')+'>'+(k==="⌫"?BKSP_SVG:k)+'</button>'; });
     h+='</div>';
   }
   if(q.type!=="fill") h+='<div id="fb"></div>';
